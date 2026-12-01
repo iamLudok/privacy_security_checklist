@@ -213,9 +213,9 @@ const GROUPS = [
         id: "gemini", min: 2, level: 1, url: "https://myactivity.google.com/product/gemini",
         title: { es: "Gemini", en: "Gemini", eu: "Gemini" },
         how: {
-          es: "En Mi actividad → Actividad en apps de Gemini, desactiva «Conservar actividad». Aun así, Google guarda los chats 72 horas.",
-          en: "In My Activity → Gemini Apps Activity, turn off “Keep Activity”. Google still keeps chats for 72 hours.",
-          eu: "Nire jarduera → Gemini aplikazioetako jarduera atalean, desaktibatu jarduera gordetzea. Hala ere, Googlek 72 orduz gordetzen ditu txatak."
+          es: "En Historial de Gemini, bajo «Ayuda a entrenar modelos de IA generativa con», desmarca «Contenido de las conversaciones» y también el audio, los vídeos y las pantallas compartidas de Gemini Live. Así conservas tu historial sin que lo usen para entrenar.",
+          en: "In Gemini History, under “Help train generative AI models with”, uncheck “Conversation content” and also Gemini Live audio, video and screen shares. That way you keep your history without it being used for training.",
+          eu: "Gemini historian, AA sortzaileko ereduak entrenatzen laguntzeko atalean, desmarkatu elkarrizketen edukia eta baita Gemini Live-ren audioa, bideoak eta partekatutako pantailak ere. Horrela historia gordetzen duzu entrenamendurako erabili gabe."
         }
       },
       {
