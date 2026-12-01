@@ -1,11 +1,15 @@
 # Privacy Checklist
 
+[![npm](https://img.shields.io/npm/v/privacy-checklist)](https://www.npmjs.com/package/privacy-checklist)
+[![node](https://img.shields.io/node/v/privacy-checklist)](https://www.npmjs.com/package/privacy-checklist)
+[![license](https://img.shields.io/npm/l/privacy-checklist)](https://www.npmjs.com/package/privacy-checklist)
+
 > Que la IA no entrene con lo tuyo. · *Stop AI companies from training on your data.* · ES · EN · EU
 
 Una checklist para que tus datos dejen de entrenar modelos de IA ajenos: cada paso es un ajuste concreto, con la ruta del menú y el enlace directo. Va por niveles (lo básico, un paso más, a fondo) e incluye un generador de cartas RGPD y de reclamaciones ante la AEPD.
 
 - **Web:** https://iamludok.github.io/privacy_checklist/
-- **CLI:** `npx privacy-checklist`
+- **CLI:** `npx privacy-checklist` · [en npm](https://www.npmjs.com/package/privacy-checklist)
 
 ## CLI
 
