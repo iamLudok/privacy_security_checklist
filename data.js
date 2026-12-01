@@ -261,72 +261,36 @@ const GROUPS = [
     short: { es: "IA a diario", en: "Everyday AI", eu: "AA egunero" },
     title: { es: "IA en el día a día", en: "AI in everyday use", eu: "AA egunerokoan" },
     intro: {
-      es: "Lo que se queda de ti mientras usas los asistentes: lo que recuerdan, los chats que compartes y lo que pegas en ellos.",
-      en: "What stays behind while you use assistants: what they remember, the chats you share and what you paste into them.",
-      eu: "Laguntzaileak erabiltzen dituzun bitartean zutaz geratzen dena: gogoratzen dutena, partekatzen dituzun txatak eta itsasten duzuna."
+      es: "Lo que se queda de ti mientras usas la IA: los chats que se guardan o compartes, y lo que puede ver de tu pantalla.",
+      en: "What stays behind while you use AI: the chats that get saved or shared, and what it can see of your screen.",
+      eu: "AA erabiltzen duzun bitartean zutaz geratzen dena: gordetzen edo partekatzen diren txatak, eta zure pantailatik ikus dezakeena."
     },
     steps: [
       {
-        id: "chatgpt-memory", min: 3, level: 1, url: "https://chatgpt.com/#settings/Personalization",
-        title: { es: "Mira qué recuerda ChatGPT de ti", en: "See what ChatGPT remembers about you", eu: "Begiratu zer gogoratzen duen ChatGPTk zutaz" },
+        id: "shared-links", min: 4, level: 2,
+        services: [
+          { icon: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/#settings/DataControls" },
+          { icon: "claude", name: "Claude", url: "https://claude.ai/settings/data-privacy-controls" }
+        ],
+        title: { es: "Deja de compartir chats y artefactos públicos", en: "Stop sharing public chats and artifacts", eu: "Utzi txat eta artefaktu publikoak partekatzeari" },
         how: {
-          es: "Ajustes → Personalización → Memoria: borra lo que no quieras que sepa. Si prefieres que no recuerde nada, desactiva las memorias guardadas. Ojo: borrar un chat no borra lo que recordó de él.",
-          en: "Settings → Personalization → Memory: delete anything you don't want it to know. To stop it remembering altogether, turn off saved memories. Note: deleting a chat doesn't delete what it remembered from it.",
-          eu: "Ezarpenak → Pertsonalizazioa → Memoria: ezabatu jakitea nahi ez duzuna. Ezer gogoratzea nahi ez baduzu, desaktibatu gordetako memoriak. Kontuz: txat bat ezabatzeak ez du ezabatzen hartatik gogoratu zuena."
+          es: "ChatGPT: Ajustes → Controles de datos → Enlaces compartidos → Gestionar. Claude: Ajustes → Privacidad → Tus datos, y en «Chats compartidos», «Artefactos compartidos» y «Sesiones de Code compartidas» pulsa «Gestionar». Cualquiera con el enlace puede verlos, no caducan y algunos han acabado en Google.",
+          en: "ChatGPT: Settings → Data controls → Shared links → Manage. Claude: Settings → Privacy → Your data, and click “Manage” next to “Shared chats”, “Shared artifacts” and “Shared Code sessions”. Anyone with the link can see them, they never expire and some have ended up on Google.",
+          eu: "ChatGPT: Ezarpenak → Datuen kontrolak → Partekatutako estekak → Kudeatu. Claude: Ezarpenak → Pribatutasuna → Zure datuak, eta sakatu «Kudeatu» partekatutako txatetan, artefaktuetan eta Code saioetan. Esteka duen edonork ikus ditzake, ez dira iraungitzen eta batzuk Googlen agertu dira."
         }
       },
       {
-        id: "shared-links", min: 2, level: 1, url: "https://chatgpt.com/#settings/DataControls",
-        title: { es: "Borra los chats que compartiste con enlace", en: "Delete chats you shared by link", eu: "Ezabatu estekarekin partekatu zenituen txatak" },
-        how: {
-          es: "Ajustes → Controles de datos → Enlaces compartidos → Gestionar. Cualquiera con el enlace puede leerlos y no caducan; en 2025 miles de chats compartidos acabaron en Google.",
-          en: "Settings → Data controls → Shared links → Manage. Anyone with the link can read them and they never expire; in 2025 thousands of shared chats ended up on Google.",
-          eu: "Ezarpenak → Datuen kontrolak → Partekatutako estekak → Kudeatu. Esteka duen edonork irakur ditzake eta ez dira iraungitzen; 2025ean partekatutako milaka txat Googlen agertu ziren."
-        }
-      },
-      {
-        id: "temporary", min: 1, level: 1, url: "https://chatgpt.com/?temporary-chat=true",
+        id: "temporary", min: 1, level: 1,
+        services: [
+          { icon: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/?temporary-chat=true" },
+          { icon: "gemini", name: "Gemini", url: "https://gemini.google.com/app" },
+          { icon: "claude", name: "Claude", url: "https://claude.ai/new?incognito" }
+        ],
         title: { es: "Usa el chat temporal para lo delicado", en: "Use temporary chat for sensitive things", eu: "Erabili txat tenporala gai delikatuetarako" },
         how: {
           es: "ChatGPT y Gemini tienen chat temporal, y Claude, el de incógnito (el icono del fantasma): no queda en tu historial ni lo usan para recordar cosas de ti. Aun así lo guardan unos días por seguridad.",
           en: "ChatGPT and Gemini have temporary chat, and Claude has incognito (the ghost icon): it stays out of your history and isn't used to remember things about you. They still keep it for a few days for safety.",
           eu: "ChatGPTk eta Geminik txat tenporala dute, eta Claudek ezkutukoa (mamuaren ikonoa): ez da zure historian geratzen eta ez dute zutaz gauzak gogoratzeko erabiltzen. Hala ere, egun batzuz gordetzen dute segurtasunagatik."
-        }
-      },
-      {
-        id: "sensitive", min: 1, level: 1, habit: true,
-        title: { es: "No pegues lo que no darías a un desconocido", en: "Don't paste what you wouldn't give a stranger", eu: "Ez itsatsi ezezagun bati emango ez zeniokeena" },
-        how: {
-          es: "DNI, contraseñas, informes médicos, datos de clientes o de otras personas. Si lo necesitas, quita antes nombres y números, o usa una IA en tu ordenador (nivel «A fondo»).",
-          en: "ID numbers, passwords, medical reports, client data or other people's data. If you need to, remove names and numbers first, or use AI on your own computer (“In depth” level).",
-          eu: "NANa, pasahitzak, txosten medikoak, bezeroen edo beste pertsona batzuen datuak. Behar baduzu, kendu aurretik izenak eta zenbakiak, edo erabili AA zure ordenagailuan («Sakon» maila)."
-        }
-      },
-      {
-        id: "gemini-memory", min: 3, level: 2, url: "https://gemini.google.com/saved-info",
-        title: { es: "Revisa lo que Gemini sabe de ti", en: "Check what Gemini knows about you", eu: "Berrikusi Geminik zutaz dakiena" },
-        how: {
-          es: "Ajustes → Contexto personal: borra la información guardada y, si no quieres que tire de tus conversaciones antiguas, desactiva el uso de tus chats anteriores.",
-          en: "Settings → Personal context: delete saved info and, if you don't want it drawing on old conversations, turn off your past chats.",
-          eu: "Ezarpenak → Testuinguru pertsonala: ezabatu gordetako informazioa eta, elkarrizketa zaharrak erabiltzea nahi ez baduzu, desaktibatu aurreko txatak erabiltzea."
-        }
-      },
-      {
-        id: "claude-memory", min: 2, level: 2, url: "https://claude.ai/settings",
-        title: { es: "Revisa la memoria de Claude", en: "Check Claude's memory", eu: "Berrikusi Clauderen memoria" },
-        how: {
-          es: "Ajustes → Memoria: mira lo que ha guardado de ti y desactiva «Buscar y consultar chats» si no quieres que use conversaciones antiguas.",
-          en: "Settings → Memory: see what it has saved about you and turn off “Search and reference chats” if you don't want it using old conversations.",
-          eu: "Ezarpenak → Memoria: begiratu zutaz gorde duena eta desaktibatu txatak bilatzeko eta kontsultatzeko aukera elkarrizketa zaharrak erabiltzea nahi ez baduzu."
-        }
-      },
-      {
-        id: "extensions", min: 5, level: 2,
-        title: { es: "Quita las extensiones con IA que no uses", en: "Remove AI extensions you don't use", eu: "Kendu erabiltzen ez dituzun AA luzapenak" },
-        how: {
-          es: "Las que resumen páginas o te escriben correos suelen poder leer todo lo que ves en el navegador. Abre la página de extensiones de tu navegador y quita las que no uses o no reconozcas.",
-          en: "Extensions that summarise pages or write emails can usually read everything you see in the browser. Open your browser's extensions page and remove any you don't use or recognise.",
-          eu: "Orriak laburtzen dituztenek edo mezuak idazten dizkizutenek nabigatzailean ikusten duzun guztia irakur dezakete normalean. Ireki zure nabigatzailearen luzapenen orria eta kendu erabiltzen edo ezagutzen ez dituzunak."
         }
       },
       {

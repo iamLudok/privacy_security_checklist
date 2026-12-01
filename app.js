@@ -111,6 +111,22 @@ function renderMeters() {
   }).join('');
 }
 
+// Un paso puede cubrir varios servicios: un icono y un enlace por cada uno.
+function stepIcons(s) {
+  const ids = s.services ? [...new Set(s.services.map(x => x.icon))] : s.url ? [s.id] : [];
+  if (!ids.length) return '';
+  return `<span class="step-icons">${ids.map(id =>
+    `<img class="step-icon" src="icons/${id}.png" alt="" width="22" height="22" onerror="this.remove()">`).join('')}</span>`;
+}
+const serviceName = (x, lang) => (typeof x.name === 'string' ? x.name : x.name[lang]);
+function stepLinks(s) {
+  if (s.services) {
+    return `<div class="go-group">${s.services.map(x =>
+      `<a class="go" href="${x.url}" target="_blank" rel="noopener noreferrer">${serviceName(x, state.lang)}</a>`).join('')}</div>`;
+  }
+  return s.url ? `<a class="go" href="${s.url}" target="_blank" rel="noopener noreferrer">${t().open}</a>` : '';
+}
+
 function stepHtml(s) {
   const done = state.done.has(s.id);
   const skipped = state.skipped.has(s.id);
@@ -120,14 +136,14 @@ function stepHtml(s) {
   <li class="step${cls}${open ? ' tool-open' : ''}" id="step-${s.id}">
     <button class="check" data-id="${s.id}" role="checkbox" aria-checked="${done}" aria-label="${t().markDone}: ${s.title[state.lang]}">${CHECK_SVG}</button>
     <div class="step-body">
-      <div class="step-title"><img class="step-icon" src="icons/${s.id}.png" alt="" width="22" height="22" onerror="this.remove()">${s.title[state.lang]}<span class="step-min">${s.min} min</span></div>
+      <div class="step-title">${stepIcons(s)}${s.title[state.lang]}<span class="step-min">${s.min} min</span></div>
       <p class="step-how">${s.how[state.lang]}</p>
       <div class="step-actions">
         ${s.tool ? `<button class="tool-toggle" data-id="${s.id}" aria-expanded="${open}">${open ? t().toolClose : t().toolOpen}</button>` : ''}
-        ${done || s.habit ? '' : `<button class="skip" data-id="${s.id}">${skipped ? t().unskip : t().skip}</button>`}
+        ${done ? '' : `<button class="skip" data-id="${s.id}">${skipped ? t().unskip : t().skip}</button>`}
       </div>
     </div>
-    ${s.url ? `<a class="go" href="${s.url}" target="_blank" rel="noopener noreferrer">${t().open}</a>` : ''}
+    ${stepLinks(s)}
     ${open ? toolHtml(s.tool) : ''}
   </li>`;
 }

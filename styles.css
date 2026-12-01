@@ -243,7 +243,8 @@ h1 {
 .step-body { flex: 1; min-width: 0; }
 .step-title { font-size: 16px; font-weight: 500; }
 /* Fondo blanco en los dos temas: si no, los logos negros (ChatGPT, X, Ollama) desaparecen en oscuro. */
-.step-icon { display: inline-block; vertical-align: -5px; margin-right: 10px; width: 22px; height: 22px; padding: 3px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--card-border); }
+.step-icons { display: inline-flex; gap: 4px; vertical-align: -5px; margin-right: 10px; }
+.step-icon { display: inline-block; width: 22px; height: 22px; padding: 3px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--card-border); }
 .step.done .step-icon { opacity: .5; }
 .step-min { margin-left: 8px; white-space: nowrap; font-size: 13px; font-weight: 400; color: var(--faint); }
 .step-how { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
@@ -323,6 +324,8 @@ h1 {
   transition: border-color .15s;
 }
 .go:hover { border-color: var(--text); }
+.go-group { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex-shrink: 0; }
+.go-group .go { text-align: center; }
 
 /* ---------- pie ---------- */
 .note { font-size: 13px; color: var(--faint); }
@@ -356,4 +359,6 @@ footer {
   .step { flex-wrap: wrap; padding: 18px; border-radius: 18px; }
   .step-body { flex-basis: calc(100% - 42px); }
   .go { margin-left: 42px; }
+  .go-group { flex-direction: row; flex-wrap: wrap; margin-left: 42px; }
+  .go-group .go { margin-left: 0; }
 }
