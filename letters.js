@@ -265,7 +265,7 @@ function buildComplaint(d) {
     ...(d.respuesta === 'partial' ? ['  - Copia de la respuesta recibida.'] : [])
   ].join('\n');
 
-  return { subject: `Reclamación por desatención del derecho de ${derechos} – ${empresa}`, body };
+  return { subject: `Reclamación por desatención ${plural ? 'de los derechos' : 'del derecho'} de ${derechos} – ${empresa}`, body };
 }
 
 

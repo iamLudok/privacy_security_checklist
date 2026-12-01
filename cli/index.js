@@ -44,8 +44,6 @@ function wrap(text, indent = '') {
   return lines.map(l => indent + l).join('\n');
 }
 
-const serviceName = (x, lang) => (typeof x.name === 'string' ? x.name : x.name[lang]);
-
 const stepJson = (s, lang) => ({
   id: s.id,
   group: s.group.id,
@@ -53,9 +51,8 @@ const stepJson = (s, lang) => ({
   minutes: s.min,
   title: s.title[lang],
   how: s.how[lang],
-  url: s.url || (s.services ? s.services[0].url : null),
-  ...(s.services ? { links: s.services.map(x => ({ service: serviceName(x, lang), url: x.url })) } : {}),
-  ...(s.tool ? { tool: s.tool === 'rgpd' ? 'letter' : 'complaint' } : {})
+  url: s.url || null,
+  ...(s.tool ? { tools: ['letter', 'complaint'] } : {})
 });
 
 // ---------- ayuda ----------
@@ -171,8 +168,7 @@ function cmdShow(o, lang, id) {
   out('');
   out(wrap(s.how[lang]));
   if (s.url) out(`\n${s.url}`);
-  if (s.services) { out(''); const w = Math.max(...s.services.map(x => serviceName(x, lang).length)); for (const x of s.services) out(`${serviceName(x, lang).padEnd(w)}  ${x.url}`); }
-  if (s.tool) out(dim(`\n→ privacy-checklist ${s.tool === 'rgpd' ? 'letter' : 'complaint'} --help`));
+  if (s.tool) out(dim('\n→ privacy-checklist letter --help   ·   privacy-checklist complaint --help'));
 }
 
 function parseRights(str) {

@@ -24,6 +24,7 @@ const I18N = {
     toolOpen: "Preparar el texto",
     toolClose: "Cerrar",
     tool: {
+      mode: "Qué quieres preparar", modeLetter: "La carta para la empresa", modeComplaint: "La reclamación ante la AEPD (no te respondieron)",
       nombre: "Tu nombre completo", email: "Tu correo", servicio: "Servicio", servicioPh: "Instagram",
       empresa: "Empresa (opcional)", empresaPh: "Meta Platforms Ireland Ltd.",
       usuario: "Tu usuario en el servicio (opcional)", emailEmpresa: "Correo de privacidad de la empresa (opcional)",
@@ -67,6 +68,7 @@ const I18N = {
     toolOpen: "Prepare the text",
     toolClose: "Close",
     tool: {
+      mode: "What do you want to prepare", modeLetter: "The letter to the company", modeComplaint: "The complaint to the AEPD (they didn't reply)",
       nombre: "Your full name", email: "Your email", servicio: "Service", servicioPh: "Instagram",
       empresa: "Company (optional)", empresaPh: "Meta Platforms Ireland Ltd.",
       usuario: "Your username on the service (optional)", emailEmpresa: "Company's privacy email (optional)",
@@ -110,6 +112,7 @@ const I18N = {
     toolOpen: "Testua prestatu",
     toolClose: "Itxi",
     tool: {
+      mode: "Zer prestatu nahi duzu", modeLetter: "Enpresarako gutuna", modeComplaint: "AEPDren aurreko erreklamazioa (ez dizute erantzun)",
       nombre: "Zure izen-abizenak", email: "Zure posta", servicio: "Zerbitzua", servicioPh: "Instagram",
       empresa: "Enpresa (aukerakoa)", empresaPh: "Meta Platforms Ireland Ltd.",
       usuario: "Zure erabiltzaile-izena zerbitzuan (aukerakoa)", emailEmpresa: "Enpresaren pribatutasun-posta (aukerakoa)",
@@ -219,12 +222,21 @@ const GROUPS = [
         }
       },
       {
-        id: "grok", min: 2, level: 1, url: "https://x.com/settings/grok_settings",
-        title: { es: "Grok y X", en: "Grok and X", eu: "Grok eta X" },
+        id: "x", min: 1, level: 1, url: "https://x.com/settings/grok_settings",
+        title: { es: "X (Twitter)", en: "X (Twitter)", eu: "X (Twitter)" },
         how: {
-          es: "En X: Ajustes → Privacidad y seguridad → Grok, y desactiva que usen tus posts. En grok.com: Ajustes → Controles de datos → desactiva la mejora del modelo.",
-          en: "On X: Settings → Privacy and safety → Grok, and turn off use of your posts. On grok.com: Settings → Data Controls → turn off “Improve the Model”.",
-          eu: "X-en: Ezarpenak → Pribatutasuna eta segurtasuna → Grok, eta desaktibatu zure argitalpenak erabiltzea. grok.com-en: Ezarpenak → Datuen kontrolak → desaktibatu eredua hobetzea."
+          es: "Ajustes → Privacidad y seguridad → Grok y colaboradores externos: desactiva que usen tus posts y tus conversaciones con Grok para entrenar.",
+          en: "Settings → Privacy and safety → Grok & Third-party Collaborators: turn off the use of your posts and your Grok conversations for training.",
+          eu: "Ezarpenak → Pribatutasuna eta segurtasuna → Grok eta kanpoko laguntzaileak: desaktibatu zure argitalpenak eta Grokekin dituzun elkarrizketak entrenatzeko erabiltzea."
+        }
+      },
+      {
+        id: "grok", min: 1, level: 1, url: "https://grok.com",
+        title: { es: "Grok", en: "Grok", eu: "Grok" },
+        how: {
+          es: "En grok.com o en su app: Ajustes → Controles de datos → desactiva «Mejorar el modelo».",
+          en: "On grok.com or its app: Settings → Data Controls → turn off “Improve the Model”.",
+          eu: "grok.com-en edo bere aplikazioan: Ezarpenak → Datuen kontrolak → desaktibatu eredua hobetzea."
         }
       },
       {
@@ -237,12 +249,21 @@ const GROUPS = [
         }
       },
       {
-        id: "meta", min: 5, level: 1, url: "https://www.facebook.com/privacy/genai/",
-        title: { es: "Facebook e Instagram", en: "Facebook and Instagram", eu: "Facebook eta Instagram" },
+        id: "facebook", min: 2, level: 1, url: "https://www.facebook.com/help/contact/6359191084165019",
+        title: { es: "Facebook", en: "Facebook", eu: "Facebook" },
         how: {
-          es: "En la UE puedes oponerte a que usen tus posts públicos para su IA: rellena el formulario de oposición del Centro de privacidad, uno por cuenta. Fuera de la UE, lo único que funciona es poner la cuenta en privado.",
-          en: "In the EU you can object to your public posts being used for their AI: fill in the objection form in the Privacy Center, one per account. Outside the EU, the only thing that works is making your account private.",
-          eu: "EBn aurka egin dezakezu zure argitalpen publikoak haien AArako erabiltzeari: bete Pribatutasun Zentroko aurka egiteko formularioa, bat kontu bakoitzeko. EBtik kanpo, kontua pribatu jartzea da funtzionatzen duen gauza bakarra."
+          es: "Rellena el formulario de oposición con la sesión iniciada: solo pide tu correo, el motivo es opcional. Cubre tus publicaciones públicas y lo que hablas con Meta AI. Si tienes Instagram vinculado en el Centro de cuentas, vale para los dos. Fuera de la UE, lo único que funciona es poner la cuenta en privado.",
+          en: "Fill in the objection form while logged in: it only asks for your email, the reason is optional. It covers your public posts and your chats with Meta AI. If Instagram is linked in your Accounts Center, it covers both. Outside the EU, the only thing that works is making your account private.",
+          eu: "Bete aurka egiteko formularioa saioa hasita: zure posta bakarrik eskatzen du, arrazoia aukerakoa da. Zure argitalpen publikoak eta Meta AIrekin hitz egiten duzuna hartzen ditu. Instagram Kontu Zentroan lotuta baduzu, bientzat balio du. EBtik kanpo, kontua pribatu jartzea da funtzionatzen duen gauza bakarra."
+        }
+      },
+      {
+        id: "instagram", min: 2, level: 1, url: "https://help.instagram.com/contact/233964459562201",
+        title: { es: "Instagram", en: "Instagram", eu: "Instagram" },
+        how: {
+          es: "El mismo formulario de oposición, desde Instagram: solo pide tu correo. Si ya lo enviaste desde Facebook con las cuentas vinculadas en el Centro de cuentas, no hace falta repetirlo. Fuera de la UE, pon la cuenta en privado.",
+          en: "The same objection form, from Instagram: it only asks for your email. If you already sent it from Facebook with both accounts linked in Accounts Center, no need to repeat it. Outside the EU, make your account private.",
+          eu: "Aurka egiteko formulario bera, Instagrametik: zure posta bakarrik eskatzen du. Facebooketik bidali bazenuen kontuak Kontu Zentroan lotuta, ez da errepikatu behar. EBtik kanpo, jarri kontua pribatu."
         }
       },
       {
@@ -267,30 +288,21 @@ const GROUPS = [
     },
     steps: [
       {
-        id: "shared-links", min: 4, level: 2,
-        services: [
-          { icon: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/#settings/DataControls" },
-          { icon: "claude", name: "Claude", url: "https://claude.ai/settings/data-privacy-controls" }
-        ],
-        title: { es: "Deja de compartir chats y artefactos públicos", en: "Stop sharing public chats and artifacts", eu: "Utzi txat eta artefaktu publikoak partekatzeari" },
+        id: "shared-chatgpt", min: 2, level: 2, icon: "chatgpt", url: "https://chatgpt.com/#settings/DataControls",
+        title: { es: "Borra los chats que compartiste en ChatGPT", en: "Delete the chats you shared on ChatGPT", eu: "Ezabatu ChatGPTn partekatu zenituen txatak" },
         how: {
-          es: "ChatGPT: Ajustes → Controles de datos → Enlaces compartidos → Gestionar. Claude: Ajustes → Privacidad → Tus datos, y en «Chats compartidos», «Artefactos compartidos» y «Sesiones de Code compartidas» pulsa «Gestionar». Cualquiera con el enlace puede verlos, no caducan y algunos han acabado en Google.",
-          en: "ChatGPT: Settings → Data controls → Shared links → Manage. Claude: Settings → Privacy → Your data, and click “Manage” next to “Shared chats”, “Shared artifacts” and “Shared Code sessions”. Anyone with the link can see them, they never expire and some have ended up on Google.",
-          eu: "ChatGPT: Ezarpenak → Datuen kontrolak → Partekatutako estekak → Kudeatu. Claude: Ezarpenak → Pribatutasuna → Zure datuak, eta sakatu «Kudeatu» partekatutako txatetan, artefaktuetan eta Code saioetan. Esteka duen edonork ikus ditzake, ez dira iraungitzen eta batzuk Googlen agertu dira."
+          es: "Ajustes → Controles de datos → Enlaces compartidos → Gestionar. Cualquiera con el enlace puede leerlos, no caducan y algunos han acabado en Google.",
+          en: "Settings → Data controls → Shared links → Manage. Anyone with the link can read them, they never expire and some have ended up on Google.",
+          eu: "Ezarpenak → Datuen kontrolak → Partekatutako estekak → Kudeatu. Esteka duen edonork irakur ditzake, ez dira iraungitzen eta batzuk Googlen agertu dira."
         }
       },
       {
-        id: "temporary", min: 1, level: 1,
-        services: [
-          { icon: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/?temporary-chat=true" },
-          { icon: "gemini", name: "Gemini", url: "https://gemini.google.com/app" },
-          { icon: "claude", name: "Claude", url: "https://claude.ai/new?incognito" }
-        ],
-        title: { es: "Usa el chat temporal para lo delicado", en: "Use temporary chat for sensitive things", eu: "Erabili txat tenporala gai delikatuetarako" },
+        id: "shared-claude", min: 3, level: 2, icon: "claude", url: "https://claude.ai/settings/data-privacy-controls",
+        title: { es: "Deja de compartir chats y artefactos de Claude", en: "Stop sharing Claude chats and artifacts", eu: "Utzi Clauderen txatak eta artefaktuak partekatzeari" },
         how: {
-          es: "ChatGPT y Gemini tienen chat temporal, y Claude, el de incógnito (el icono del fantasma): no queda en tu historial ni lo usan para recordar cosas de ti. Aun así lo guardan unos días por seguridad.",
-          en: "ChatGPT and Gemini have temporary chat, and Claude has incognito (the ghost icon): it stays out of your history and isn't used to remember things about you. They still keep it for a few days for safety.",
-          eu: "ChatGPTk eta Geminik txat tenporala dute, eta Claudek ezkutukoa (mamuaren ikonoa): ez da zure historian geratzen eta ez dute zutaz gauzak gogoratzeko erabiltzen. Hala ere, egun batzuz gordetzen dute segurtasunagatik."
+          es: "Ajustes → Privacidad → Tus datos, y en «Chats compartidos», «Artefactos compartidos» y «Sesiones de Code compartidas» pulsa «Gestionar». Cualquiera con el enlace puede verlos y no caducan.",
+          en: "Settings → Privacy → Your data, and click “Manage” next to “Shared chats”, “Shared artifacts” and “Shared Code sessions”. Anyone with the link can see them and they never expire.",
+          eu: "Ezarpenak → Pribatutasuna → Zure datuak, eta sakatu «Kudeatu» partekatutako txatetan, artefaktuetan eta Code saioetan. Esteka duen edonork ikus ditzake eta ez dira iraungitzen."
         }
       },
       {
@@ -358,37 +370,12 @@ const GROUPS = [
     },
     steps: [
       {
-        id: "rgpd", min: 10, level: 2, url: "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos", tool: "rgpd",
-        title: { es: "Pide a una empresa tus datos, o que los borre", en: "Ask a company for your data, or to delete it", eu: "Eskatu enpresa bati zure datuak, edo ezabatzeko" },
+        id: "rgpd", min: 15, level: 3, url: "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos", tool: "rights",
+        title: { es: "Pide a una empresa que borre tus datos, y reclama si no responde", en: "Ask a company to delete your data, and complain if it doesn't reply", eu: "Eskatu enpresa bati zure datuak ezabatzeko, eta erreklamatu erantzuten ez badu" },
         how: {
-          es: "Rellena el formulario y te sale la carta lista para enviar a su correo de privacidad. Incluye la opción de oponerte a que entrenen IA con tus datos.",
-          en: "Fill in the form and you get a letter ready to send to their privacy email. It includes the option to object to your data being used to train AI.",
-          eu: "Bete formularioa eta gutuna prest izango duzu haien pribatutasun-postara bidaltzeko. Zure datuekin AA entrena dezaten aurka egiteko aukera barne."
-        }
-      },
-      {
-        id: "aepd", min: 15, level: 3, url: "https://sedeagpd.gob.es/sede-electronica-web/", tool: "aepd",
-        title: { es: "Si no te responden en un mes, reclama ante la AEPD", en: "No reply within a month? Complain to the AEPD", eu: "Hilabetean erantzunik ez? Erreklamatu AEPDren aurrean" },
-        how: {
-          es: "La Agencia Española de Protección de Datos tramita las reclamaciones gratis. Prepara aquí el texto con las fechas de tu solicitud y preséntalo en su sede electrónica.",
-          en: "Spain's data protection authority handles complaints for free. Prepare the text here with your request's dates and file it on their website. Outside Spain, your country's authority does the same.",
-          eu: "Datuak Babesteko Espainiako Agentziak doan izapidetzen ditu erreklamazioak. Prestatu hemen testua zure eskaeraren datekin eta aurkeztu bere egoitza elektronikoan."
-        }
-      }
-    ]
-  },
-  {
-    id: "local",
-    short: { es: "IA en local", en: "Local AI", eu: "AA lokala" },
-    title: { es: "IA sin salir de tu ordenador", en: "AI that stays on your computer", eu: "Zure ordenagailutik irten gabeko AA" },
-    steps: [
-      {
-        id: "ollama", min: 15, level: 3, url: "https://ollama.com",
-        title: { es: "Ten un modelo en tu propio ordenador", en: "Run a model on your own computer", eu: "Izan eredu bat zure ordenagailuan" },
-        how: {
-          es: "Ollama ejecuta modelos abiertos en local. Para lo que no quieres que salga de tu máquina: documentos del trabajo, temas de salud, datos de otras personas.",
-          en: "Ollama runs open models locally. For anything you don't want leaving your machine: work documents, health questions, other people's data.",
-          eu: "Ollamak eredu irekiak lokalean exekutatzen ditu. Zure makinatik irtetea nahi ez duzunerako: laneko dokumentuak, osasun-gaiak, beste pertsona batzuen datuak."
+          es: "Rellena el formulario y te sale la carta para su correo de privacidad, con la opción de oponerte a que entrenen IA con tus datos. Si en un mes no responden, el mismo formulario te prepara la reclamación ante la AEPD para su sede electrónica.",
+          en: "Fill in the form and you get the letter for their privacy email, with the option to object to your data being used to train AI. If they don't reply within a month, the same form prepares the complaint to Spain's data protection authority (AEPD).",
+          eu: "Bete formularioa eta haien pribatutasun-postarako gutuna izango duzu, zure datuekin AA entrena dezaten aurka egiteko aukerarekin. Hilabetean erantzuten ez badute, formulario berak AEPDren aurreko erreklamazioa prestatzen dizu bere egoitza elektronikorako."
         }
       }
     ]

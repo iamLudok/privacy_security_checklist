@@ -8,7 +8,9 @@
 const toolData = {
   nombre: '', email: '', servicio: '', empresa: '', usuario: '', emailEmpresa: '',
   art15: true, art17: true, art21: false, ai: true, letterLang: 'es',
-  enviada: '', contacto: '', respuesta: 'none', respondida: ''
+  enviada: '', contacto: '', respuesta: 'none', respondida: '',
+  // Qué se prepara: la carta a la empresa ('rgpd') o la reclamación ante la AEPD ('aepd').
+  mode: 'rgpd'
 };
 
 const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -16,7 +18,8 @@ const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').re
 // =============================================
 // FORMULARIOS
 // =============================================
-function toolHtml(kind) {
+function toolHtml() {
+  const kind = toolData.mode;
   const T = t().tool;
   const v = k => escAttr(toolData[k]);
   const field = (name, label, attrs = '') =>
@@ -28,6 +31,11 @@ function toolHtml(kind) {
 
   return `
   <div class="tool" data-tool="${kind}">
+    <fieldset class="opts mode">
+      <legend>${T.mode}</legend>
+      ${radio('mode', 'rgpd', T.modeLetter)}
+      ${radio('mode', 'aepd', T.modeComplaint)}
+    </fieldset>
     <div class="tool-grid">
       ${field('nombre', T.nombre, 'autocomplete="name"')}
       ${field('email', T.email, 'type="email" autocomplete="email"')}
@@ -91,14 +99,14 @@ function wireTools(root) {
     if (!tool || !e.target.name) return;
     const el = e.target;
     toolData[el.name] = el.type === 'checkbox' ? el.checked : el.value;
-    // Al cambiar «¿respondieron?» aparece o desaparece la fecha de respuesta.
-    if (el.name === 'respuesta') {
+    // Cambiar entre carta y reclamación, o «¿respondieron?», cambia los campos: se repinta el formulario.
+    if (el.name === 'mode' || el.name === 'respuesta') {
       const fresh = document.createElement('div');
-      fresh.innerHTML = toolHtml(tool.dataset.tool);
-      tool.replaceWith(fresh.firstElementChild);
-      const next = root.querySelector(`.tool[data-tool="${tool.dataset.tool}"]`);
+      fresh.innerHTML = toolHtml();
+      const next = fresh.firstElementChild;
+      tool.replaceWith(next);
       updateToolOutput(next);
-      next.querySelector(`input[name="respuesta"][value="${el.value}"]`).focus();
+      next.querySelector(`input[name="${el.name}"][value="${el.value}"]`).focus();
       return;
     }
     updateToolOutput(tool);
