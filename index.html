@@ -3,125 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Bookmarks | iamLudok</title>
-  <meta name="description" content="Free and freemium AI tools, tested and recommended by iamLudok.">
+  <title>Que la IA no entrene con lo tuyo · Privacy Checklist</title>
+  <meta name="description" content="Una checklist de poco más de una hora para que tus datos dejen de entrenar modelos de IA ajenos.">
+  <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AI Bookmarks | iamLudok">
-  <meta property="og:description" content="Free and freemium AI tools, tested and recommended.">
-  <meta property="og:image" content="ai-bookmarks-logo.png">
+  <meta property="og:url" content="https://iamludok.github.io/privacy_checklist/">
+  <meta property="og:title" content="Que la IA no entrene con lo tuyo">
+  <meta property="og:description" content="Checklist para que ChatGPT, Gemini, Claude, Grok, LinkedIn o Meta no entrenen con tus datos.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AI Bookmarks | iamLudok">
-  <meta name="twitter:description" content="Free and freemium AI tools, tested and recommended.">
-  <link rel="icon" type="image/png" href="ai-bookmarks-logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content="Que la IA no entrene con lo tuyo">
+  <meta name="twitter:description" content="Checklist para que ChatGPT, Gemini, Claude, Grok, LinkedIn o Meta no entrenen con tus datos.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    // Antes de pintar: si el usuario eligió tema, se aplica; si no, manda el del sistema (CSS).
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  </script>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- Language selector (fixed top-right) -->
-<div class="top-right-controls">
-  <button class="lang-btn active" data-lang="es">ES</button>
-  <button class="lang-btn" data-lang="en">EN</button>
-  <button class="lang-btn" data-lang="eu">EU</button>
-</div>
-
-<div class="app">
-  <!-- Sidebar -->
-  <aside class="sidebar" aria-label="Navegación principal">
-    <div class="brand">
-      <img src="ai-bookmarks-logo.png" alt="logo" class="brand-logo">
-    </div>
-
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input type="text" class="search-input" id="searchInput" placeholder="buscar...">
-    </div>
-
-    <nav class="nav-section" aria-labelledby="lblCategories">
-      <div class="nav-label" id="lblCategories">categorías</div>
-      <div id="categoryNav"></div>
-    </nav>
-
-    <nav class="nav-section" aria-labelledby="lblPricing">
-      <div class="nav-label" id="lblPricing">precio</div>
-      <div id="pricingNav"></div>
-    </nav>
-
-    <div class="sidebar-footer">
-      <button class="stack-cta" id="stackBtn">
-        <span>⌘</span>
-        <span id="lblStack">arma tu stack</span>
-        <span class="arrow">→</span>
-      </button>
-      <button class="sub-action" id="favToggle">
-        <span>♥</span>
-        <span id="lblFavs">favs</span>
-      </button>
-      <button class="sub-action" id="suggestBtn">
-        <span>+</span>
-        <span id="lblSuggest">sugerir herramienta</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- Main content -->
-  <main>
-    <div class="content">
-      <div class="page-header">
-        <h1 class="page-title" id="pageTitle">Marcadores de IA</h1>
-        <p class="page-sub" id="pageSub">Mi selección de herramientas de IA gratuitas o freemium. Probadas y recomendadas.</p>
-        <div class="meta-row">
-          <div class="meta-counter" id="counter">// 0 / 0</div>
-          <div class="active-filters" id="activeFilters"></div>
-          <div class="sort-wrap">
-            <button class="sort-btn" id="sortBtn">
-              <span id="sortLabel">ordenar</span>
-              <span class="chevron">▾</span>
-            </button>
-            <div class="sort-menu" id="sortMenu"></div>
-          </div>
-        </div>
+  <main class="page">
+    <header class="top">
+      <div class="eyebrow"><i></i>Privacy Checklist</div>
+      <div class="controls">
+        <button class="lang" data-lang="es">ES</button>
+        <button class="lang" data-lang="en">EN</button>
+        <button class="lang" data-lang="eu">EU</button>
+        <button class="lang theme-btn" id="themeBtn">
+          <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
       </div>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="empty" style="display:none">
-        <div id="emptyText">// no results</div>
-      </div>
+    </header>
+
+    <h1 id="pageTitle"></h1>
+    <p class="sub" id="pageSub"></p>
+
+    <div class="levels" id="levels" role="group"></div>
+
+    <div class="bar bar-main">
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <span class="status" id="status"></span>
     </div>
+
+    <nav class="meters" id="meters"></nav>
+
+    <div class="level-banner" id="levelBanner" role="status" hidden></div>
+
+    <div id="checklist"></div>
+
+    <p class="note">
+      <span id="checkedText"></span>
+      <a id="reportLink" target="_blank" rel="noopener noreferrer"></a>
+    </p>
 
     <footer>
-      <span class="footer-prompt">$</span>
-      <p id="footerText">Marcadores de IA · 2026 · made by iamLudok</p>
+      <span id="footerText"></span>
+      <button class="link-btn" id="resetBtn"></button>
     </footer>
   </main>
-</div>
 
-
-<!-- Stack panel -->
-<div class="stack-backdrop" id="stackBackdrop"></div>
-<aside class="stack-panel" id="stackPanel" aria-label="Stack builder">
-  <div class="stack-bar">
-    <span class="s-dot"></span><span class="s-dot"></span><span class="s-dot"></span>
-    <span class="stack-bar-title">~/tools/build-stack.sh</span>
-    <button class="stack-close" id="stackClose">×</button>
-  </div>
-  <div class="stack-progress" id="stackProgress">
-    <div class="step current"></div>
-    <div class="step"></div>
-    <div class="step"></div>
-  </div>
-  <div class="stack-body" id="stackBody"></div>
-  <div class="stack-foot">
-    <button class="stack-back" id="stackBack" style="visibility:hidden">← atrás</button>
-    <span class="meta-counter" id="stackProgressLabel">// 1 / 3</span>
-  </div>
-</aside>
-
-<!-- Screensaver -->
-<div id="screensaver" class="screensaver" aria-hidden="true">
-  <span class="screensaver-hint">// press any key</span>
-</div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+  <script src="data.js"></script>
+  <script src="letters.js"></script>
+  <script src="tools.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
