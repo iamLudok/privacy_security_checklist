@@ -17,6 +17,8 @@ const I18N = {
     markDone: "marcar como hecho",
     levels: ["Básico", "Precavido", "Blindado"],
     summary: "Tu progreso",
+    toolsTitle: "Apps que recomiendo",
+    selfHosted: "autoalojado",
     back: "Todas las categorías",
     catsLabel: "Categorías",
     prev: "Anterior",
@@ -61,6 +63,8 @@ const I18N = {
     markDone: "mark as done",
     levels: ["Basic", "Cautious", "Armored"],
     summary: "Your progress",
+    toolsTitle: "Apps I recommend",
+    selfHosted: "self-hosted",
     back: "All categories",
     catsLabel: "Categories",
     prev: "Previous",
@@ -105,6 +109,8 @@ const I18N = {
     markDone: "egindakotzat markatu",
     levels: ["Oinarrizkoa", "Zuhurra", "Blindatua"],
     summary: "Zure aurrerapena",
+    toolsTitle: "Gomendatzen ditudan aplikazioak",
+    selfHosted: "norberak ostatatua",
     back: "Kategoria guztiak",
     catsLabel: "Kategoriak",
     prev: "Aurrekoa",
@@ -143,7 +149,7 @@ const I18N = {
 const GROUPS = [
   {
     id: "accounts",
-    desc: { es: "Contraseñas, segundo factor y filtraciones.", en: "Passwords, two-factor and breaches.", eu: "Pasahitzak, bigarren faktorea eta filtrazioak." },
+    desc: { es: "Contraseñas, segundo factor, filtraciones y archivos sospechosos.", en: "Passwords, two-factor, breaches and suspicious files.", eu: "Pasahitzak, bigarren faktorea, filtrazioak eta fitxategi susmagarriak." },
     short: { es: "Cuentas", en: "Accounts", eu: "Kontuak" },
     title: { es: "Tus cuentas", en: "Your accounts", eu: "Zure kontuak" },
     steps: [
@@ -181,6 +187,15 @@ const GROUPS = [
           es: "Empieza por tu correo, que es la llave del resto de cuentas, y sigue con las herramientas de IA que uses. Mejor con una app de autenticación que con SMS. En 2fa.directory ves qué servicios lo permiten.",
           en: "Start with your email, which is the key to every other account, then the AI tools you use. An authenticator app is better than SMS. 2fa.directory shows which services support it.",
           eu: "Hasi zure postarekin, beste kontu guztien giltza baita, eta jarraitu erabiltzen dituzun AA tresnekin. Hobe autentifikazio-aplikazio batekin SMS bidez baino. 2fa.directory-n ikus dezakezu zein zerbitzuk onartzen duten."
+        }
+      },
+      {
+        id: "virustotal", min: 2, level: 1, url: "https://www.virustotal.com/gui/home/upload",
+        title: { es: "Pasa por VirusTotal los archivos y enlaces que no esperabas", en: "Run files and links you weren’t expecting through VirusTotal", eu: "Pasatu espero ez zenituen fitxategiak eta estekak VirusTotal-etik" },
+        how: {
+          es: "Guárdalo en marcadores. Antes de abrir un adjunto o un enlace que te llega por correo, SMS o WhatsApp, súbelo o pégalo ahí: lo revisan decenas de antivirus a la vez. No subas documentos personales: lo que subes pueden verlo empresas de seguridad.",
+          en: "Bookmark it. Before opening an attachment or a link that reaches you by email, text or WhatsApp, upload or paste it there: dozens of antivirus engines check it at once. Don’t upload personal documents: security companies can see what you upload.",
+          eu: "Gorde laster-marketan. Posta, SMS edo WhatsApp bidez iristen zaizun eranskin edo esteka bat ireki aurretik, igo edo itsatsi hor: dozenaka antibirusek aztertzen dute aldi berean. Ez igo dokumentu pertsonalik: segurtasun-enpresek ikus dezakete igotzen duzuna."
         }
       },
       {
@@ -547,7 +562,854 @@ const GROUPS = [
   }
 ];
 
+// =============================================
+// APPS QUE RECOMIENDO
+// =============================================
+const TOOLS = [
+  {
+    "id": "security",
+    "title": {
+      "es": "Cuentas y seguridad",
+      "en": "Accounts and security",
+      "eu": "Kontuak eta segurtasuna"
+    },
+    "rows": [
+      {
+        "label": {
+          "es": "Gestor de contraseñas",
+          "en": "Password manager",
+          "eu": "Pasahitz-kudeatzailea"
+        },
+        "items": [
+          {
+            "id": "bitwarden",
+            "name": "Bitwarden",
+            "url": "https://bitwarden.com/",
+            "desc": {
+              "es": "Gratis, de código abierto y en todos tus dispositivos.",
+              "en": "Free, open source and on all your devices.",
+              "eu": "Doakoa, kode irekikoa eta zure gailu guztietan."
+            }
+          },
+          {
+            "id": "vaultwarden",
+            "name": "Vaultwarden",
+            "url": "https://github.com/dani-garcia/vaultwarden",
+            "self": true,
+            "desc": {
+              "es": "Servidor de Bitwarden ligero para alojarlo tú.",
+              "en": "A lightweight Bitwarden server you host yourself.",
+              "eu": "Zuk zeuk ostatatzeko Bitwarden zerbitzari arina."
+            }
+          },
+          {
+            "id": "keepassxc",
+            "name": "KeePassXC",
+            "url": "https://keepassxc.org/",
+            "icon": "offline-pm",
+            "desc": {
+              "es": "Sin nube: todo en un archivo cifrado en tu ordenador.",
+              "en": "No cloud: everything in an encrypted file on your computer.",
+              "eu": "Hodeirik gabe: dena fitxategi zifratu batean, zure ordenagailuan."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Segundo factor (2FA)",
+          "en": "Two-factor (2FA)",
+          "eu": "Bigarren faktorea (2FA)"
+        },
+        "items": [
+          {
+            "id": "aegis",
+            "name": "Aegis",
+            "url": "https://getaegis.app/",
+            "desc": {
+              "es": "Códigos 2FA en Android, con copias de seguridad cifradas.",
+              "en": "2FA codes on Android, with encrypted backups.",
+              "eu": "2FA kodeak Android-en, babeskopia zifratuekin."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Archivos y enlaces sospechosos",
+          "en": "Suspicious files and links",
+          "eu": "Fitxategi eta esteka susmagarriak"
+        },
+        "items": [
+          {
+            "id": "virustotal",
+            "name": "VirusTotal",
+            "url": "https://www.virustotal.com/gui/home/upload",
+            "desc": {
+              "es": "Los revisa con decenas de antivirus a la vez.",
+              "en": "Checks them with dozens of antivirus engines at once.",
+              "eu": "Dozenaka antibirusekin aztertzen ditu aldi berean."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "browsing",
+    "title": {
+      "es": "Navegar",
+      "en": "Browsing",
+      "eu": "Nabigatzea"
+    },
+    "rows": [
+      {
+        "label": {
+          "es": "Navegador",
+          "en": "Browser",
+          "eu": "Nabigatzailea"
+        },
+        "items": [
+          {
+            "id": "brave",
+            "name": "Brave",
+            "url": "https://brave.com/",
+            "desc": {
+              "es": "Bloquea rastreadores y anuncios; va sobre Chrome.",
+              "en": "Blocks trackers and ads; built on Chrome.",
+              "eu": "Jarraitzaileak eta iragarkiak blokeatzen ditu; Chrome-n oinarritua."
+            }
+          },
+          {
+            "id": "librewolf",
+            "name": "LibreWolf",
+            "url": "https://librewolf.net/",
+            "desc": {
+              "es": "Firefox sin telemetría y con uBlock Origin.",
+              "en": "Firefox without telemetry, with uBlock Origin.",
+              "eu": "Telemetriarik gabeko Firefox, uBlock Origin-ekin."
+            }
+          },
+          {
+            "id": "tor",
+            "name": "Tor Browser",
+            "url": "https://www.torproject.org/",
+            "desc": {
+              "es": "Oculta qué webs visitas y desde dónde.",
+              "en": "Hides which sites you visit and from where.",
+              "eu": "Zein webgune bisitatzen dituzun eta nondik ezkutatzen du."
+            }
+          },
+          {
+            "id": "vanadium",
+            "name": "Vanadium",
+            "url": "https://grapheneos.org/features#vanadium",
+            "icon": "grapheneos",
+            "desc": {
+              "es": "El navegador de GrapheneOS: Chromium reforzado.",
+              "en": "GrapheneOS’s browser: hardened Chromium.",
+              "eu": "GrapheneOS-en nabigatzailea: Chromium indartua."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Buscador",
+          "en": "Search engine",
+          "eu": "Bilatzailea"
+        },
+        "items": [
+          {
+            "id": "duckduckgo",
+            "name": "DuckDuckGo",
+            "url": "https://duckduckgo.com/",
+            "desc": {
+              "es": "Busca sin guardar tu historial ni hacerte un perfil.",
+              "en": "Searches without keeping your history or profiling you.",
+              "eu": "Bilatzen du zure historia gorde gabe eta zure profilik egin gabe."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "VPN",
+          "en": "VPN",
+          "eu": "VPN"
+        },
+        "items": [
+          {
+            "id": "protonvpn",
+            "name": "Proton VPN",
+            "url": "https://protonvpn.com/",
+            "desc": {
+              "es": "Tiene plan gratis sin límite de datos.",
+              "en": "Has a free plan with no data cap.",
+              "eu": "Datu-mugarik gabeko doako plana du."
+            }
+          },
+          {
+            "id": "mullvad",
+            "name": "Mullvad",
+            "url": "https://mullvad.net/en",
+            "desc": {
+              "es": "Sin cuenta ni correo: te dan un número y pagas.",
+              "en": "No account or email: you get a number and pay.",
+              "eu": "Konturik eta postarik gabe: zenbaki bat ematen dizute eta ordaintzen duzu."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Red de casa",
+          "en": "Home network",
+          "eu": "Etxeko sarea"
+        },
+        "items": [
+          {
+            "id": "pihole",
+            "name": "Pi-hole",
+            "url": "https://pi-hole.net/",
+            "self": true,
+            "desc": {
+              "es": "Bloquea anuncios y rastreadores en toda tu wifi.",
+              "en": "Blocks ads and trackers across your whole wifi.",
+              "eu": "Iragarkiak eta jarraitzaileak blokeatzen ditu zure wifi osoan."
+            }
+          },
+          {
+            "id": "tailscale",
+            "name": "Tailscale",
+            "url": "https://tailscale.com/",
+            "desc": {
+              "es": "Entra en tu servidor de casa desde fuera, sin abrir puertos.",
+              "en": "Reach your home server from anywhere, without opening ports.",
+              "eu": "Sartu zure etxeko zerbitzarian kanpotik, atakarik ireki gabe."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "talk",
+    "title": {
+      "es": "Comunicarte",
+      "en": "Talking to people",
+      "eu": "Komunikatzea"
+    },
+    "rows": [
+      {
+        "label": {
+          "es": "Mensajería",
+          "en": "Messaging",
+          "eu": "Mezularitza"
+        },
+        "items": [
+          {
+            "id": "signal",
+            "name": "Signal",
+            "url": "https://signal.org/es/",
+            "desc": {
+              "es": "Chats y llamadas cifrados de extremo a extremo.",
+              "en": "End-to-end encrypted chats and calls.",
+              "eu": "Muturretik muturrera zifratutako txatak eta deiak."
+            }
+          },
+          {
+            "id": "matrix",
+            "name": "Matrix",
+            "url": "https://matrix.org/",
+            "desc": {
+              "es": "Red de mensajería abierta y descentralizada.",
+              "en": "An open, decentralised messaging network.",
+              "eu": "Mezularitza-sare ireki eta deszentralizatua."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Comunidades",
+          "en": "Communities",
+          "eu": "Komunitateak"
+        },
+        "items": [
+          {
+            "id": "element",
+            "name": "Element",
+            "url": "https://element.io/",
+            "desc": {
+              "es": "App de Matrix para grupos, en vez de Discord o Slack.",
+              "en": "A Matrix app for groups, instead of Discord or Slack.",
+              "eu": "Taldeetarako Matrix aplikazioa, Discord edo Slack-en ordez."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Correo",
+          "en": "Email",
+          "eu": "Posta"
+        },
+        "items": [
+          {
+            "id": "protonmail",
+            "name": "Proton Mail",
+            "url": "https://proton.me/mail",
+            "desc": {
+              "es": "Correo cifrado, con sede en Suiza.",
+              "en": "Encrypted email, based in Switzerland.",
+              "eu": "Posta zifratua, Suitzan egoitza duena."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Cliente de correo",
+          "en": "Email client",
+          "eu": "Posta-bezeroa"
+        },
+        "items": [
+          {
+            "id": "k9mail",
+            "name": "K-9 Mail",
+            "url": "https://k9mail.app/",
+            "desc": {
+              "es": "Para Android; ahora es Thunderbird para Android.",
+              "en": "For Android; it’s now Thunderbird for Android.",
+              "eu": "Android-erako; orain Android-erako Thunderbird da."
+            }
+          },
+          {
+            "id": "thunderbird",
+            "name": "Thunderbird",
+            "url": "https://www.thunderbird.net/es-ES/",
+            "desc": {
+              "es": "Para el ordenador, con todas tus cuentas juntas.",
+              "en": "For your computer, with all your accounts together.",
+              "eu": "Ordenagailurako, zure kontu guztiak batera."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Alias de correo",
+          "en": "Email aliases",
+          "eu": "Posta-aliasak"
+        },
+        "items": [
+          {
+            "id": "simplelogin",
+            "name": "SimpleLogin",
+            "url": "https://simplelogin.io/",
+            "desc": {
+              "es": "Una dirección para cada web, reenviada a tu correo.",
+              "en": "One address per site, forwarded to your inbox.",
+              "eu": "Helbide bat webgune bakoitzeko, zure postara birbidalia."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "systems",
+    "title": {
+      "es": "Móvil y ordenador",
+      "en": "Phone and computer",
+      "eu": "Mugikorra eta ordenagailua"
+    },
+    "rows": [
+      {
+        "label": {
+          "es": "Sistema del móvil",
+          "en": "Phone OS",
+          "eu": "Mugikorraren sistema"
+        },
+        "items": [
+          {
+            "id": "grapheneos",
+            "name": "GrapheneOS",
+            "url": "https://grapheneos.org/",
+            "desc": {
+              "es": "Android sin Google y más protegido, para Pixel.",
+              "en": "Android without Google and better protected, for Pixel.",
+              "eu": "Googlerik gabeko Android babestuagoa, Pixel-erako."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Sistema del ordenador",
+          "en": "Computer OS",
+          "eu": "Ordenagailuaren sistema"
+        },
+        "items": [
+          {
+            "id": "whonix",
+            "name": "Whonix",
+            "url": "https://www.whonix.org/",
+            "desc": {
+              "es": "Pasa todo por Tor, dentro de una máquina virtual.",
+              "en": "Routes everything through Tor, inside a virtual machine.",
+              "eu": "Dena Tor bidez pasatzen du, makina birtual baten barruan."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Tiendas de apps (sin Google Play)",
+          "en": "App stores (no Google Play)",
+          "eu": "Aplikazio-dendak (Google Play gabe)"
+        },
+        "items": [
+          {
+            "id": "aurora",
+            "name": "Aurora Store",
+            "url": "https://auroraoss.com/",
+            "desc": {
+              "es": "Las apps de Google Play, sin cuenta de Google.",
+              "en": "Google Play’s apps, without a Google account.",
+              "eu": "Google Play-ko aplikazioak, Google konturik gabe."
+            }
+          },
+          {
+            "id": "accrescent",
+            "name": "Accrescent",
+            "url": "https://accrescent.app/",
+            "desc": {
+              "es": "Tienda centrada en seguridad, la que recomienda GrapheneOS.",
+              "en": "A security-focused store, the one GrapheneOS recommends.",
+              "eu": "Segurtasunean oinarritutako denda, GrapheneOS-ek gomendatzen duena."
+            }
+          },
+          {
+            "id": "droidify",
+            "name": "Droid-ify",
+            "url": "https://github.com/Droid-ify/client",
+            "desc": {
+              "es": "Apps libres de F-Droid, con una interfaz moderna.",
+              "en": "Free apps from F-Droid, with a modern interface.",
+              "eu": "F-Droid-eko aplikazio libreak, interfaze moderno batekin."
+            }
+          },
+          {
+            "id": "obtainium",
+            "name": "Obtainium",
+            "url": "https://obtainium.imranr.dev/",
+            "desc": {
+              "es": "Instala y actualiza apps directamente desde GitHub y otras webs.",
+              "en": "Installs and updates apps straight from GitHub and other sites.",
+              "eu": "Aplikazioak zuzenean GitHub-etik eta beste webgune batzuetatik instalatu eta eguneratzen ditu."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Apps del móvil",
+          "en": "Phone apps",
+          "eu": "Mugikorreko aplikazioak"
+        },
+        "items": [
+          {
+            "id": "exodus",
+            "name": "Exodus Privacy",
+            "url": "https://exodus-privacy.eu.org/en/page/what/#android-app",
+            "desc": {
+              "es": "Te dice qué rastreadores lleva cada app de Android.",
+              "en": "Tells you which trackers each Android app carries.",
+              "eu": "Android aplikazio bakoitzak zein jarraitzaile dituen esaten dizu."
+            }
+          },
+          {
+            "id": "orbot",
+            "name": "Orbot",
+            "url": "https://orbot.app/en/",
+            "desc": {
+              "es": "Pasa por Tor las apps que elijas.",
+              "en": "Routes the apps you choose through Tor.",
+              "eu": "Zuk aukeratutako aplikazioak Tor bidez pasatzen ditu."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Calendario y apps básicas",
+          "en": "Calendar and basic apps",
+          "eu": "Egutegia eta oinarrizko aplikazioak"
+        },
+        "items": [
+          {
+            "id": "fossify",
+            "name": "Fossify",
+            "url": "https://www.fossify.org/",
+            "desc": {
+              "es": "Calendario, galería, notas… sin anuncios ni rastreadores.",
+              "en": "Calendar, gallery, notes… no ads or trackers.",
+              "eu": "Egutegia, galeria, oharrak… iragarkirik eta jarraitzailerik gabe."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "files",
+    "title": {
+      "es": "Tus archivos",
+      "en": "Your files",
+      "eu": "Zure fitxategiak"
+    },
+    "rows": [
+      {
+        "label": {
+          "es": "Nube y copias",
+          "en": "Cloud and backups",
+          "eu": "Hodeia eta kopiak"
+        },
+        "items": [
+          {
+            "id": "nextcloud",
+            "name": "Nextcloud",
+            "url": "https://nextcloud.com/",
+            "self": true,
+            "desc": {
+              "es": "Tu propia nube: archivos, fotos, contactos y copias.",
+              "en": "Your own cloud: files, photos, contacts and backups.",
+              "eu": "Zure hodei propioa: fitxategiak, argazkiak, kontaktuak eta kopiak."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Notas",
+          "en": "Notes",
+          "eu": "Oharrak"
+        },
+        "items": [
+          {
+            "id": "obsidian",
+            "name": "Obsidian",
+            "url": "https://obsidian.md/",
+            "desc": {
+              "es": "Notas en archivos de texto, en tu dispositivo.",
+              "en": "Notes as text files, on your device.",
+              "eu": "Oharrak testu-fitxategietan, zure gailuan."
+            }
+          },
+          {
+            "id": "nextcloud-notes",
+            "name": "Nextcloud Notes",
+            "url": "https://apps.nextcloud.com/apps/notes",
+            "icon": "nextcloud",
+            "self": true,
+            "desc": {
+              "es": "Notas en tu Nextcloud, sincronizadas con el móvil.",
+              "en": "Notes in your Nextcloud, synced with your phone.",
+              "eu": "Oharrak zure Nextcloud-en, mugikorrarekin sinkronizatuta."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Tareas y proyectos",
+          "en": "Tasks and projects",
+          "eu": "Zereginak eta proiektuak"
+        },
+        "items": [
+          {
+            "id": "nextcloud-deck",
+            "name": "Nextcloud Deck",
+            "url": "https://apps.nextcloud.com/apps/deck",
+            "icon": "nextcloud",
+            "self": true,
+            "desc": {
+              "es": "Tableros de tareas, como Trello, en tu Nextcloud.",
+              "en": "Task boards, like Trello, in your Nextcloud.",
+              "eu": "Zeregin-taulak, Trello bezala, zure Nextcloud-en."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Calendario y contactos",
+          "en": "Calendar and contacts",
+          "eu": "Egutegia eta kontaktuak"
+        },
+        "items": [
+          {
+            "id": "nextcloud-calendar",
+            "name": "Nextcloud Calendar",
+            "url": "https://apps.nextcloud.com/apps/calendar",
+            "icon": "nextcloud",
+            "self": true,
+            "desc": {
+              "es": "Tu calendario en tu Nextcloud, sincronizado con el móvil.",
+              "en": "Your calendar in your Nextcloud, synced with your phone.",
+              "eu": "Zure egutegia zure Nextcloud-en, mugikorrarekin sinkronizatuta."
+            }
+          },
+          {
+            "id": "davx5",
+            "name": "DAVx⁵",
+            "url": "https://www.davx5.com/",
+            "desc": {
+              "es": "Sincroniza calendarios y contactos del móvil con tu Nextcloud.",
+              "en": "Syncs your phone’s calendars and contacts with your Nextcloud.",
+              "eu": "Mugikorreko egutegiak eta kontaktuak zure Nextcloud-ekin sinkronizatzen ditu."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Marcadores",
+          "en": "Bookmarks",
+          "eu": "Laster-markak"
+        },
+        "items": [
+          {
+            "id": "floccus",
+            "name": "Floccus",
+            "url": "https://floccus.org/",
+            "desc": {
+              "es": "Sincroniza marcadores entre navegadores con tu Nextcloud.",
+              "en": "Syncs bookmarks across browsers using your Nextcloud.",
+              "eu": "Laster-markak nabigatzaileen artean sinkronizatzen ditu zure Nextcloud-ekin."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Ofimática",
+          "en": "Office suite",
+          "eu": "Bulegotika"
+        },
+        "items": [
+          {
+            "id": "collabora",
+            "name": "Collabora Office",
+            "url": "https://www.collaboraonline.com/es/collabora-office/",
+            "desc": {
+              "es": "Documentos, hojas de cálculo y presentaciones, basada en LibreOffice.",
+              "en": "Documents, spreadsheets and slides, based on LibreOffice.",
+              "eu": "Dokumentuak, kalkulu-orriak eta aurkezpenak, LibreOffice-n oinarrituta."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Enviar archivos",
+          "en": "Sending files",
+          "eu": "Fitxategiak bidaltzea"
+        },
+        "items": [
+          {
+            "id": "swisstransfer",
+            "name": "SwissTransfer",
+            "url": "https://www.swisstransfer.com/es",
+            "desc": {
+              "es": "Hasta 50 GB gratis, con servidores en Suiza.",
+              "en": "Up to 50 GB free, with servers in Switzerland.",
+              "eu": "50 GB arte doan, Suitzako zerbitzariekin."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Fotos, música y vídeo",
+          "en": "Photos, music and video",
+          "eu": "Argazkiak, musika eta bideoa"
+        },
+        "items": [
+          {
+            "id": "immich",
+            "name": "Immich",
+            "url": "https://immich.app/",
+            "self": true,
+            "desc": {
+              "es": "Tus fotos, como un Google Fotos propio.",
+              "en": "Your photos, like your own Google Photos.",
+              "eu": "Zure argazkiak, zure Google Argazkiak bezala."
+            }
+          },
+          {
+            "id": "navidrome",
+            "name": "Navidrome",
+            "url": "https://www.navidrome.org/",
+            "self": true,
+            "desc": {
+              "es": "Tu música, como un Spotify propio.",
+              "en": "Your music, like your own Spotify.",
+              "eu": "Zure musika, zure Spotify bezala."
+            }
+          },
+          {
+            "id": "jellyfin",
+            "name": "Jellyfin",
+            "url": "https://jellyfin.org/",
+            "self": true,
+            "desc": {
+              "es": "Tus pelis y series, como un Netflix propio.",
+              "en": "Your films and shows, like your own Netflix.",
+              "eu": "Zure filmak eta telesailak, zure Netflix bezala."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ludok",
+    "title": {
+      "es": "Mis apps (Ludok)",
+      "en": "My apps (Ludok)",
+      "eu": "Nire aplikazioak (Ludok)"
+    },
+    "desc": {
+      "es": "Apps para Android que hago yo: sin cuentas ni anuncios, y tus datos se quedan en tu móvil.",
+      "en": "Android apps I make: no accounts or ads, and your data stays on your phone.",
+      "eu": "Nik egiten ditudan Android aplikazioak: konturik eta iragarkirik gabe, eta zure datuak zure mugikorrean geratzen dira."
+    },
+    "rows": [
+      {
+        "label": {
+          "es": "Casa",
+          "en": "Home",
+          "eu": "Etxea"
+        },
+        "items": [
+          {
+            "id": "ludok-home",
+            "name": "Ludok Home",
+            "url": "https://iamludok.github.io/ludok-apps-web/apps/home/",
+            "self": true,
+            "desc": {
+              "es": "Tareas, medicinas, gastos del coche y listas.",
+              "en": "Tasks, medicines, car costs and lists.",
+              "eu": "Zereginak, botikak, autoaren gastuak eta zerrendak."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Viajes",
+          "en": "Travel",
+          "eu": "Bidaiak"
+        },
+        "items": [
+          {
+            "id": "ludok-been",
+            "name": "Ludok Been",
+            "url": "https://iamludok.github.io/ludok-apps-web/apps/been/",
+            "desc": {
+              "es": "Los países que has visitado, en un mapa del mundo.",
+              "en": "The countries you’ve visited, on a world map.",
+              "eu": "Bisitatu dituzun herrialdeak, munduko mapa batean."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Series, pelis y libros",
+          "en": "Shows, films and books",
+          "eu": "Telesailak, filmak eta liburuak"
+        },
+        "items": [
+          {
+            "id": "ludok-time",
+            "name": "Ludok Time",
+            "url": "https://iamludok.github.io/ludok-apps-web/apps/time/",
+            "desc": {
+              "es": "Todo lo que ves y lees, y cuándo sale lo siguiente.",
+              "en": "Everything you watch and read, and when the next one comes out.",
+              "eu": "Ikusten eta irakurtzen duzun guztia, eta hurrengoa noiz ateratzen den."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Cartera",
+          "en": "Wallet",
+          "eu": "Zorroa"
+        },
+        "items": [
+          {
+            "id": "ludok-wallet",
+            "name": "Ludok Wallet",
+            "url": "https://iamludok.github.io/ludok-apps-web/apps/wallet/",
+            "desc": {
+              "es": "Tarjetas de visita, entradas y tu colección de vinilos.",
+              "en": "Business cards, tickets and your vinyl collection.",
+              "eu": "Bisita-txartelak, sarrerak eta zure binilo-bilduma."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Cuadrilla",
+          "en": "Friends",
+          "eu": "Koadrila"
+        },
+        "items": [
+          {
+            "id": "ludok-count",
+            "name": "Ludok Count",
+            "url": "https://iamludok.github.io/ludok-apps-web/apps/count/",
+            "desc": {
+              "es": "Sushi, rondas, mus y gastos de la cuadrilla.",
+              "en": "Sushi, rounds, card games and the group’s expenses.",
+              "eu": "Sushia, txandak, musa eta koadrilaren gastuak."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Música",
+          "en": "Music",
+          "eu": "Musika"
+        },
+        "items": [
+          {
+            "id": "ludok-sound",
+            "name": "Ludok Sound",
+            "url": "https://iamludok.github.io/ludok-apps-web/apps/sound/",
+            "self": true,
+            "desc": {
+              "es": "Tu música en tu propio servidor, para escuchar y pinchar.",
+              "en": "Your music on your own server, to listen to and DJ.",
+              "eu": "Zure musika zure zerbitzari propioan, entzuteko eta jartzeko."
+            }
+          }
+        ]
+      }
+    ]
+  }
+];
+
+
 // En Node (la CLI) se exporta; en el navegador quedan como variables globales.
 if (typeof module !== 'undefined') {
-  module.exports = { I18N, GROUPS };
+  module.exports = { I18N, GROUPS, TOOLS };
 }
