@@ -1,9 +1,9 @@
 {
-  "name": "privacy-checklist",
+  "name": "privacy-security-checklist",
   "version": "0.1.0",
-  "description": "Stop AI companies from training on your data: a privacy checklist with direct links, plus GDPR request and AEPD complaint letters. ES · EN · EU.",
+  "description": "Protect your digital footprint: a privacy and security checklist with direct links (AI training opt-outs, passwords, email, phone), plus GDPR request and AEPD complaint letters. ES · EN · EU.",
   "bin": {
-    "privacy-checklist": "cli/index.js"
+    "privacy-security-checklist": "cli/index.js"
   },
   "files": [
     "cli/",
@@ -15,6 +15,7 @@
   },
   "keywords": [
     "privacy",
+    "security",
     "ai",
     "gdpr",
     "rgpd",
@@ -23,13 +24,13 @@
     "cli",
     "ai-agents"
   ],
-  "homepage": "https://iamludok.github.io/privacy_checklist/",
+  "homepage": "https://iamludok.github.io/privacy_security_checklist/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iamLudok/privacy_checklist.git"
+    "url": "git+https://github.com/iamLudok/privacy_security_checklist.git"
   },
   "bugs": {
-    "url": "https://github.com/iamLudok/privacy_checklist/issues"
+    "url": "https://github.com/iamLudok/privacy_security_checklist/issues"
   },
   "author": "iamLudok",
   "license": "MIT"

@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Que la IA no entrene con lo tuyo · Privacy Checklist</title>
-  <meta name="description" content="Una checklist de poco más de una hora para que tus datos dejen de entrenar modelos de IA ajenos.">
+  <title>Protege tu huella digital · Privacy &amp; Security Checklist</title>
+  <meta name="description" content="Una checklist por categorías y niveles para proteger tu privacidad y tu seguridad: que la IA no entrene con tus datos, contraseñas, correo, móvil y tus derechos RGPD.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://iamludok.github.io/privacy_checklist/">
-  <meta property="og:title" content="Que la IA no entrene con lo tuyo">
-  <meta property="og:description" content="Checklist para que ChatGPT, Gemini, Claude, Grok, LinkedIn o Meta no entrenen con tus datos.">
+  <meta property="og:url" content="https://iamludok.github.io/privacy_security_checklist/">
+  <meta property="og:title" content="Protege tu huella digital">
+  <meta property="og:description" content="Cosas concretas que hacer, con el enlace directo a cada una: IA, contraseñas, correo, móvil y tus derechos.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Que la IA no entrene con lo tuyo">
-  <meta name="twitter:description" content="Checklist para que ChatGPT, Gemini, Claude, Grok, LinkedIn o Meta no entrenen con tus datos.">
+  <meta name="twitter:title" content="Protege tu huella digital">
+  <meta name="twitter:description" content="Cosas concretas que hacer, con el enlace directo a cada una: IA, contraseñas, correo, móvil y tus derechos.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     // Antes de pintar: si el usuario eligió tema, se aplica; si no, manda el del sistema (CSS).
@@ -25,7 +25,7 @@
 <body>
   <main class="page">
     <header class="top">
-      <div class="eyebrow"><i></i>Privacy Checklist</div>
+      <h1 class="eyebrow" id="pageTitle"><i></i><span></span></h1>
       <div class="controls">
         <button class="lang" data-lang="es">ES</button>
         <button class="lang" data-lang="en">EN</button>
@@ -37,21 +37,31 @@
       </div>
     </header>
 
-    <h1 id="pageTitle"></h1>
-    <p class="sub" id="pageSub"></p>
+    <!-- Portada: todas las categorías -->
+    <section id="home">
+      <p class="intro" id="pageSub"></p>
+      <section class="summary" id="summary" aria-labelledby="summaryTitle">
+        <div class="summary-head">
+          <h2 id="summaryTitle"></h2>
+          <span class="status" id="status"></span>
+        </div>
+        <div class="summary-levels" id="summaryLevels"></div>
+      </section>
+      <nav class="cats" id="cats"></nav>
+    </section>
 
-    <div class="levels" id="levels" role="group"></div>
-
-    <div class="bar bar-main">
-      <div class="track"><div class="fill" id="progressFill"></div></div>
-      <span class="status" id="status"></span>
-    </div>
-
-    <nav class="meters" id="meters"></nav>
-
-    <div class="level-banner" id="levelBanner" role="status" hidden></div>
-
-    <div id="checklist"></div>
+    <!-- Una categoría: sus pasos de los tres niveles -->
+    <section id="category" hidden>
+      <a class="back" id="backLink" href="#"></a>
+      <h1 class="cat-title" id="catTitle" tabindex="-1"></h1>
+      <p class="sub" id="catIntro"></p>
+      <div class="bar">
+        <div class="track"><div class="fill" id="catFill"></div></div>
+        <span class="status" id="catStatus"></span>
+      </div>
+      <div id="checklist"></div>
+      <nav class="pager" id="pager"></nav>
+    </section>
 
     <p class="note">
       <span id="checkedText"></span>

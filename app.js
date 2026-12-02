@@ -1,4 +1,4 @@
-const REPO = 'https://github.com/iamLudok/privacy_checklist';
+const REPO = 'https://github.com/iamLudok/privacy_security_checklist';
 const ALL_STEPS = GROUPS.flatMap(g => g.steps);
 const STEP_IDS = new Set(ALL_STEPS.map(s => s.id));
 const LEVELS = [1, 2, 3];
@@ -6,27 +6,28 @@ const CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" s
 
 // Ignora ids de pasos que ya no existen
 const loadSet = key => new Set(JSON.parse(localStorage.getItem(key) || '[]').filter(id => STEP_IDS.has(id)));
+localStorage.removeItem('level'); // de cuando la web iba por niveles
 
 const state = {
   lang: localStorage.getItem('lang') || 'es',
-  // Todo el mundo entra en «Lo básico»; luego puede subir o saltar de nivel.
-  level: LEVELS.includes(Number(localStorage.getItem('level'))) ? Number(localStorage.getItem('level')) : 1,
   done: loadSet('privacyDone'),
   // Pasos de servicios que la persona no usa: no cuentan para el progreso.
   skipped: loadSet('privacySkipped'),
-  openTool: null
+  openTool: null,
+  // Categoría abierta (sale del #hash); null = portada.
+  cat: null
 };
 
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const t = () => I18N[state.lang];
+const L = obj => obj[state.lang];
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
 const levelName = l => t().levels[l - 1];
 
 function save() {
   localStorage.setItem('privacyDone', JSON.stringify([...state.done]));
   localStorage.setItem('privacySkipped', JSON.stringify([...state.skipped]));
-  localStorage.setItem('level', state.level);
 }
 
 // Tema que se ve ahora: el elegido o, si no hay, el del sistema.
@@ -35,25 +36,30 @@ function currentTheme() {
     || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 }
 
-const inLevel = (s, l = state.level) => s.level === l;
-const counts = (steps) => {
+// Hechos sobre los pasos que cuentan (sin los «No lo uso») y minutos que faltan.
+const counts = steps => {
   const active = steps.filter(s => !state.skipped.has(s.id));
   const n = active.filter(s => state.done.has(s.id)).length;
-  return { n, total: active.length, active };
+  const min = active.filter(s => !state.done.has(s.id)).reduce((a, s) => a + s.min, 0);
+  return { n, total: active.length, min };
 };
-const levelComplete = l => {
-  const { n, total } = counts(ALL_STEPS.filter(s => inLevel(s, l)));
-  return n === total;
-};
+const ratio = ({ n, total }) => (total ? `${(n / total) * 100}%` : '100%');
+const countText = ({ n, total }) => (total ? `${n}/${total}` : '–');
+const statusText = c => `${fill(t().progress, c)} · ${c.n === c.total ? t().allDone : fill(t().remaining, c)}`;
+const currentGroup = () => GROUPS.find(g => g.id === state.cat);
+const levelsOf = g => LEVELS.filter(l => g.steps.some(s => s.level === l));
+const stepsAt = (g, l) => g.steps.filter(s => s.level === l);
 
 // =============================================
 // RENDER
 // =============================================
 function renderLabels() {
   document.documentElement.lang = state.lang;
-  document.title = t().docTitle;
-  $('#pageTitle').textContent = t().title;
+  const g = currentGroup();
+  document.title = g ? `${L(g.title)} · Privacy & Security Checklist` : t().docTitle;
+  $('#pageTitle span').textContent = t().title;
   $('#pageSub').textContent = t().subtitle;
+  $('#backLink').textContent = `← ${t().back}`;
   $('#resetBtn').textContent = t().reset;
   $('#checkedText').textContent = t().checked + ' ';
   $('#reportLink').textContent = t().report;
@@ -63,52 +69,69 @@ function renderLabels() {
   $$('.lang[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
 }
 
-function renderLevels() {
-  $('#levels').setAttribute('aria-label', t().levelsLabel);
-  $('#levels').innerHTML = LEVELS.map(l => `
-    <button class="level${l === state.level ? ' active' : ''}" data-level="${l}" aria-pressed="${l === state.level}">
-      ${levelComplete(l) ? CHECK_SVG : `<span class="level-num">${l}</span>`}${levelName(l)}
-    </button>`).join('');
-}
-
-function renderProgress() {
-  const { n, total, active } = counts(ALL_STEPS.filter(s => inLevel(s)));
-  const min = active.filter(s => !state.done.has(s.id)).reduce((a, s) => a + s.min, 0);
-  $('#progressFill').style.width = total ? `${(n / total) * 100}%` : '100%';
-  $('#status').textContent = `${fill(t().progress, { n, total })} · ${n === total ? t().allDone : fill(t().remaining, { min })}`;
-  $('#resetBtn').hidden = state.done.size === 0 && state.skipped.size === 0;
-  renderMeters();
-  renderLevels();
-  renderBanner(n, total);
-}
-
-// Al terminar un nivel, se invita a pasar al siguiente.
-function renderBanner(n, total) {
-  const banner = $('#levelBanner');
-  if (n < total) { banner.hidden = true; return; }
-  const next = LEVELS.find(l => l > state.level && !levelComplete(l)) || LEVELS.find(l => !levelComplete(l));
-  banner.hidden = false;
-  const msg = total === 0 ? t().levelEmpty : fill(t().levelDone, { level: levelName(state.level) });
-  banner.innerHTML = next
-    ? `<span>${msg}</span><button class="btn-primary" data-level="${next}">${fill(t().levelNext, { next: levelName(next) })}</button>`
-    : `<span>${t().allLevels}</span>`;
-}
-
-// Un medidor por bloque del nivel abierto: hechos sobre los pasos que cuentan (sin los «No lo uso»).
-function renderMeters() {
-  $('#meters').setAttribute('aria-label', t().metersLabel);
-  $('#meters').innerHTML = GROUPS.filter(g => g.steps.some(s => inLevel(s))).map(g => {
-    const { n, total } = counts(g.steps.filter(s => inLevel(s)));
-    const complete = total > 0 && n === total;
+// Portada: progreso total y una tarjeta por categoría, con una barrita por nivel.
+function renderHome() {
+  const all = counts(ALL_STEPS);
+  $('#summaryTitle').textContent = t().summary;
+  $('#status').textContent = statusText(all);
+  $('#summaryLevels').innerHTML = radarSvg() + `<div class="rings">${LEVELS.map(ringHtml).join('')}</div>`;
+  $('#cats').setAttribute('aria-label', t().catsLabel);
+  $('#cats').innerHTML = GROUPS.map(g => {
+    const c = counts(g.steps);
+    const bars = levelsOf(g).map(l => {
+      const lc = counts(stepsAt(g, l));
+      return `<span class="cat-level" title="${levelName(l)}: ${countText(lc)}"><i style="width:${ratio(lc)}"></i></span>`;
+    }).join('');
     return `
-    <a class="meter${complete ? ' complete' : ''}" href="#${g.id}" aria-label="${g.short[state.lang]}: ${fill(t().progress, { n, total })}">
-      <span class="meter-head">
-        <span class="meter-name">${g.short[state.lang]}</span>
-        <span class="meter-count">${total ? `${n}/${total}` : '–'}</span>
+    <a class="cat${c.total && c.n === c.total ? ' complete' : ''}" href="#${g.id}">
+      <span class="cat-head">
+        <span class="cat-name">${L(g.title)}</span>
+        <span class="cat-count">${countText(c)}</span>
       </span>
-      <span class="meter-track"><span class="meter-fill" style="width:${total ? (n / total) * 100 : 0}%"></span></span>
+      <span class="cat-desc">${L(g.desc)}</span>
+      <span class="cat-levels" aria-hidden="true">${bars}</span>
     </a>`;
   }).join('');
+}
+
+// Anillo de un nivel: porcentaje dentro, nombre y n/total al lado.
+function ringHtml(l) {
+  const c = counts(ALL_STEPS.filter(s => s.level === l));
+  const p = c.total ? c.n / c.total : 1;
+  const r = 26, len = 2 * Math.PI * r;
+  return `
+  <div class="ring" role="group" aria-label="${levelName(l)}: ${fill(t().progress, c)}">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="${r}" class="ring-track"/>
+      ${c.n ? `<circle cx="32" cy="32" r="${r}" class="ring-fill" stroke-dasharray="${len * p} ${len}" transform="rotate(-90 32 32)"/>` : ''}
+      <text x="32" y="36.5" text-anchor="middle">${Math.round(p * 100)}%</text>
+    </svg>
+    <span><span class="ring-name">${levelName(l)}</span><span class="ring-sub">${countText(c)}</span></span>
+  </div>`;
+}
+
+// Araña: una punta por categoría, a más hecho, más lejos del centro. Cada nombre lleva a su categoría.
+function radarSvg() {
+  const N = GROUPS.length, R = 100, cx = 190, cy = 140;
+  const pt = (i, v) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v];
+  };
+  const poly = v => GROUPS.map((g, i) => pt(i, v(i)).map(n => n.toFixed(1)).join(',')).join(' ');
+  const vals = GROUPS.map(g => { const c = counts(g.steps); return c.total ? c.n / c.total : 1; });
+  const shown = i => Math.max(vals[i], 0.04);
+  const grid = [0.25, 0.5, 0.75, 1].map(k => `<polygon points="${poly(() => k)}" class="radar-grid"/>`).join('');
+  const spokes = GROUPS.map((g, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="radar-grid"/>`; }).join('');
+  const labels = GROUPS.map((g, i) => {
+    const [x, y] = pt(i, 1.2);
+    const anchor = Math.abs(x - cx) < 8 ? 'middle' : x < cx ? 'end' : 'start';
+    return `<a href="#${g.id}"><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" class="radar-label">${L(g.short)}</text></a>`;
+  }).join('');
+  const dots = GROUPS.map((g, i) => {
+    const [x, y] = pt(i, shown(i));
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="radar-dot"><title>${L(g.title)}: ${countText(counts(g.steps))}</title></circle>`;
+  }).join('');
+  return `<svg class="radar" viewBox="0 0 380 280" role="img" aria-label="${t().summary}">${grid}${spokes}<polygon points="${poly(shown)}" class="radar-area"/>${dots}${labels}</svg>`;
 }
 
 function stepHtml(s) {
@@ -132,21 +155,54 @@ function stepHtml(s) {
   </li>`;
 }
 
-function renderChecklist() {
-  $('#checklist').innerHTML = GROUPS.filter(g => g.steps.some(s => inLevel(s))).map(g => `
-    <section class="group" id="${g.id}">
-      <h2>${g.title[state.lang]}</h2>
-      ${g.intro ? `<p class="group-intro">${g.intro[state.lang]}</p>` : ''}
-      <ol class="steps">${g.steps.filter(s => inLevel(s)).map(stepHtml).join('')}</ol>
-    </section>
-  `).join('');
+// Una categoría: su progreso y los pasos repartidos en los tres niveles.
+function renderCategory() {
+  const g = currentGroup();
+  $('#catTitle').textContent = L(g.title);
+  $('#catIntro').textContent = L(g.intro || g.desc);
+  $('#checklist').innerHTML = levelsOf(g).map(l => `
+    <section class="group" data-level="${l}">
+      <h2><span class="level-tag">${levelName(l)}</span><span class="level-count"></span></h2>
+      <ol class="steps">${stepsAt(g, l).map(stepHtml).join('')}</ol>
+    </section>`).join('');
   $$('#checklist .tool').forEach(updateToolOutput);
+
+  const i = GROUPS.indexOf(g);
+  const prev = GROUPS[i - 1], next = GROUPS[i + 1];
+  $('#pager').innerHTML =
+    (prev ? `<a class="pager-link" href="#${prev.id}"><small>← ${t().prev}</small>${L(prev.title)}</a>` : '<span></span>') +
+    (next ? `<a class="pager-link next" href="#${next.id}"><small>${t().next} →</small>${L(next.title)}</a>` : '');
+}
+
+// Lo que cambia al marcar un paso: barras y contadores, sin repintar la lista.
+function renderProgress() {
+  $('#resetBtn').hidden = state.done.size === 0 && state.skipped.size === 0;
+  const g = currentGroup();
+  if (!g) return renderHome();
+  const c = counts(g.steps);
+  $('#catFill').style.width = ratio(c);
+  $('#catStatus').textContent = statusText(c);
+  $$('#checklist .group').forEach(sec => {
+    sec.querySelector('.level-count').textContent = countText(counts(stepsAt(g, Number(sec.dataset.level))));
+  });
 }
 
 function render() {
   renderLabels();
+  $('#home').hidden = !!state.cat;
+  $('#category').hidden = !state.cat;
+  if (state.cat) renderCategory();
   renderProgress();
-  renderChecklist();
+}
+
+// La categoría va en el #hash: así funcionan el botón de atrás y los enlaces directos.
+function route(focus) {
+  const id = location.hash.slice(1);
+  state.cat = GROUPS.some(g => g.id === id) ? id : null;
+  state.openTool = null;
+  render();
+  window.scrollTo(0, 0);
+  if (focus && state.cat) $('#catTitle').focus({ preventScroll: true });
 }
 
 // Repinta solo un paso y devuelve el foco al mismo botón.
@@ -157,14 +213,6 @@ function updateStep(id, focusSel) {
   ($(`#step-${id} ${focusSel}`) || $(`#step-${id} .check`)).focus();
   save();
   renderProgress();
-}
-
-function setLevel(l) {
-  state.level = l;
-  state.openTool = null;
-  save();
-  renderProgress();
-  renderChecklist();
 }
 
 // =============================================
@@ -194,17 +242,7 @@ $('#checklist').addEventListener('click', e => {
 });
 wireTools($('#checklist'));
 
-$('#levels').addEventListener('click', e => {
-  const b = e.target.closest('.level');
-  if (b) setLevel(Number(b.dataset.level));
-});
-
-$('#levelBanner').addEventListener('click', e => {
-  const b = e.target.closest('[data-level]');
-  if (!b) return;
-  setLevel(Number(b.dataset.level));
-  $('#levels').scrollIntoView({ block: 'start' });
-});
+window.addEventListener('hashchange', () => route(true));
 
 $$('.lang[data-lang]').forEach(b => b.onclick = () => {
   state.lang = b.dataset.lang;
@@ -223,9 +261,8 @@ $('#resetBtn').onclick = () => {
   if (!confirm(t().resetConfirm)) return;
   state.done.clear();
   state.skipped.clear();
-  state.level = 1;
   save();
   render();
 };
 
-render();
+route(false);

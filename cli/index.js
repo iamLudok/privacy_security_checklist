@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =============================================
-// CLI de Privacy Checklist
+// CLI de Privacy & Security Checklist
 // Usa los mismos datos (data.js) y las mismas cartas (letters.js) que la web.
 // Sin dependencias: solo Node (parseArgs está desde la 18.3).
 // =============================================
@@ -10,7 +10,7 @@ const { I18N, GROUPS } = require('../data.js');
 const { buildRequest, buildComplaint } = require('../letters.js');
 const { version } = require('../package.json');
 
-const SITE = 'https://iamludok.github.io/privacy_checklist/';
+const SITE = 'https://iamludok.github.io/privacy_security_checklist/';
 const LANGS = ['es', 'en', 'eu'];
 const RIGHTS = { access: 15, erasure: 17, objection: 21 };
 const STEPS_WORD = { es: 'pasos', en: 'steps', eu: 'urrats' };
@@ -27,7 +27,7 @@ const dim = paint(2);
 const out = text => process.stdout.write(text + '\n');
 
 function fail(msg, hint) {
-  process.stderr.write(`privacy-checklist: ${msg}\n`);
+  process.stderr.write(`privacy-security-checklist: ${msg}\n`);
   if (hint) process.stderr.write(`${hint}\n`);
   process.exit(1);
 }
@@ -57,11 +57,11 @@ const stepJson = (s, lang) => ({
 
 // ---------- ayuda ----------
 const HELP = {
-  main: `privacy-checklist ${version}
-Stop AI companies from training on your data: the checklist from ${SITE}
+  main: `privacy-security-checklist ${version}
+Protect your digital footprint: the privacy & security checklist from ${SITE}
 
 Usage
-  privacy-checklist <command> [options]
+  privacy-security-checklist <command> [options]
 
 Commands
   list                 List the steps of a level
@@ -77,21 +77,21 @@ Global options
   -v, --version        Show version
 
 Examples
-  npx privacy-checklist list --level 1 --lang en
-  npx privacy-checklist show linkedin
-  npx privacy-checklist letter --service Instagram --company "Meta Platforms Ireland Ltd." \\
+  npx privacy-security-checklist list --level 1 --lang en
+  npx privacy-security-checklist show linkedin
+  npx privacy-security-checklist letter --service Instagram --company "Meta Platforms Ireland Ltd." \\
       --name "Ane Etxeberria" --email ane@example.com --rights access,erasure,objection`,
 
-  list: `privacy-checklist list [--level 1|2|3|all] [--group <id>] [--lang es|en|eu] [--json]
+  list: `privacy-security-checklist list [--level 1|2|3|all] [--group <id>] [--lang es|en|eu] [--json]
 
-  --level   1 = the basics, 2 = one step further, 3 = in depth, all = everything (default: 1)
+  --level   1 = basic, 2 = cautious, 3 = armored, all = everything (default: 1)
   --group   Only one section: ${GROUPS.map(g => g.id).join(', ')}`,
 
-  show: `privacy-checklist show <id> [--lang es|en|eu] [--json]
+  show: `privacy-security-checklist show <id> [--lang es|en|eu] [--json]
 
   <id>      Step id, as shown by "list" (e.g. chatgpt, linkedin, twofa)`,
 
-  letter: `privacy-checklist letter --service <name> [options]
+  letter: `privacy-security-checklist letter --service <name> [options]
 
 Writes a GDPR request letter to send to the company's privacy email.
 Nothing is sent or stored: the text is printed to stdout.
@@ -108,7 +108,7 @@ Nothing is sent or stored: the text is printed to stdout.
 
 Missing personal data is left as [PLACEHOLDERS] for you to fill in.`,
 
-  complaint: `privacy-checklist complaint --service <name> --sent <YYYY-MM-DD> [options]
+  complaint: `privacy-security-checklist complaint --service <name> --sent <YYYY-MM-DD> [options]
 
 Writes a complaint to the Spanish data protection authority (AEPD) for when a company
 did not answer your GDPR request within a month. Always in Spanish.
@@ -150,15 +150,15 @@ function cmdList(o, lang) {
       out(`  ${s.id.padEnd(pad)}  ${lvl}${s.title[lang]} ${dim(`(${s.min} min)`)}`);
     }
   }
-  out(dim(`\n→ privacy-checklist show <id>   ·   ${SITE}`));
+  out(dim(`\n→ privacy-security-checklist show <id>   ·   ${SITE}`));
 }
 
 function cmdShow(o, lang, id) {
-  if (!id) fail('missing step id', 'Usage: privacy-checklist show <id>   (see "privacy-checklist list --level all")');
+  if (!id) fail('missing step id', 'Usage: privacy-security-checklist show <id>   (see "privacy-security-checklist list --level all")');
   const s = STEPS.find(x => x.id === id);
   if (!s) {
     const close = STEPS.filter(x => x.id.includes(id) || id.includes(x.id)).map(x => x.id);
-    fail(`unknown step "${id}"`, close.length ? `Did you mean: ${close.join(', ')}?` : 'See "privacy-checklist list --level all" for all ids.');
+    fail(`unknown step "${id}"`, close.length ? `Did you mean: ${close.join(', ')}?` : 'See "privacy-security-checklist list --level all" for all ids.');
   }
   if (o.json) return out(JSON.stringify(stepJson(s, lang), null, 2));
 
@@ -168,7 +168,7 @@ function cmdShow(o, lang, id) {
   out('');
   out(wrap(s.how[lang]));
   if (s.url) out(`\n${s.url}`);
-  if (s.tool) out(dim('\n→ privacy-checklist letter --help   ·   privacy-checklist complaint --help'));
+  if (s.tool) out(dim('\n→ privacy-security-checklist letter --help   ·   privacy-security-checklist complaint --help'));
 }
 
 function parseRights(str) {
@@ -184,7 +184,7 @@ function checkDate(value, flag) {
 }
 
 function cmdLetter(o, lang) {
-  if (!o.service) fail('--service is required', 'Example: privacy-checklist letter --service Instagram');
+  if (!o.service) fail('--service is required', 'Example: privacy-security-checklist letter --service Instagram');
   const letterLang = o['letter-lang'] || (lang === 'en' ? 'en' : 'es');
   if (!['es', 'en'].includes(letterLang)) fail('--letter-lang must be es or en');
   const result = buildRequest({
@@ -195,7 +195,7 @@ function cmdLetter(o, lang) {
 }
 
 function cmdComplaint(o) {
-  if (!o.service) fail('--service is required', 'Example: privacy-checklist complaint --service Instagram --sent 2026-10-31');
+  if (!o.service) fail('--service is required', 'Example: privacy-security-checklist complaint --service Instagram --sent 2026-10-31');
   const result = buildComplaint({
     nombre: o.name, email: o.email, servicio: o.service, empresa: o.company, contacto: o.contact,
     ...parseRights(o.rights),
@@ -231,7 +231,7 @@ function main() {
       }
     });
   } catch (err) {
-    fail(err.message.split('\n')[0], 'Run "privacy-checklist --help" for usage.');
+    fail(err.message.split('\n')[0], 'Run "privacy-security-checklist --help" for usage.');
   }
   const { values: o, positionals } = parsed;
   const [command, arg] = positionals;
@@ -242,7 +242,7 @@ function main() {
     if (topic && !HELP[topic]) fail(`no help for "${topic}"`);
     return out(HELP[topic || 'main']);
   }
-  if (!COMMANDS[command]) fail(`unknown command "${command}"`, 'Commands: list, show, letter, complaint. Run "privacy-checklist --help".');
+  if (!COMMANDS[command]) fail(`unknown command "${command}"`, 'Commands: list, show, letter, complaint. Run "privacy-security-checklist --help".');
   if (o.help) return out(HELP[command]);
 
   const lang = o.lang || 'es';

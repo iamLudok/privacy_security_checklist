@@ -4,9 +4,9 @@
 
 const I18N = {
   es: {
-    docTitle: "Que la IA no entrene con lo tuyo · Privacy Checklist",
-    title: "Que la IA no entrene con lo tuyo.",
-    subtitle: "Ajustes concretos, con el enlace directo a cada uno, para que tus datos dejen de entrenar modelos ajenos. Empieza por lo básico y sube de nivel cuando quieras.",
+    docTitle: "Protege tu huella digital · Privacy & Security Checklist",
+    title: "Protege tu huella digital",
+    subtitle: "Cosas concretas que hacer, con el enlace directo a cada una. Elige una categoría y llega hasta donde te preocupe.",
     progress: "{n} de {total}",
     remaining: "{min} min",
     allDone: "todo hecho",
@@ -15,12 +15,13 @@ const I18N = {
     report: "avisar de un error",
     open: "Abrir",
     markDone: "marcar como hecho",
-    levels: ["Lo básico", "Un paso más", "A fondo"],
-    levelsLabel: "Nivel",
-    levelDone: "Ya tienes «{level}».",
-    levelNext: "Pasar a «{next}»",
-    levelEmpty: "En este nivel no queda nada que cuente: has marcado todo como «No lo uso».",
-    allLevels: "Has completado los tres niveles. Vuelve de vez en cuando: los menús cambian y añadiremos pasos nuevos.",
+    levels: ["Básico", "Precavido", "Blindado"],
+    summary: "Tu progreso",
+    back: "Todas las categorías",
+    catsLabel: "Categorías",
+    prev: "Anterior",
+    next: "Siguiente",
+    stepsWord: "pasos",
     toolOpen: "Preparar el texto",
     toolClose: "Cerrar",
     tool: {
@@ -40,17 +41,16 @@ const I18N = {
       noteAepd: "No se guarda ni se envía nada. Para presentarla en la sede necesitas certificado digital, Cl@ve o DNI electrónico. Adjunta la carta que enviaste y el justificante del envío."
     },
     skip: "No lo uso",
-    metersLabel: "Progreso por bloque",
     unskip: "Sí lo uso",
     resetConfirm: "¿Borrar todo tu progreso?",
     themeLight: "Cambiar a tema claro",
     themeDark: "Cambiar a tema oscuro",
-    footer: "Privacy Checklist · 2026 · made by iamLudok"
+    footer: "Privacy & Security Checklist · 2026 · made by iamLudok"
   },
   en: {
-    docTitle: "Don't let AI train on your stuff · Privacy Checklist",
-    title: "Don't let AI train on your stuff.",
-    subtitle: "Concrete settings, each with a direct link, to stop your data from training other people's models. Start with the basics and level up whenever you like.",
+    docTitle: "Protect your digital footprint · Privacy & Security Checklist",
+    title: "Protect your digital footprint",
+    subtitle: "Concrete things to do, each with a direct link. Pick a category and go as far as you care to.",
     progress: "{n} of {total}",
     remaining: "{min} min",
     allDone: "all done",
@@ -59,12 +59,13 @@ const I18N = {
     report: "report a mistake",
     open: "Open",
     markDone: "mark as done",
-    levels: ["The basics", "One step further", "In depth"],
-    levelsLabel: "Level",
-    levelDone: "You've got “{level}” done.",
-    levelNext: "Go to “{next}”",
-    levelEmpty: "Nothing left to count in this level: you've marked everything as “I don't use it”.",
-    allLevels: "You've completed all three levels. Come back now and then: menus change and we'll add new steps.",
+    levels: ["Basic", "Cautious", "Armored"],
+    summary: "Your progress",
+    back: "All categories",
+    catsLabel: "Categories",
+    prev: "Previous",
+    next: "Next",
+    stepsWord: "steps",
     toolOpen: "Prepare the text",
     toolClose: "Close",
     tool: {
@@ -84,17 +85,16 @@ const I18N = {
       noteAepd: "Nothing is stored or sent. The complaint is in Spanish because it goes to the Spanish authority; to file it online you need a digital certificate, Cl@ve or an electronic ID. Attach the letter you sent and proof of sending."
     },
     skip: "I don't use it",
-    metersLabel: "Progress by section",
     unskip: "I do use it",
     resetConfirm: "Clear all your progress?",
     themeLight: "Switch to light theme",
     themeDark: "Switch to dark theme",
-    footer: "Privacy Checklist · 2026 · made by iamLudok"
+    footer: "Privacy & Security Checklist · 2026 · made by iamLudok"
   },
   eu: {
-    docTitle: "AAk ez dezala zure datuekin entrenatu · Privacy Checklist",
-    title: "AAk ez dezala zure datuekin entrenatu.",
-    subtitle: "Ezarpen zehatzak, bakoitza bere esteka zuzenarekin, zure datuekin besteen ereduak entrena ez ditzaten. Hasi oinarrizkoarekin eta igo mailaz nahi duzunean.",
+    docTitle: "Babestu zure aztarna digitala · Privacy & Security Checklist",
+    title: "Babestu zure aztarna digitala",
+    subtitle: "Egin beharreko gauza zehatzak, bakoitza bere esteka zuzenarekin. Aukeratu kategoria bat eta iritsi nahi duzun arte.",
     progress: "{n} / {total}",
     remaining: "{min} min",
     allDone: "dena eginda",
@@ -103,12 +103,13 @@ const I18N = {
     report: "akats baten berri eman",
     open: "Ireki",
     markDone: "egindakotzat markatu",
-    levels: ["Oinarrizkoa", "Urrats bat gehiago", "Sakon"],
-    levelsLabel: "Maila",
-    levelDone: "«{level}» eginda duzu.",
-    levelNext: "Joan «{next}» mailara",
-    levelEmpty: "Maila honetan ez da ezer geratzen kontatzeko: dena «Ez dut erabiltzen» bezala markatu duzu.",
-    allLevels: "Hiru mailak osatu dituzu. Itzuli noizean behin: menuak aldatu egiten dira eta urrats berriak gehituko ditugu.",
+    levels: ["Oinarrizkoa", "Zuhurra", "Blindatua"],
+    summary: "Zure aurrerapena",
+    back: "Kategoria guztiak",
+    catsLabel: "Kategoriak",
+    prev: "Aurrekoa",
+    next: "Hurrengoa",
+    stepsWord: "urrats",
     toolOpen: "Testua prestatu",
     toolClose: "Itxi",
     tool: {
@@ -128,12 +129,11 @@ const I18N = {
       noteAepd: "Ez da ezer gordetzen ezta bidaltzen ere. Erreklamazioa gaztelaniaz dago, Espainiako agintaritzara doalako; egoitzan aurkezteko ziurtagiri digitala, Cl@ve edo NAN elektronikoa behar duzu. Erantsi bidali zenuen gutuna eta bidalketaren egiaztagiria."
     },
     skip: "Ez dut erabiltzen",
-    metersLabel: "Aurrerapena atalka",
     unskip: "Erabiltzen dut",
     resetConfirm: "Zure aurrerapen guztia ezabatu?",
     themeLight: "Gai argira aldatu",
     themeDark: "Gai ilunera aldatu",
-    footer: "Privacy Checklist · 2026 · made by iamLudok"
+    footer: "Privacy & Security Checklist · 2026 · made by iamLudok"
   }
 };
 
@@ -143,16 +143,17 @@ const I18N = {
 const GROUPS = [
   {
     id: "accounts",
+    desc: { es: "Contraseñas, segundo factor y filtraciones.", en: "Passwords, two-factor and breaches.", eu: "Pasahitzak, bigarren faktorea eta filtrazioak." },
     short: { es: "Cuentas", en: "Accounts", eu: "Kontuak" },
-    title: { es: "Primero, tus cuentas", en: "First, your accounts", eu: "Lehenik, zure kontuak" },
+    title: { es: "Tus cuentas", en: "Your accounts", eu: "Zure kontuak" },
     steps: [
       {
-        id: "pwned", min: 2, level: 1, url: "https://haveibeenpwned.com",
+        id: "pwned", min: 3, level: 1, url: "https://haveibeenpwned.com",
         title: { es: "Mira si tu correo ha salido en una filtración", en: "Check if your email has been in a breach", eu: "Begiratu zure posta filtrazio batean agertu den" },
         how: {
-          es: "Mete tu correo. Si aparece, cambia ya la contraseña de esos sitios, empezando por los que comparten contraseña con otros.",
-          en: "Enter your email. If it shows up, change the password on those sites now, starting with any that share a password with others.",
-          eu: "Sartu zure posta. Agertzen bada, aldatu orain gune horietako pasahitza, beste batzuekin pasahitza partekatzen dutenetatik hasita."
+          es: "Mete tu correo. Si aparece, cambia ya la contraseña de esos sitios, empezando por los que comparten contraseña con otros. Después, en «Notify me», apúntate para que te avise por correo de las filtraciones nuevas.",
+          en: "Enter your email. If it shows up, change the password on those sites now, starting with any that share a password with others. Then sign up under «Notify me» to get an email about new breaches.",
+          eu: "Sartu zure posta. Agertzen bada, aldatu orain gune horietako pasahitza, beste batzuekin pasahitza partekatzen dutenetatik hasita. Gero, «Notify me» atalean, eman izena filtrazio berrien abisuak postaz jasotzeko."
         }
       },
       {
@@ -165,6 +166,15 @@ const GROUPS = [
         }
       },
       {
+        id: "reuse", min: 20, level: 1, url: "https://bitwarden.com/help/reports/",
+        title: { es: "No reutilices contraseñas", en: "Don’t reuse passwords", eu: "Ez berrerabili pasahitzak" },
+        how: {
+          es: "Cuando una web sufre una filtración, prueban esa misma contraseña en todas las demás. Cambia las repetidas por una distinta en cada sitio, empezando por el correo y el banco. Bitwarden te dice cuántas tienes repetidas en Herramientas → Informes (ver cuáles es de pago); KeePassXC lo hace gratis en sus informes de la base de datos.",
+          en: "When a site is breached, attackers try that same password everywhere else. Replace repeated passwords with a different one for each site, starting with your email and bank. Bitwarden shows how many you reuse under Tools → Reports (seeing which ones is paid); KeePassXC does it for free in its database reports.",
+          eu: "Webgune batek filtrazio bat duenean, pasahitz bera beste guztietan probatzen dute. Aldatu errepikatutakoak gune bakoitzean desberdin batekin, posta eta bankutik hasita. Bitwardenek zenbat errepikatzen dituzun esaten dizu Tresnak → Txostenak atalean (zeintzuk diren ikustea ordainpekoa da); KeePassXCk doan egiten du datu-basearen txostenetan."
+        }
+      },
+      {
         id: "twofa", min: 10, level: 1, url: "https://2fa.directory",
         title: { es: "Activa la verificación en dos pasos", en: "Turn on two-factor authentication", eu: "Aktibatu bi urratseko egiaztapena" },
         how: {
@@ -174,18 +184,28 @@ const GROUPS = [
         }
       },
       {
-        id: "brave", min: 5, level: 2, url: "https://brave.com",
-        title: { es: "Cambia a un navegador que bloquee rastreadores", en: "Switch to a browser that blocks trackers", eu: "Aldatu jarraipena blokeatzen duen nabigatzaile batera" },
+        id: "browser-passwords", min: 10, level: 2, url: "https://bitwarden.com/help/import-data/",
+        title: { es: "Saca las contraseñas del navegador", en: "Get your passwords out of the browser", eu: "Atera pasahitzak nabigatzailetik" },
         how: {
-          es: "Brave bloquea rastreadores y anuncios por defecto. Tus marcadores de Chrome se importan en un minuto.",
-          en: "Brave blocks trackers and ads by default. Your Chrome bookmarks import in a minute.",
-          eu: "Brave-k jarraitzaileak eta iragarkiak blokeatzen ditu lehenespenez. Chrome-ko laster-markak minutu batean inportatzen dira."
+          es: "Las que guarda el navegador son lo primero que buscan los virus que roban contraseñas. Expórtalas desde los ajustes de contraseñas del navegador, impórtalas en tu gestor, bórralas del navegador y desactiva «Ofrecer guardar contraseñas». Borra también el archivo exportado.",
+          en: "Browser-saved passwords are the first thing password-stealing malware looks for. Export them from the browser’s password settings, import them into your manager, delete them from the browser and turn off “Offer to save passwords”. Delete the exported file too.",
+          eu: "Nabigatzaileak gordetzen dituenak dira pasahitzak lapurtzen dituzten birusek bilatzen duten lehen gauza. Esportatu nabigatzailearen pasahitz-ezarpenetatik, inportatu zure kudeatzailean, ezabatu nabigatzailetik eta desaktibatu pasahitzak gordetzea eskaintzeko aukera. Ezabatu esportatutako fitxategia ere."
+        }
+      },
+      {
+        id: "offline-pm", min: 30, level: 3, url: "https://keepassxc.org/",
+        title: { es: "Usa un gestor de contraseñas sin nube", en: "Use a password manager without the cloud", eu: "Erabili hodeirik gabeko pasahitz-kudeatzaile bat" },
+        how: {
+          es: "KeePassXC guarda todo en un archivo cifrado en tu ordenador, sin cuenta ni servidor de nadie. Si necesitas sincronizar entre dispositivos, aloja tu propio Bitwarden (Vaultwarden es la versión ligera). En los dos casos, haz copias de seguridad: si pierdes el archivo, lo pierdes todo.",
+          en: "KeePassXC keeps everything in an encrypted file on your computer, with no account and no one else’s server. If you need to sync across devices, self-host Bitwarden (Vaultwarden is the lightweight version). Either way, keep backups: lose the file and you lose everything.",
+          eu: "KeePassXCk dena zure ordenagailuko fitxategi zifratu batean gordetzen du, konturik gabe eta inoren zerbitzaririk gabe. Gailuen artean sinkronizatu behar baduzu, ostatatu zure Bitwarden propioa (Vaultwarden bertsio arina da). Bi kasuetan, egin segurtasun-kopiak: fitxategia galtzen baduzu, dena galtzen duzu."
         }
       }
     ]
   },
   {
     id: "training",
+    desc: { es: "Que ChatGPT, Gemini, Meta y compañía no entrenen con lo tuyo.", en: "Stop ChatGPT, Gemini, Meta and co. training on your data.", eu: "ChatGPT, Gemini, Meta eta gainerakoek zure datuekin entrena ez dezaten." },
     short: { es: "Entrenamiento de IA", en: "AI training", eu: "AA entrenamendua" },
     title: { es: "Que no entrenen IA con lo tuyo", en: "Stop AI training on your data", eu: "Ez dezatela AA entrenatu zure datuekin" },
     intro: {
@@ -279,6 +299,7 @@ const GROUPS = [
   },
   {
     id: "daily",
+    desc: { es: "Chats temporales, enlaces compartidos y lo que ve de tu pantalla.", en: "Temporary chats, shared links and what it sees of your screen.", eu: "Txat iragankorrak, partekatutako estekak eta zure pantailatik ikusten duena." },
     short: { es: "IA a diario", en: "Everyday AI", eu: "AA egunero" },
     title: { es: "IA en el día a día", en: "AI in everyday use", eu: "AA egunerokoan" },
     intro: {
@@ -306,6 +327,33 @@ const GROUPS = [
         }
       },
       {
+        id: "temp-chatgpt", min: 1, level: 2, icon: "chatgpt", url: "https://chatgpt.com/?temporary-chat=true",
+        title: { es: "Guarda en marcadores el chat temporal de ChatGPT", en: "Bookmark ChatGPT’s temporary chat", eu: "Gorde laster-marketan ChatGPTren txat iragankorra" },
+        how: {
+          es: "Este enlace abre ChatGPT directamente en chat temporal: no se guarda en el historial ni se usa para entrenar. Guárdalo y úsalo para lo personal.",
+          en: "This link opens ChatGPT straight in a temporary chat: it isn’t saved to your history or used for training. Save it and use it for anything personal.",
+          eu: "Esteka honek ChatGPT txat iragankorrean irekitzen du zuzenean: ez da historian gordetzen eta ez da entrenatzeko erabiltzen. Gorde eta erabili gauza pertsonaletarako."
+        }
+      },
+      {
+        id: "temp-claude", min: 1, level: 2, icon: "claude", url: "https://claude.ai/new?incognito",
+        title: { es: "Guarda en marcadores el chat incógnito de Claude", en: "Bookmark Claude’s incognito chat", eu: "Gorde laster-marketan Clauderen txat ezkutua" },
+        how: {
+          es: "Este enlace abre Claude directamente en modo incógnito: el chat no se guarda en tu historial ni se usa para entrenar. Guárdalo y úsalo para lo personal.",
+          en: "This link opens Claude straight in incognito mode: the chat isn’t saved to your history or used for training. Save it and use it for anything personal.",
+          eu: "Esteka honek Claude modu ezkutuan irekitzen du zuzenean: txata ez da historian gordetzen eta ez da entrenatzeko erabiltzen. Gorde eta erabili gauza pertsonaletarako."
+        }
+      },
+      {
+        id: "temp-gemini", min: 1, level: 2, icon: "gemini", url: "https://gemini.google.com/app",
+        title: { es: "Localiza el chat temporal de Gemini", en: "Find Gemini’s temporary chat", eu: "Aurkitu Geminiren txat iragankorra" },
+        how: {
+          es: "Está junto a «Nuevo chat», arriba en el panel lateral. Lo que escribas ahí no aparece en tu actividad de Gemini ni se usa para entrenar. Úsalo para lo personal.",
+          en: "It’s next to «New chat», at the top of the side panel. What you write there doesn’t show up in your Gemini activity or get used for training. Use it for anything personal.",
+          eu: "«Txat berria»-ren ondoan dago, alboko panelaren goialdean. Bertan idazten duzuna ez da zure Gemini jardueran agertzen eta ez da entrenatzeko erabiltzen. Erabili gauza pertsonaletarako."
+        }
+      },
+      {
         id: "recall", min: 3, level: 3, url: "https://support.microsoft.com/windows/d404f672-7647-41e5-886c-a3c59680af15",
         title: { es: "Desactiva Recall en Windows", en: "Turn off Recall on Windows", eu: "Desaktibatu Recall Windowsen" },
         how: {
@@ -317,7 +365,123 @@ const GROUPS = [
     ]
   },
   {
+    id: "yourdata",
+    desc: { es: "Correo, redes y formularios: da solo lo necesario.", en: "Email, social media and forms: give only what’s needed.", eu: "Posta, sare sozialak eta formularioak: eman behar dena bakarrik." },
+    short: { es: "Tus datos", en: "Your data", eu: "Zure datuak" },
+    title: { es: "Lo que das de ti", en: "What you give away", eu: "Zutaz ematen duzuna" },
+    steps: [
+      {
+        id: "profile-data", min: 10, level: 1, icon: "meta", url: "https://accountscenter.facebook.com/personal_info",
+        title: { es: "Quita de tus redes los datos que no hace falta que vea nadie", en: "Remove from your social profiles what nobody needs to see", eu: "Kendu sare sozialetatik inork ikusi behar ez dituen datuak" },
+        how: {
+          es: "Fecha de nacimiento, teléfono, ciudad, centro de trabajo o estudios: bórralos del perfil o déjalos en «Solo yo». En Meta están en el Centro de cuentas → Datos personales; haz lo mismo en X, LinkedIn y TikTok.",
+          en: "Date of birth, phone, city, workplace or school: delete them from your profile or set them to «Only me». At Meta they’re in Accounts Center → Personal details; do the same on X, LinkedIn and TikTok.",
+          eu: "Jaiotze-data, telefonoa, hiria, lantokia edo ikastetxea: ezabatu profiletik edo jarri «Ni bakarrik» moduan. Meta-n Kontu-zentroa → Datu pertsonalak atalean daude; egin gauza bera X, LinkedIn eta TikTok-en."
+        }
+      },
+      {
+        id: "tempmail", min: 1, level: 1, url: "https://10minutemail.com",
+        title: { es: "Guarda un correo de usar y tirar para registros sin importancia", en: "Bookmark a throwaway email for unimportant sign-ups", eu: "Gorde erabili eta botatzeko posta bat garrantzirik gabeko erregistroetarako" },
+        how: {
+          es: "10 Minute Mail te da una dirección que se borra sola. Úsala para descargas, wifis y webs que solo quieren tu correo para mandarte publicidad. Nunca para cuentas que quieras recuperar.",
+          en: "10 Minute Mail gives you an address that deletes itself. Use it for downloads, wifi logins and sites that only want your email to send you ads. Never for accounts you’ll want to recover.",
+          eu: "10 Minute Mail-ek bere kabuz ezabatzen den helbide bat ematen dizu. Erabili deskargetarako, wifietarako eta zure posta publizitatea bidaltzeko bakarrik nahi duten webguneetarako. Inoiz ez berreskuratu nahiko dituzun kontuetarako."
+        }
+      },
+      {
+        id: "fake-data", min: 1, level: 2, url: "https://generadordni.es",
+        title: { es: "Guarda un generador de datos de prueba para formularios que piden de más", en: "Bookmark a test-data generator for forms that ask too much", eu: "Gorde proba-datuen sortzaile bat gehiegi eskatzen duten formularioetarako" },
+        how: {
+          es: "Si una web pide DNI, dirección o teléfono sin necesitarlos (un sorteo, una descarga, una wifi), Generador DNI crea datos ficticios con formato válido. Nunca en trámites, compras, envíos o contratos: ahí tienen que ser los tuyos.",
+          en: "If a site asks for an ID number, address or phone it doesn’t need (a giveaway, a download, a wifi login), Generador DNI makes up fake data in a valid format. Never for official procedures, purchases, deliveries or contracts: those must be yours.",
+          eu: "Webgune batek NANa, helbidea edo telefonoa behar ez dituenean eskatzen baditu (zozketa bat, deskarga bat, wifi bat), Generador DNI-k formatu baliodun datu faltsuak sortzen ditu. Inoiz ez izapideetan, erosketetan, bidalketetan edo kontratuetan: horietan zureak izan behar dute."
+        }
+      },
+      {
+        id: "simplelogin", min: 15, level: 2, url: "https://simplelogin.io",
+        title: { es: "Usa un alias de correo distinto para cada web", en: "Use a different email alias for each site", eu: "Erabili posta-alias desberdin bat webgune bakoitzeko" },
+        how: {
+          es: "SimpleLogin crea direcciones que reenvían a tu correo real, así no lo das nunca. Si un alias empieza a recibir spam, lo apagas y sabes quién ha vendido tu dirección. El plan gratis da 10 alias; Proton Mail también los ofrece, pero su plan gratis se queda corto.",
+          en: "SimpleLogin creates addresses that forward to your real inbox, so you never give it out. If an alias starts getting spam, you turn it off and you know who sold your address. The free plan gives you 10 aliases; Proton Mail offers them too, but its free plan falls short.",
+          eu: "SimpleLogin-ek zure benetako postara birbidaltzen duten helbideak sortzen ditu, eta horrela ez duzu inoiz ematen. Alias batek spama jasotzen hasten bada, itzali egiten duzu eta badakizu nork saldu duen zure helbidea. Doako planak 10 alias ematen ditu; Proton Mail-ek ere eskaintzen ditu, baina bere doako plana motz geratzen da."
+        }
+      },
+      {
+        id: "own-domain", min: 30, level: 3, url: "https://simplelogin.io/docs/custom-domain/add-domain/",
+        title: { es: "Ten el correo en tu propio dominio", en: "Put your email on your own domain", eu: "Izan posta zure domeinu propioan" },
+        how: {
+          es: "Compra un dominio (unos 10–15 € al año) y úsalo para tu correo o tus alias. Si un día cambias de proveedor, tu dirección sigue siendo tuya y no tienes que avisar a nadie.",
+          en: "Buy a domain (about €10–15 a year) and use it for your email or your aliases. If you ever switch providers, your address is still yours and you don’t have to tell anyone.",
+          eu: "Erosi domeinu bat (urtean 10–15 € inguru) eta erabili zure postarako edo aliasetarako. Egunen batean hornitzailez aldatzen baduzu, helbidea zurea izaten jarraitzen du eta ez diozu inori abisatu behar."
+        }
+      }
+    ]
+  },
+  {
+    id: "devices",
+    desc: { es: "Navegador, permisos de las apps, Tor y el sistema del móvil.", en: "Browser, app permissions, Tor and your phone’s system.", eu: "Nabigatzailea, aplikazioen baimenak, Tor eta mugikorraren sistema." },
+    short: { es: "Dispositivos", en: "Devices", eu: "Gailuak" },
+    title: { es: "Tu navegador y tu móvil", en: "Your browser and your phone", eu: "Zure nabigatzailea eta mugikorra" },
+    steps: [
+      {
+        id: "brave", min: 5, level: 2, url: "https://brave.com",
+        title: { es: "Cambia a Brave", en: "Switch to Brave", eu: "Aldatu Brave-ra" },
+        how: {
+          es: "Bloquea rastreadores y anuncios por defecto y va sobre Chrome, así que tus extensiones siguen funcionando. Tus marcadores se importan en un minuto.",
+          en: "It blocks trackers and ads by default and is built on Chrome, so your extensions keep working. Your bookmarks import in a minute.",
+          eu: "Jarraitzaileak eta iragarkiak blokeatzen ditu lehenespenez eta Chrome-n oinarritzen da, beraz zure luzapenek funtzionatzen jarraitzen dute. Laster-markak minutu batean inportatzen dira."
+        }
+      },
+      {
+        id: "librewolf", min: 5, level: 2, url: "https://librewolf.net",
+        title: { es: "O cambia a LibreWolf", en: "Or switch to LibreWolf", eu: "Edo aldatu LibreWolf-era" },
+        how: {
+          es: "Si prefieres Firefox: es Firefox sin telemetría, con uBlock Origin ya puesto y los ajustes de privacidad al máximo. Tus marcadores se importan en un minuto.",
+          en: "If you prefer Firefox: it’s Firefox without telemetry, with uBlock Origin already installed and privacy settings turned up. Your bookmarks import in a minute.",
+          eu: "Firefox nahiago baduzu: telemetriarik gabeko Firefox da, uBlock Origin instalatuta duena eta pribatutasun-ezarpenak gorenean dituena. Laster-markak minutu batean inportatzen dira."
+        }
+      },
+      {
+        id: "permissions", min: 10, level: 1, icon: "android", url: "https://support.google.com/android/answer/9431959",
+        title: { es: "Quita a las apps del móvil los permisos que no necesitan", en: "Take away the phone permissions your apps don’t need", eu: "Kendu mugikorreko aplikazioei behar ez dituzten baimenak" },
+        how: {
+          es: "En Android: Ajustes → Seguridad y privacidad → Privacidad → Gestor de permisos (el nombre cambia algo según el móvil). Repasa Ubicación, Micrófono, Cámara, Contactos y Fotos; en fotos elige «Permitir acceso limitado» para dar solo las que quieras. En iPhone: Ajustes → Privacidad y seguridad.",
+          en: "On Android: Settings → Security & privacy → Privacy → Permission manager (the name varies a bit by phone). Go through Location, Microphone, Camera, Contacts and Photos; for photos choose «Allow limited access» to share only the ones you pick. On iPhone: Settings → Privacy & Security.",
+          eu: "Android-en: Ezarpenak → Segurtasuna eta pribatutasuna → Pribatutasuna → Baimen-kudeatzailea (izena apur bat aldatzen da mugikorraren arabera). Errepasatu Kokapena, Mikrofonoa, Kamera, Kontaktuak eta Argazkiak; argazkietan aukeratu «Baimendu sarbide mugatua» nahi dituzunak bakarrik emateko. iPhone-n: Ezarpenak → Pribatutasuna eta segurtasuna."
+        }
+      },
+      {
+        id: "tor", min: 10, level: 3, url: "https://www.torproject.org/download/",
+        title: { es: "Usa Tor cuando no quieras que se sepa qué visitas", en: "Use Tor when you don’t want anyone to know what you visit", eu: "Erabili Tor zer bisitatzen duzun jakiterik nahi ez duzunean" },
+        how: {
+          es: "Tor Browser oculta a tu proveedor de internet qué webs abres y a esas webs, tu IP. Es más lento, así que guárdalo para cuando lo necesites.",
+          en: "Tor Browser hides which sites you open from your internet provider, and your IP from those sites. It’s slower, so keep it for when you need it.",
+          eu: "Tor Browser-ek zure interneteko hornitzaileari ezkutatzen dio zein webgune irekitzen dituzun, eta webgune horiei zure IPa. Motelagoa da, beraz, gorde behar duzunerako."
+        }
+      },
+      {
+        id: "orbot", min: 10, level: 3, url: "https://orbot.app",
+        title: { es: "Pasa por Tor las apps del móvil que elijas", en: "Route the phone apps you choose through Tor", eu: "Pasatu Tor bidez zuk aukeratutako mugikorreko aplikazioak" },
+        how: {
+          es: "Orbot hace con las apps del móvil lo que Tor Browser con las webs: oculta a tu operador qué apps se conectan y a dónde, y a ellas, tu IP. Está para Android e iPhone; elige solo las apps que lo necesiten, porque va más lento.",
+          en: "Orbot does for phone apps what Tor Browser does for websites: it hides from your carrier which apps connect where, and your IP from them. It’s on Android and iPhone; pick only the apps that need it, since it’s slower.",
+          eu: "Orbot-ek mugikorreko aplikazioekin Tor Browser-ek webguneekin egiten duena egiten du: zure operadoreari ezkutatzen dio zein aplikazio konektatzen diren eta nora, eta haiei zure IPa. Android eta iPhone-rako dago; aukeratu behar duten aplikazioak bakarrik, motelagoa baita."
+        }
+      },
+      {
+        id: "grapheneos", min: 60, level: 3, url: "https://grapheneos.org/install/web",
+        title: { es: "Cambia a un Android sin Google, si tu móvil lo permite", en: "Switch to a Google-free Android, if your phone allows it", eu: "Aldatu Googlerik gabeko Android batera, mugikorrak uzten badu" },
+        how: {
+          es: "Si tienes un Google Pixel, GrapheneOS es un Android sin servicios de Google y con más protecciones; se instala desde el navegador y puedes añadir Google Play aislado si alguna app lo necesita. Borra el móvil: haz copia antes. Para otros móviles hay opciones como /e/OS o LineageOS, con menos protecciones.",
+          en: "If you have a Google Pixel, GrapheneOS is an Android without Google services and with extra protections; it installs from the browser and you can add a sandboxed Google Play if an app needs it. It wipes the phone: back up first. For other phones there are options like /e/OS or LineageOS, with fewer protections.",
+          eu: "Google Pixel bat baduzu, GrapheneOS Googleren zerbitzurik gabeko eta babes gehiagoko Android bat da; nabigatzailetik instalatzen da eta Google Play isolatua gehi dezakezu aplikazioren batek behar badu. Mugikorra ezabatzen du: egin kopia aurretik. Beste mugikorretarako /e/OS edo LineageOS bezalako aukerak daude, babes gutxiagorekin."
+        }
+      }
+    ]
+  },
+  {
     id: "cleanup",
+    desc: { es: "Borra lo que ya tienen de ti.", en: "Delete what they already have on you.", eu: "Ezabatu zutaz dagoeneko dutena." },
     short: { es: "Limpieza", en: "Clean-up", eu: "Garbiketa" },
     title: { es: "Limpieza", en: "Clean-up", eu: "Garbiketa" },
     steps: [
@@ -361,6 +525,7 @@ const GROUPS = [
   },
   {
     id: "rights",
+    desc: { es: "Cuando un ajuste no basta: pide por el RGPD que borren tus datos.", en: "When a setting isn’t enough: use the GDPR to get your data deleted.", eu: "Ezarpen bat nahikoa ez denean: eskatu DBEOren bidez zure datuak ezabatzeko." },
     short: { es: "Tus derechos", en: "Your rights", eu: "Zure eskubideak" },
     title: { es: "Tus derechos", en: "Your rights", eu: "Zure eskubideak" },
     intro: {
