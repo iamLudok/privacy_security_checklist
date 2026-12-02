@@ -45,6 +45,9 @@ const I18N = {
     skip: "No lo uso",
     unskip: "Sí lo uso",
     resetConfirm: "¿Borrar todo tu progreso?",
+    syncCopy: "Copiar enlace con mi progreso",
+    syncCopied: "Copiado: ábrelo en tu otro dispositivo",
+    syncConfirm: "¿Cargar el progreso de este enlace ({n} pasos hechos)? Sustituye el que tienes en este navegador.",
     themeLight: "Cambiar a tema claro",
     themeDark: "Cambiar a tema oscuro",
     footer: "Privacy & Security Checklist · 2026 · made by iamLudok"
@@ -91,6 +94,9 @@ const I18N = {
     skip: "I don't use it",
     unskip: "I do use it",
     resetConfirm: "Clear all your progress?",
+    syncCopy: "Copy link with my progress",
+    syncCopied: "Copied: open it on your other device",
+    syncConfirm: "Load the progress from this link ({n} steps done)? It replaces the progress in this browser.",
     themeLight: "Switch to light theme",
     themeDark: "Switch to dark theme",
     footer: "Privacy & Security Checklist · 2026 · made by iamLudok"
@@ -137,6 +143,9 @@ const I18N = {
     skip: "Ez dut erabiltzen",
     unskip: "Erabiltzen dut",
     resetConfirm: "Zure aurrerapen guztia ezabatu?",
+    syncCopy: "Kopiatu esteka nire aurrerapenarekin",
+    syncCopied: "Kopiatuta: ireki zure beste gailuan",
+    syncConfirm: "Esteka honetako aurrerapena kargatu ({n} urrats eginda)? Nabigatzaile honetan duzuna ordeztuko du.",
     themeLight: "Gai argira aldatu",
     themeDark: "Gai ilunera aldatu",
     footer: "Privacy & Security Checklist · 2026 · made by iamLudok"

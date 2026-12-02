@@ -399,6 +399,7 @@ footer {
 .foot-link { color: var(--faint); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .foot-link:hover { color: var(--text); }
 .gh-btn { margin: 0 6px 0 0; }
+.foot-actions { display: flex; gap: 18px; flex-wrap: wrap; }
 .link-btn { color: var(--faint); }
 .link-btn:hover { color: var(--text); }
 

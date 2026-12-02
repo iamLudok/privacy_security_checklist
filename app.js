@@ -62,6 +62,7 @@ function renderLabels() {
   $('#pageSub').textContent = t().subtitle;
   $$('[data-back]').forEach(a => a.textContent = `← ${t().back}`);
   $('#resetBtn').textContent = t().reset;
+  $('#syncBtn').textContent = t().syncCopy;
   $('#checkedText').textContent = t().checked + ' ';
   $('#reportLink').textContent = t().report;
   $('#reportLink').href = `${REPO}/issues/new?labels=outdated`;
@@ -209,7 +210,7 @@ function renderTools() {
 
 // Lo que cambia al marcar un paso: barras y contadores, sin repintar la lista.
 function renderProgress() {
-  $('#resetBtn').hidden = state.done.size === 0 && state.skipped.size === 0;
+  $('#resetBtn').hidden = $('#syncBtn').hidden = state.done.size === 0 && state.skipped.size === 0;
   const g = currentGroup();
   if (!g) return renderHome();
   const c = counts(g.steps);
@@ -230,8 +231,34 @@ function render() {
   renderProgress();
 }
 
+// =============================================
+// PROGRESO EN UN ENLACE
+// Va detrás del #, que el navegador nunca manda a ningún servidor (ni a GitHub).
+// Formato: #sync=hechos~no-los-uso, con los ids separados por puntos.
+// =============================================
+const SYNC = '#sync=';
+
+function syncLink() {
+  const ids = set => [...set].join('.');
+  return `${location.origin}${location.pathname}${SYNC}${ids(state.done)}~${ids(state.skipped)}`;
+}
+
+function importSync() {
+  const [d = '', k = ''] = decodeURIComponent(location.hash.slice(SYNC.length)).split('~');
+  const ids = str => str.split('.').filter(id => STEP_IDS.has(id));
+  const done = ids(d);
+  if (confirm(fill(t().syncConfirm, { n: done.length }))) {
+    state.done = new Set(done);
+    state.skipped = new Set(ids(k).filter(id => !state.done.has(id)));
+    save();
+  }
+  // Fuera de la barra de direcciones, para que no se quede en el historial ni se comparta sin querer.
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
 // La categoría va en el #hash: así funcionan el botón de atrás y los enlaces directos.
 function route(focus) {
+  if (location.hash.startsWith(SYNC)) importSync();
   const id = location.hash.slice(1);
   state.cat = GROUPS.some(g => g.id === id) ? id : null;
   state.view = state.cat ? 'cat' : id === 'apps' ? 'apps' : 'home';
@@ -291,6 +318,18 @@ $('#themeBtn').onclick = () => {
   document.documentElement.dataset.theme = next;
   localStorage.setItem('theme', next);
   renderLabels();
+};
+
+$('#syncBtn').onclick = async () => {
+  const link = syncLink();
+  try {
+    await navigator.clipboard.writeText(link);
+  } catch {
+    prompt(t().syncCopy, link); // sin acceso al portapapeles: que lo copie a mano
+    return;
+  }
+  $('#syncBtn').textContent = t().syncCopied;
+  setTimeout(() => { $('#syncBtn').textContent = t().syncCopy; }, 2500);
 };
 
 $('#resetBtn').onclick = () => {
