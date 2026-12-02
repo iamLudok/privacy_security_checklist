@@ -7,6 +7,7 @@
 A privacy and security checklist with a direct link to every setting: stop AI companies from training on your data,<br>
 lock down your accounts, give away less of yourself and use your GDPR rights. On the web and as a CLI. ES · EN · EU.
 
+[![Test](https://img.shields.io/github/actions/workflow/status/iamLudok/privacy_security_checklist/test.yml?branch=main&style=flat-square&label=test)](https://github.com/iamLudok/privacy_security_checklist/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/github/license/iamLudok/privacy_security_checklist?style=flat-square&color=blue)](LICENSE)
 [![npm](https://img.shields.io/npm/v/privacy-security-checklist?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/privacy-security-checklist)
 [![Node.js 18.3+](https://img.shields.io/badge/node-18.3+-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
@@ -70,6 +71,7 @@ No install needed, just Node.js 18.3 or later. No dependencies.
 npx privacy-security-checklist list                       # steps of the Basic level
 npx privacy-security-checklist list --level all --lang en
 npx privacy-security-checklist list --group training      # one category
+npx privacy-security-checklist list --level all --device android,linux   # only what applies to your devices
 npx privacy-security-checklist show linkedin              # menu path and direct link
 npx privacy-security-checklist tools                      # recommended apps
 ```
@@ -91,13 +93,15 @@ Anything you don't pass is left as a `[PLACEHOLDER]` to fill in. The letter is i
 
 | Command | What it does |
 |---|---|
-| `list [--level 1\|2\|3\|all] [--group <id>]` | Lists the steps of a level (default: 1, Basic) |
+| `list [--level 1\|2\|3\|all] [--group <id>] [--device <list>]` | Lists the steps of a level (default: 1, Basic) |
 | `show <id>` | One step: where the setting is and its link |
-| `tools` | The recommended apps, grouped by what they're for |
+| `tools [--device <list>]` | The recommended apps, grouped by what they're for |
 | `letter --service <name> [...]` | GDPR letter: access, erasure, objection |
 | `complaint --service <name> --sent <YYYY-MM-DD> [...]` | Complaint to the AEPD |
 
 Category ids for `--group`: `accounts`, `training`, `daily`, `yourdata`, `devices`, `cleanup`, `rights`.
+
+Devices for `--device`, comma-separated: `android`, `ios` (or `iphone`), `windows`, `mac`, `linux`. Like *What do you use?* on the website, it hides the steps and apps that only apply to other devices.
 
 Common options: `--lang es|en|eu`, `--json`, `--help`. Every command has its own help, for example `npx privacy-security-checklist letter --help`.
 
@@ -128,8 +132,10 @@ styles.css      Styles, dark and light theme
 sw.js           Service worker: offline cache (off on localhost)
 manifest.webmanifest  App name, colors and icons for installing it
 cli/index.js    The CLI
+test/check.js   Data, letters and CLI checks (npm test)
 icons/          Service and app icons, stored locally
 pwa/            App icons for the home screen
+og-image.png    Preview image when the link is shared
 fonts/          Inter (SIL Open Font License)
 ```
 

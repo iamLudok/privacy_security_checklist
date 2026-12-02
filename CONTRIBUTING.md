@@ -74,6 +74,17 @@ Add it to the right row in `TOOLS` in `data.js`:
 
 `self: true` marks it as self-hosted. Add `"platforms": ["android"]` (or any of `ios`, `windows`, `mac`, `linux`) if it only runs on some devices. Add its icon as `icons/<id>.png`, like for steps.
 
+## Checks
+
+Run `npm test` before sending a pull request. It checks, with no dependencies:
+
+- every step and app has its text in Spanish, English and Basque, an `https` link and its icon in `icons/`;
+- ids are unique, levels are 1 to 3, and `platforms` and `v` are valid;
+- the UI text has the same keys in the three languages;
+- the GDPR letters and the CLI still work.
+
+GitHub Actions runs it on every push and pull request, on Node.js 18 and 22.
+
 ## Pull request checklist
 
 - [ ] The text is in Spanish, English and Basque.
@@ -81,7 +92,7 @@ Add it to the right row in `TOOLS` in `data.js`:
 - [ ] If you changed what a step asks people to do, you bumped its `v`.
 - [ ] Icons are local PNG files, and the page makes no requests to other domains.
 - [ ] The site loads without errors in the browser console, in both themes.
-- [ ] `node cli/index.js list --level all` and `node cli/index.js show <id>` work.
+- [ ] `npm test` passes.
 - [ ] No personal data in the code, screenshots or commit messages.
 
 ## License
