@@ -52,6 +52,7 @@ Comments in the code are in Spanish. Content is always written in the three lang
    - `level`: `1` Basic, `2` Cautious, `3` Armored.
    - `url`: the most direct link to the setting you can find.
    - `icon`: optional, only if the icon file has a different name than the `id`.
+   - `v`: optional version of the step, `1` if missing. **Bump it** (`v: 2`, `v: 3`…) when what people have to do changes: a new menu path, a different link, an extra action. Everyone who had already ticked the step will see it as *Changed, check it again*. Don't bump it for typo fixes or translations.
 2. Write it as something to **do**, not a tip. One step per service, each with its own link.
 3. In `how`, give the exact menu path with the names the service uses («Settings → Data controls → ...»). Check it yourself on a real account before sending it.
 4. Add the icon as `icons/<id>.png` (64×64 PNG). It has to be stored in the repo: the site never loads images from other domains.
@@ -74,6 +75,7 @@ Add it to the right row in `TOOLS` in `data.js`:
 
 - [ ] The text is in Spanish, English and Basque.
 - [ ] Every link opens the right page, and the menu path matches what you see today.
+- [ ] If you changed what a step asks people to do, you bumped its `v`.
 - [ ] Icons are local PNG files, and the page makes no requests to other domains.
 - [ ] The site loads without errors in the browser console, in both themes.
 - [ ] `node cli/index.js list --level all` and `node cli/index.js show <id>` work.
