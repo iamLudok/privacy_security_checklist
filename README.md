@@ -1,67 +1,150 @@
+<div align="center">
+
 # Privacy & Security Checklist
 
-[![npm](https://img.shields.io/npm/v/privacy-security-checklist)](https://www.npmjs.com/package/privacy-security-checklist)
-[![node](https://img.shields.io/node/v/privacy-security-checklist)](https://www.npmjs.com/package/privacy-security-checklist)
-[![license](https://img.shields.io/npm/l/privacy-security-checklist)](https://www.npmjs.com/package/privacy-security-checklist)
+**Protect your digital footprint, one concrete step at a time.**
 
-> Protege tu huella digital. · *Protect your digital footprint.* · ES · EN · EU
+A privacy and security checklist with a direct link to every setting: stop AI companies from training on your data,<br>
+lock down your accounts, give away less of yourself and use your GDPR rights. On the web and as a CLI. ES · EN · EU.
 
-Una checklist de privacidad y seguridad por categorías (tus cuentas, entrenamiento de IA, IA en el día a día, lo que das de ti, navegador y móvil, limpieza y tus derechos). Cada categoría tiene pasos de tres niveles (básico, precavido, blindado) y cada paso es algo concreto que hacer, con la ruta del menú y el enlace directo. Incluye un generador de cartas RGPD y de reclamaciones ante la AEPD.
+[![License: MIT](https://img.shields.io/github/license/iamLudok/privacy_security_checklist?style=flat-square&color=blue)](LICENSE)
+[![npm](https://img.shields.io/npm/v/privacy-security-checklist?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/privacy-security-checklist)
+[![Node.js 18.3+](https://img.shields.io/badge/node-18.3+-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![JavaScript](https://img.shields.io/badge/javascript-vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![GitHub Pages](https://img.shields.io/badge/web-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)](https://iamludok.github.io/privacy_security_checklist/)
 
-- **Web:** https://iamludok.github.io/privacy_security_checklist/
-- **CLI:** `npx privacy-security-checklist` · [en npm](https://www.npmjs.com/package/privacy-security-checklist)
+[Website](https://iamludok.github.io/privacy_security_checklist/) · [CLI](#cli) · [Contributing](#contributing) · [License](#license)
+
+</div>
+
+---
+
+## Table of Contents
+
+- [What's inside](#whats-inside)
+- [Website](#website)
+- [CLI](#cli)
+- [Using it with AI agents](#using-it-with-ai-agents)
+- [Privacy](#privacy)
+- [Project structure](#project-structure)
+- [Contributing](#contributing)
+- [License](#license)
+
+## What's inside
+
+38 steps in 7 categories. Each step is one thing to do, with the menu path and a direct link, and belongs to one of three levels: **Basic** (18 steps), **Cautious** (13) and **Armored** (7).
+
+| Category | Basic | Cautious | Armored | What it covers |
+|---|:-:|:-:|:-:|---|
+| Your accounts | 5 | 1 | 1 | Breaches, password manager, reused passwords, 2FA, VirusTotal, browser passwords, offline password manager |
+| Stop AI training on your data | 9 | - | - | ChatGPT, Claude, Gemini, X, Grok, LinkedIn, Facebook, Instagram, Copilot |
+| AI in everyday use | - | 5 | 1 | Shared chats and artifacts, temporary chats, Windows Recall |
+| What you give away | 2 | 2 | 1 | Social profile data, throwaway email, test data for forms, email aliases, your own domain |
+| Your browser and your phone | 1 | 2 | 3 | App permissions, Brave, LibreWolf, Tor Browser, Orbot, GrapheneOS |
+| Clean-up | 1 | 3 | - | Google Takeout, auto-delete, connected apps, deleting old accounts |
+| Your rights | - | - | 1 | GDPR request letter and complaint to the Spanish DPA (AEPD) |
+
+It also includes a list of **48 recommended apps** by what they're for (passwords, browsing, messaging, email, phone, files and self-hosting), and a generator for GDPR letters.
+
+## Website
+
+**https://iamludok.github.io/privacy_security_checklist/**
+
+- **Categories first.** The home page shows every category with its progress; inside one you get its steps split into Basic, Cautious and Armored.
+- **Progress chart.** A radar with one point per category and a ring per level.
+- **"I don't use it".** Skip steps for services you don't use: they stop counting towards your progress.
+- **GDPR letters.** The *Your rights* step writes the letter to the company (access, erasure, objection, with optional AI-training clauses) and, if they don't answer within a month, the complaint to the AEPD. Copy it or open it in your email app.
+- **Recommended apps.** A separate page with the apps, each with its link and a note when it's self-hosted.
+- **Three languages and two themes.** Spanish, English and Basque; dark or light, following your system until you pick one.
+
+Progress is saved in your browser (`localStorage`), so it stays on that device.
 
 ## CLI
 
-No hace falta instalar nada, solo tener Node 18.3 o superior:
+No install needed, just Node.js 18.3 or later. No dependencies.
 
 ```bash
-npx privacy-security-checklist list                     # los pasos del nivel «Básico»
+npx privacy-security-checklist list                       # steps of the Basic level
 npx privacy-security-checklist list --level all --lang en
-npx privacy-security-checklist show linkedin            # ruta del ajuste y enlace directo
+npx privacy-security-checklist list --group training      # one category
+npx privacy-security-checklist show linkedin              # menu path and direct link
+npx privacy-security-checklist tools                      # recommended apps
 ```
 
-### Cartas RGPD y reclamaciones
+### GDPR letters and complaints
 
 ```bash
-# Pedir a una empresa tus datos, que los borre o que deje de usarlos (incluye el entrenamiento de IA)
+# Ask a company for your data, to delete it or to stop using it (AI training included)
 npx privacy-security-checklist letter --service Instagram --company "Meta Platforms Ireland Ltd." \
-  --name "Ane Etxeberria" --email ane@example.com --rights access,erasure,objection
+  --name "Ane Etxeberria" --email ane@example.com --rights access,erasure,objection --letter-lang en
 
-# Si no responden en un mes: texto para reclamar ante la AEPD
+# No answer within a month: text for a complaint to the AEPD
 npx privacy-security-checklist complaint --service Instagram --sent 2026-10-31 --contact privacy@meta.com
 ```
 
-Lo que no pases queda como `[MARCADOR]` para que lo rellenes. La carta sale en castellano o en inglés (`--letter-lang en`); la reclamación, siempre en castellano.
+Anything you don't pass is left as a `[PLACEHOLDER]` to fill in. The letter is in Spanish or English (`--letter-lang`); the complaint is always in Spanish because it goes to the Spanish authority.
 
-### Comandos
+### Commands
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `list [--level 1\|2\|3\|all] [--group <id>]` | Lista los pasos de un nivel |
-| `show <id>` | Un paso: dónde está el ajuste y el enlace |
-| `tools` | Las apps que recomiendo, ordenadas por para qué sirven |
-| `letter --service <nombre> [...]` | Carta RGPD (acceso, supresión, oposición) |
-| `complaint --service <nombre> --sent <fecha> [...]` | Reclamación ante la AEPD |
+| `list [--level 1\|2\|3\|all] [--group <id>]` | Lists the steps of a level (default: 1, Basic) |
+| `show <id>` | One step: where the setting is and its link |
+| `tools` | The recommended apps, grouped by what they're for |
+| `letter --service <name> [...]` | GDPR letter: access, erasure, objection |
+| `complaint --service <name> --sent <YYYY-MM-DD> [...]` | Complaint to the AEPD |
 
-Opciones comunes: `--lang es|en|eu`, `--json`, `--help`. Cada comando tiene su ayuda: `npx privacy-security-checklist letter --help`.
+Category ids for `--group`: `accounts`, `training`, `daily`, `yourdata`, `devices`, `cleanup`, `rights`.
 
-## Con agentes de IA
+Common options: `--lang es|en|eu`, `--json`, `--help`. Every command has its own help, for example `npx privacy-security-checklist letter --help`.
 
-La CLI está pensada para que la usen agentes como Claude Code, Codex o Cursor: no hace preguntas interactivas, todo va por opciones y `--json` devuelve datos estructurados. Basta con pedírselo:
+## Using it with AI agents
 
-> Usa `npx privacy-security-checklist` para ver qué me falta para proteger mi privacidad y guíame paso a paso.
+The CLI is built so agents like Claude Code, Codex or Cursor can use it: no interactive prompts, everything goes through options, and `--json` returns structured data. Just ask:
 
-> Prepárame con `npx privacy-security-checklist letter` una carta para que LinkedIn borre mis datos.
+> Use `npx privacy-security-checklist` to see what I'm missing to protect my privacy, and walk me through it step by step.
 
-## Privacidad
+> Write me a letter with `npx privacy-security-checklist letter` asking LinkedIn to delete my data.
 
-La web y la CLI no tienen cookies, analíticas ni seguimiento y no hacen peticiones a terceros: la fuente y los iconos están en el propio repo. El progreso de la web se guarda solo en tu navegador, y los datos de las cartas no se guardan ni se envían a ningún sitio.
+## Privacy
 
-## Contribuir
+The website and the CLI have no cookies, analytics or tracking, and make no requests to third parties: the font and the icons are in this repo. The only outgoing links are the ones you click.
 
-Los menús de los servicios cambian a menudo. Si una ruta ya no cuadra, [abre un issue](https://github.com/iamLudok/privacy_security_checklist/issues/new). Los pasos están en [`data.js`](data.js), y la web y la CLI los leen del mismo archivo.
+- **Website:** your progress, language and theme are stored in your browser only. The letter generator runs in your browser; what you type is not stored or sent anywhere.
+- **CLI:** it doesn't connect to the internet. Letters are printed to your terminal.
 
-## Licencia
+## Project structure
 
-MIT
+```
+index.html      Page skeleton
+app.js          Home, categories, progress chart and recommended apps
+tools.js        GDPR letter and complaint form
+letters.js      Letter and complaint builders (shared by the web and the CLI)
+data.js         Every step, category, recommended app and UI text, in ES/EN/EU
+styles.css      Styles, dark and light theme
+cli/index.js    The CLI
+icons/          Service and app icons, stored locally
+fonts/          Inter (SIL Open Font License)
+```
+
+The web and the CLI read the same `data.js` and `letters.js`, so a step added there shows up in both.
+
+## Contributing
+
+Pull requests are welcome. Settings menus change often: if a path no longer matches, [open an issue](https://github.com/iamLudok/privacy_security_checklist/issues/new) or send a PR. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a step or an app.
+
+To report a security vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+## License
+
+Distributed under the **MIT License**. You can use, copy, modify and distribute it, as long as the copyright notice is kept. See [LICENSE](LICENSE) for the full text.
+
+The Inter font is distributed under the [SIL Open Font License](fonts/OFL.txt).
+
+---
+
+<div align="center">
+
+Made by [iamLudok](https://github.com/iamLudok) · If this checklist helps you, consider giving it a ⭐
+
+</div>
