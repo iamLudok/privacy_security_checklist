@@ -44,6 +44,18 @@ function wrap(text, indent = '') {
   return lines.map(l => indent + l).join('\n');
 }
 
+// ---------- dispositivos ----------
+// Como la fila «¿Qué usas?» de la web: un paso o app con `platforms` solo sale si usas alguno.
+const DEVICES = ['android', 'ios', 'windows', 'mac', 'linux'];
+function parseDevices(str) {
+  if (!str) return null;
+  const list = str.split(',').map(x => x.trim().toLowerCase()).filter(Boolean).map(x => (x === 'iphone' ? 'ios' : x));
+  const bad = list.filter(x => !DEVICES.includes(x));
+  if (bad.length) fail(`unknown device(s): ${bad.join(', ')}`, `Use: ${DEVICES.join(', ')} (iphone also works)`);
+  return new Set(list);
+}
+const applies = (x, devices) => !devices || !x.platforms || x.platforms.some(p => devices.has(p));
+
 const stepJson = (s, lang) => ({
   id: s.id,
   group: s.group.id,
@@ -52,6 +64,8 @@ const stepJson = (s, lang) => ({
   title: s.title[lang],
   how: s.how[lang],
   url: s.url || null,
+  ...(s.platforms ? { platforms: s.platforms } : {}),
+  ...(s.v ? { version: s.v } : {}),
   ...(s.links ? { links: s.links.map(k => ({ name: k.name, url: k.url })) } : {}),
   ...(s.tool ? { tools: ['letter', 'complaint'] } : {})
 });
@@ -84,18 +98,22 @@ Examples
   npx privacy-security-checklist letter --service Instagram --company "Meta Platforms Ireland Ltd." \\
       --name "Ane Etxeberria" --email ane@example.com --rights access,erasure,objection`,
 
-  list: `privacy-security-checklist list [--level 1|2|3|all] [--group <id>] [--lang es|en|eu] [--json]
+  list: `privacy-security-checklist list [--level 1|2|3|all] [--group <id>] [--device <list>] [--lang es|en|eu] [--json]
 
   --level   1 = basic, 2 = cautious, 3 = armored, all = everything (default: 1)
-  --group   Only one section: ${GROUPS.map(g => g.id).join(', ')}`,
+  --group   Only one section: ${GROUPS.map(g => g.id).join(', ')}
+  --device  Only steps for the devices you use, comma-separated: ${DEVICES.join(', ')}
+            Steps that apply to everyone are always listed.`,
 
   show: `privacy-security-checklist show <id> [--lang es|en|eu] [--json]
 
   <id>      Step id, as shown by "list" (e.g. chatgpt, linkedin, twofa)`,
 
-  tools: `privacy-security-checklist tools [--lang es|en|eu] [--json]
+  tools: `privacy-security-checklist tools [--device <list>] [--lang es|en|eu] [--json]
 
-  Lists the recommended apps, grouped by what they're for, with a link to each.`,
+  Lists the recommended apps, grouped by what they're for, with a link to each.
+
+  --device  Only apps for the devices you use, comma-separated: ${DEVICES.join(', ')}`,
 
   letter: `privacy-security-checklist letter --service <name> [options]
 
@@ -138,7 +156,8 @@ function cmdList(o, lang) {
   if (o.group && !GROUPS.some(g => g.id === o.group)) {
     fail(`unknown group "${o.group}"`, `Groups: ${GROUPS.map(g => g.id).join(', ')}`);
   }
-  const steps = STEPS.filter(s => (level === 'all' || s.level === Number(level)) && (!o.group || s.group.id === o.group));
+  const devices = parseDevices(o.device);
+  const steps = STEPS.filter(s => (level === 'all' || s.level === Number(level)) && (!o.group || s.group.id === o.group) && applies(s, devices));
 
   if (o.json) return out(JSON.stringify({ lang, level: level === 'all' ? 'all' : Number(level), steps: steps.map(s => stepJson(s, lang)) }, null, 2));
 
@@ -146,7 +165,7 @@ function cmdList(o, lang) {
   const minutes = steps.reduce((a, s) => a + s.min, 0);
   const levelLabel = level === 'all' ? T.levels.join(' · ') : T.levels[Number(level) - 1];
   out(`${bold(levelLabel)} ${dim(`· ${steps.length} ${STEPS_WORD[lang]} · ~${minutes} min`)}`);
-  const pad = Math.max(...steps.map(s => s.id.length));
+  const pad = Math.max(0, ...steps.map(s => s.id.length));
   for (const g of GROUPS) {
     const inGroup = steps.filter(s => s.group.id === g.id);
     if (!inGroup.length) continue;
@@ -170,7 +189,8 @@ function cmdShow(o, lang, id) {
 
   const T = I18N[lang];
   out(bold(s.title[lang]));
-  out(dim(`${T.levels[s.level - 1]} · ${s.group.title[lang]} · ${s.min} min`));
+  const only = s.platforms ? ` · ${s.platforms.map(p => (p === 'ios' ? 'iPhone' : p[0].toUpperCase() + p.slice(1))).join(', ')}` : '';
+  out(dim(`${T.levels[s.level - 1]} · ${s.group.title[lang]} · ${s.min} min${only}`));
   out('');
   out(wrap(s.how[lang]));
   if (s.url) out(`\n${s.url}`);
@@ -179,14 +199,18 @@ function cmdShow(o, lang, id) {
 }
 
 function cmdTools(o, lang) {
+  const devices = parseDevices(o.device);
+  const sections = TOOLS
+    .map(sec => ({ ...sec, rows: sec.rows.map(r => ({ ...r, items: r.items.filter(i => applies(i, devices)) })).filter(r => r.items.length) }))
+    .filter(sec => sec.rows.length);
   if (o.json) {
-    return out(JSON.stringify({ lang, sections: TOOLS.map(sec => ({
+    return out(JSON.stringify({ lang, sections: sections.map(sec => ({
       id: sec.id, title: sec.title[lang], ...(sec.desc ? { description: sec.desc[lang] } : {}),
-      rows: sec.rows.map(r => ({ label: r.label[lang], apps: r.items.map(i => ({ name: i.name, url: i.url, selfHosted: !!i.self, description: i.desc[lang] })) }))
+      rows: sec.rows.map(r => ({ label: r.label[lang], apps: r.items.map(i => ({ name: i.name, url: i.url, selfHosted: !!i.self, ...(i.platforms ? { platforms: i.platforms } : {}), description: i.desc[lang] })) }))
     })) }, null, 2));
   }
   out(bold(I18N[lang].toolsTitle));
-  for (const sec of TOOLS) {
+  for (const sec of sections) {
     out(`\n${bold(sec.title[lang])}`);
     if (sec.desc) out(dim(sec.desc[lang]));
     for (const r of sec.rows) {
@@ -251,7 +275,7 @@ function main() {
       options: {
         lang: { type: 'string' }, json: { type: 'boolean' },
         help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' },
-        level: { type: 'string' }, group: { type: 'string' },
+        level: { type: 'string' }, group: { type: 'string' }, device: { type: 'string' },
         service: { type: 'string' }, company: { type: 'string' }, name: { type: 'string' },
         email: { type: 'string' }, username: { type: 'string' }, rights: { type: 'string' },
         'no-ai': { type: 'boolean' }, 'letter-lang': { type: 'string' },
