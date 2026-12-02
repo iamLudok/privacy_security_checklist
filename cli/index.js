@@ -6,7 +6,7 @@
 // =============================================
 
 const { parseArgs } = require('node:util');
-const { I18N, GROUPS } = require('../data.js');
+const { I18N, GROUPS, TOOLS } = require('../data.js');
 const { buildRequest, buildComplaint } = require('../letters.js');
 const { version } = require('../package.json');
 
@@ -66,6 +66,7 @@ Usage
 Commands
   list                 List the steps of a level
   show <id>            Show one step: where the setting is and a direct link
+  tools                List the apps I recommend, by what they're for
   letter               Write a GDPR request (access, erasure, objection)
   complaint            Write a complaint to the Spanish DPA (AEPD)
   help [command]       Show help for a command
@@ -90,6 +91,10 @@ Examples
   show: `privacy-security-checklist show <id> [--lang es|en|eu] [--json]
 
   <id>      Step id, as shown by "list" (e.g. chatgpt, linkedin, twofa)`,
+
+  tools: `privacy-security-checklist tools [--lang es|en|eu] [--json]
+
+  Lists the recommended apps, grouped by what they're for, with a link to each.`,
 
   letter: `privacy-security-checklist letter --service <name> [options]
 
@@ -171,6 +176,27 @@ function cmdShow(o, lang, id) {
   if (s.tool) out(dim('\n→ privacy-security-checklist letter --help   ·   privacy-security-checklist complaint --help'));
 }
 
+function cmdTools(o, lang) {
+  if (o.json) {
+    return out(JSON.stringify({ lang, sections: TOOLS.map(sec => ({
+      id: sec.id, title: sec.title[lang], ...(sec.desc ? { description: sec.desc[lang] } : {}),
+      rows: sec.rows.map(r => ({ label: r.label[lang], apps: r.items.map(i => ({ name: i.name, url: i.url, selfHosted: !!i.self, description: i.desc[lang] })) }))
+    })) }, null, 2));
+  }
+  out(bold(I18N[lang].toolsTitle));
+  for (const sec of TOOLS) {
+    out(`\n${bold(sec.title[lang])}`);
+    if (sec.desc) out(dim(sec.desc[lang]));
+    for (const r of sec.rows) {
+      out(`  ${dim(r.label[lang])}`);
+      for (const i of r.items) {
+        out(`    ${i.name}${i.self ? dim(` (${I18N[lang].selfHosted})`) : ''} ${dim('·')} ${i.desc[lang]}`);
+        out(`    ${dim(i.url)}`);
+      }
+    }
+  }
+}
+
 function parseRights(str) {
   const list = (str || 'access,erasure').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
   const bad = list.filter(r => !RIGHTS[r]);
@@ -213,7 +239,7 @@ function printLetter(o, { subject, body }) {
 }
 
 // ---------- entrada ----------
-const COMMANDS = { list: cmdList, show: cmdShow, letter: cmdLetter, complaint: cmdComplaint };
+const COMMANDS = { list: cmdList, show: cmdShow, tools: cmdTools, letter: cmdLetter, complaint: cmdComplaint };
 
 function main() {
   let parsed;
@@ -242,7 +268,7 @@ function main() {
     if (topic && !HELP[topic]) fail(`no help for "${topic}"`);
     return out(HELP[topic || 'main']);
   }
-  if (!COMMANDS[command]) fail(`unknown command "${command}"`, 'Commands: list, show, letter, complaint. Run "privacy-security-checklist --help".');
+  if (!COMMANDS[command]) fail(`unknown command "${command}"`, 'Commands: list, show, tools, letter, complaint. Run "privacy-security-checklist --help".');
   if (o.help) return out(HELP[command]);
 
   const lang = o.lang || 'es';

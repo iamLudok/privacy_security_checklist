@@ -40,6 +40,7 @@ Lo que no pases queda como `[MARCADOR]` para que lo rellenes. La carta sale en c
 |---|---|
 | `list [--level 1\|2\|3\|all] [--group <id>]` | Lista los pasos de un nivel |
 | `show <id>` | Un paso: dónde está el ajuste y el enlace |
+| `tools` | Las apps que recomiendo, ordenadas por para qué sirven |
 | `letter --service <nombre> [...]` | Carta RGPD (acceso, supresión, oposición) |
 | `complaint --service <nombre> --sent <fecha> [...]` | Reclamación ante la AEPD |
 
