@@ -236,7 +236,7 @@ function buildComplaint(d) {
 
   const body = [
     'RECLAMACIÓN ANTE LA AGENCIA ESPAÑOLA DE PROTECCIÓN DE DATOS',
-    '(Texto base para la sede electrónica: https://sedeagpd.gob.es — «Presentar una reclamación»)',
+    '(Texto base para la sede electrónica: https://sedeagpd.gob.es, apartado «Presentar una reclamación»)',
     '',
     'DATOS DE LA PERSONA RECLAMANTE',
     `  Nombre y apellidos: ${nombre}`,
