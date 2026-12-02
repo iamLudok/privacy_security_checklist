@@ -403,3 +403,9 @@ $('#resetBtn').onclick = () => {
 };
 
 route(false);
+
+// Instalable y sin conexión (PWA). En localhost no, para que al editar con Live Server
+// se vea siempre la última versión.
+if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+  navigator.serviceWorker.register('sw.js');
+}
