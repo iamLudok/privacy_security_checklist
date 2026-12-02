@@ -52,6 +52,7 @@ const stepJson = (s, lang) => ({
   title: s.title[lang],
   how: s.how[lang],
   url: s.url || null,
+  ...(s.links ? { links: s.links.map(k => ({ name: k.name, url: k.url })) } : {}),
   ...(s.tool ? { tools: ['letter', 'complaint'] } : {})
 });
 
@@ -173,6 +174,7 @@ function cmdShow(o, lang, id) {
   out('');
   out(wrap(s.how[lang]));
   if (s.url) out(`\n${s.url}`);
+  if (s.links) out('\n' + s.links.map(k => `${k.name.padEnd(8)} ${k.url}`).join('\n'));
   if (s.tool) out(dim('\n→ privacy-security-checklist letter --help   ·   privacy-security-checklist complaint --help'));
 }
 

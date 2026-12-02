@@ -375,6 +375,11 @@ h1 {
   transition: border-color .15s;
 }
 .go:hover { border-color: var(--text); }
+.go-group { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.go-group .go { text-align: center; }
+.step-icons { display: inline-flex; margin-right: 10px; vertical-align: -5px; }
+.step-icons { gap: 4px; }
+.step-icons .step-icon { margin-right: 0; }
 
 /* ---------- pie ---------- */
 .note { font-size: 13px; color: var(--faint); }
@@ -415,5 +420,7 @@ footer {
   h1 { font-size: 40px; margin-top: 32px; }
   .step { flex-wrap: wrap; padding: 18px; border-radius: 18px; }
   .step-body { flex-basis: calc(100% - 42px); }
-  .go { margin-left: 42px; }
+  .go, .go-group { margin-left: 42px; }
+  .go-group { flex-direction: row; flex-wrap: wrap; }
+  .go-group .go { margin-left: 0; }
 }

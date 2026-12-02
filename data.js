@@ -342,30 +342,18 @@ const GROUPS = [
         }
       },
       {
-        id: "temp-chatgpt", min: 1, level: 2, icon: "chatgpt", url: "https://chatgpt.com/?temporary-chat=true",
-        title: { es: "Guarda en marcadores el chat temporal de ChatGPT", en: "Bookmark ChatGPT’s temporary chat", eu: "Gorde laster-marketan ChatGPTren txat iragankorra" },
+        id: "temp-chats", min: 2, level: 2,
+        // Un paso con un enlace por servicio: cada uno abre el chat temporal (en Gemini no hay enlace directo).
+        links: [
+          { name: "ChatGPT", icon: "chatgpt", url: "https://chatgpt.com/?temporary-chat=true" },
+          { name: "Claude", icon: "claude", url: "https://claude.ai/new?incognito" },
+          { name: "Gemini", icon: "gemini", url: "https://gemini.google.com/app" }
+        ],
+        title: { es: "Usa el chat temporal para lo personal", en: "Use temporary chat for anything personal", eu: "Erabili txat iragankorra gauza pertsonaletarako" },
         how: {
-          es: "Este enlace abre ChatGPT directamente en chat temporal: no se guarda en el historial ni se usa para entrenar. Guárdalo y úsalo para lo personal.",
-          en: "This link opens ChatGPT straight in a temporary chat: it isn’t saved to your history or used for training. Save it and use it for anything personal.",
-          eu: "Esteka honek ChatGPT txat iragankorrean irekitzen du zuzenean: ez da historian gordetzen eta ez da entrenatzeko erabiltzen. Gorde eta erabili gauza pertsonaletarako."
-        }
-      },
-      {
-        id: "temp-claude", min: 1, level: 2, icon: "claude", url: "https://claude.ai/new?incognito",
-        title: { es: "Guarda en marcadores el chat incógnito de Claude", en: "Bookmark Claude’s incognito chat", eu: "Gorde laster-marketan Clauderen txat ezkutua" },
-        how: {
-          es: "Este enlace abre Claude directamente en modo incógnito: el chat no se guarda en tu historial ni se usa para entrenar. Guárdalo y úsalo para lo personal.",
-          en: "This link opens Claude straight in incognito mode: the chat isn’t saved to your history or used for training. Save it and use it for anything personal.",
-          eu: "Esteka honek Claude modu ezkutuan irekitzen du zuzenean: txata ez da historian gordetzen eta ez da entrenatzeko erabiltzen. Gorde eta erabili gauza pertsonaletarako."
-        }
-      },
-      {
-        id: "temp-gemini", min: 1, level: 2, icon: "gemini", url: "https://gemini.google.com/app",
-        title: { es: "Localiza el chat temporal de Gemini", en: "Find Gemini’s temporary chat", eu: "Aurkitu Geminiren txat iragankorra" },
-        how: {
-          es: "Está junto a «Nuevo chat», arriba en el panel lateral. Lo que escribas ahí no aparece en tu actividad de Gemini ni se usa para entrenar. Úsalo para lo personal.",
-          en: "It’s next to «New chat», at the top of the side panel. What you write there doesn’t show up in your Gemini activity or get used for training. Use it for anything personal.",
-          eu: "«Txat berria»-ren ondoan dago, alboko panelaren goialdean. Bertan idazten duzuna ez da zure Gemini jardueran agertzen eta ez da entrenatzeko erabiltzen. Erabili gauza pertsonaletarako."
+          es: "Lo que escribes ahí no se guarda en tu historial ni se usa para entrenar. En ChatGPT y Claude, los botones lo abren directamente; en Gemini está junto a «Nuevo chat», arriba en el panel lateral.",
+          en: "What you write there isn’t saved to your history or used for training. For ChatGPT and Claude the buttons open it directly; in Gemini it’s next to «New chat», at the top of the side panel.",
+          eu: "Bertan idazten duzuna ez da zure historian gordetzen eta ez da entrenatzeko erabiltzen. ChatGPT-n eta Clauden botoiek zuzenean irekitzen dute; Geminin «Txat berria»-ren ondoan dago, alboko panelaren goialdean."
         }
       },
       {
@@ -449,7 +437,7 @@ const GROUPS = [
       },
       {
         id: "librewolf", min: 5, level: 2, url: "https://librewolf.net",
-        title: { es: "O cambia a LibreWolf", en: "Or switch to LibreWolf", eu: "Edo aldatu LibreWolf-era" },
+        title: { es: "Cambia a LibreWolf", en: "Switch to LibreWolf", eu: "Aldatu LibreWolf-era" },
         how: {
           es: "Si prefieres Firefox: es Firefox sin telemetría, con uBlock Origin ya puesto y los ajustes de privacidad al máximo. Tus marcadores se importan en un minuto.",
           en: "If you prefer Firefox: it’s Firefox without telemetry, with uBlock Origin already installed and privacy settings turned up. Your bookmarks import in a minute.",
