@@ -14,7 +14,8 @@ const state = {
   // Pasos de servicios que la persona no usa: no cuentan para el progreso.
   skipped: loadSet('privacySkipped'),
   openTool: null,
-  // Categoría abierta (sale del #hash); null = portada.
+  // Lo que se ve (sale del #hash): 'home', 'apps' o una categoría.
+  view: 'home',
   cat: null
 };
 
@@ -56,10 +57,10 @@ const stepsAt = (g, l) => g.steps.filter(s => s.level === l);
 function renderLabels() {
   document.documentElement.lang = state.lang;
   const g = currentGroup();
-  document.title = g ? `${L(g.title)} · Privacy & Security Checklist` : t().docTitle;
+  document.title = g ? `${L(g.title)} · Privacy & Security Checklist` : state.view === 'apps' ? `${t().toolsTitle} · Privacy & Security Checklist` : t().docTitle;
   $('#pageTitle span').textContent = t().title;
   $('#pageSub').textContent = t().subtitle;
-  $('#backLink').textContent = `← ${t().back}`;
+  $$('[data-back]').forEach(a => a.textContent = `← ${t().back}`);
   $('#resetBtn').textContent = t().reset;
   $('#checkedText').textContent = t().checked + ' ';
   $('#reportLink').textContent = t().report;
@@ -91,7 +92,10 @@ function renderHome() {
       <span class="cat-desc">${L(g.desc)}</span>
       <span class="cat-levels" aria-hidden="true">${bars}</span>
     </a>`;
-  }).join('');
+  }).join('') + `
+    <a class="cat cat-apps" href="#apps">
+      <span class="cat-head"><span class="cat-name">${t().toolsTitle}</span><span class="cat-count">→</span></span>
+    </a>`;
 }
 
 // Anillo de un nivel: porcentaje dentro, nombre y n/total al lado.
@@ -127,7 +131,9 @@ function radarSvg() {
     const anchor = Math.abs(x - cx) < 8 ? 'middle' : x < cx ? 'end' : 'start';
     return `<a href="#${g.id}"><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" class="radar-label">${L(g.short)}</text></a>`;
   }).join('');
+  // Sin punto donde no hay nada hecho: si no, se amontonan en el centro.
   const dots = GROUPS.map((g, i) => {
+    if (!vals[i]) return '';
     const [x, y] = pt(i, shown(i));
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="radar-dot"><title>${L(g.title)}: ${countText(counts(g.steps))}</title></circle>`;
   }).join('');
@@ -174,6 +180,27 @@ function renderCategory() {
     (next ? `<a class="pager-link next" href="#${next.id}"><small>${t().next} →</small>${L(next.title)}</a>` : '');
 }
 
+// Apps que recomiendo: un bloque por tema y, dentro, una fila por uso.
+function renderTools() {
+  $('#toolsTitle').textContent = t().toolsTitle;
+  $('#toolList').innerHTML = TOOLS.map(sec => `
+    <section class="tool-sec">
+      <h2>${L(sec.title)}</h2>
+      ${sec.desc ? `<p class="tool-sec-desc">${L(sec.desc)}</p>` : ''}
+      <div class="tool-rows">${sec.rows.map(row => `
+        <div class="tool-row">
+          <span class="tool-label">${L(row.label)}</span>
+          <ul class="tool-items">${row.items.map(i => `
+            <li><a class="tool-item" href="${i.url}" target="_blank" rel="noopener noreferrer">
+              <img class="step-icon" src="icons/${i.icon || i.id}.png" alt="" width="22" height="22" onerror="this.remove()">
+              <span><span class="tool-name">${i.name}${i.self ? `<span class="tool-self">${t().selfHosted}</span>` : ''}</span><span class="tool-desc">${L(i.desc)}</span></span>
+            </a></li>`).join('')}
+          </ul>
+        </div>`).join('')}
+      </div>
+    </section>`).join('');
+}
+
 // Lo que cambia al marcar un paso: barras y contadores, sin repintar la lista.
 function renderProgress() {
   $('#resetBtn').hidden = state.done.size === 0 && state.skipped.size === 0;
@@ -189,9 +216,11 @@ function renderProgress() {
 
 function render() {
   renderLabels();
-  $('#home').hidden = !!state.cat;
-  $('#category').hidden = !state.cat;
-  if (state.cat) renderCategory();
+  $('#home').hidden = state.view !== 'home';
+  $('#category').hidden = state.view !== 'cat';
+  $('#tools').hidden = state.view !== 'apps';
+  if (state.view === 'cat') renderCategory();
+  if (state.view === 'apps') renderTools();
   renderProgress();
 }
 
@@ -199,10 +228,11 @@ function render() {
 function route(focus) {
   const id = location.hash.slice(1);
   state.cat = GROUPS.some(g => g.id === id) ? id : null;
+  state.view = state.cat ? 'cat' : id === 'apps' ? 'apps' : 'home';
   state.openTool = null;
   render();
   window.scrollTo(0, 0);
-  if (focus && state.cat) $('#catTitle').focus({ preventScroll: true });
+  if (focus && state.view !== 'home') $(state.cat ? '#catTitle' : '#toolsTitle').focus({ preventScroll: true });
 }
 
 // Repinta solo un paso y devuelve el foco al mismo botón.
