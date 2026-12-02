@@ -52,6 +52,7 @@ Comments in the code are in Spanish. Content is always written in the three lang
    - `level`: `1` Basic, `2` Cautious, `3` Armored.
    - `url`: the most direct link to the setting you can find.
    - `icon`: optional, only if the icon file has a different name than the `id`.
+   - `platforms`: optional, only if the step applies to some devices: any of `android`, `ios`, `windows`, `mac`, `linux`. People who pick their devices won't see it otherwise.
    - `v`: optional version of the step, `1` if missing. **Bump it** (`v: 2`, `v: 3`…) when what people have to do changes: a new menu path, a different link, an extra action. Everyone who had already ticked the step will see it as *Changed, check it again*. Don't bump it for typo fixes or translations.
 2. Write it as something to **do**, not a tip. One step per service, each with its own link.
 3. In `how`, give the exact menu path with the names the service uses («Settings → Data controls → ...»). Check it yourself on a real account before sending it.
@@ -69,7 +70,7 @@ Add it to the right row in `TOOLS` in `data.js`:
 }
 ```
 
-`self: true` marks it as self-hosted. Add its icon as `icons/<id>.png`, like for steps.
+`self: true` marks it as self-hosted. Add `"platforms": ["android"]` (or any of `ios`, `windows`, `mac`, `linux`) if it only runs on some devices. Add its icon as `icons/<id>.png`, like for steps.
 
 ## Pull request checklist
 

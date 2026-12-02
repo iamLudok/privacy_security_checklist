@@ -52,7 +52,9 @@ It also includes a list of **48 recommended apps** by what they're for (password
 
 - **Categories first.** The home page shows every category with its progress; inside one you get its steps split into Basic, Cautious and Armored.
 - **Progress chart.** A radar with one point per category and a ring per level.
+- **What do you use?** Tap your devices (Android, iPhone, Windows, Mac, Linux) to hide the steps and apps that only apply to others. Optional: by default everything is shown.
 - **"I don't use it".** Skip steps for services you don't use: they stop counting towards your progress.
+- **"Changed, check it again".** If a step you already did changes (a new menu path, a new link), it stays done but is flagged so you can review it.
 - **GDPR letters.** The *Your rights* step writes the letter to the company (access, erasure, objection, with optional AI-training clauses) and, if they don't answer within a month, the complaint to the AEPD. Copy it or open it in your email app.
 - **Recommended apps.** A separate page with the apps, each with its link and a note when it's self-hosted.
 - **Three languages and two themes.** Spanish, English and Basque; dark or light, following your system until you pick one.
