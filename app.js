@@ -4,13 +4,23 @@ const STEP_IDS = new Set(ALL_STEPS.map(s => s.id));
 const LEVELS = [1, 2, 3];
 const CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 
+const STEP = Object.fromEntries(ALL_STEPS.map(s => [s.id, s]));
+// Versión actual de un paso: se sube en data.js (v: 2, 3…) cuando cambia lo que hay que hacer.
+const verOf = id => STEP[id].v || 1;
+
 // Ignora ids de pasos que ya no existen
 const loadSet = key => new Set(JSON.parse(localStorage.getItem(key) || '[]').filter(id => STEP_IDS.has(id)));
+// Hechos: id → versión del paso cuando lo marcaste. Antes era una lista de ids (versión 1).
+function loadDone() {
+  const raw = JSON.parse(localStorage.getItem('privacyDone') || '[]');
+  const entries = Array.isArray(raw) ? raw.map(id => [id, 1]) : Object.entries(raw);
+  return new Map(entries.filter(([id]) => STEP_IDS.has(id)));
+}
 localStorage.removeItem('level'); // de cuando la web iba por niveles
 
 const state = {
   lang: localStorage.getItem('lang') || 'es',
-  done: loadSet('privacyDone'),
+  done: loadDone(),
   // Pasos de servicios que la persona no usa: no cuentan para el progreso.
   skipped: loadSet('privacySkipped'),
   openTool: null,
@@ -27,7 +37,7 @@ const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
 const levelName = l => t().levels[l - 1];
 
 function save() {
-  localStorage.setItem('privacyDone', JSON.stringify([...state.done]));
+  localStorage.setItem('privacyDone', JSON.stringify(Object.fromEntries(state.done)));
   localStorage.setItem('privacySkipped', JSON.stringify([...state.skipped]));
 }
 
@@ -91,12 +101,19 @@ function renderHome() {
         <span class="cat-count">${countText(c)}</span>
       </span>
       <span class="cat-desc">${L(g.desc)}</span>
+      ${changedText(g.steps)}
       <span class="cat-levels" aria-hidden="true">${bars}</span>
     </a>`;
   }).join('') + `
     <a class="cat cat-apps" href="#apps">
       <span class="cat-head"><span class="cat-name">${t().toolsTitle}</span><span class="cat-count">→</span></span>
     </a>`;
+}
+
+// «2 pasos han cambiado» en la tarjeta de la categoría, si hay alguno.
+function changedText(steps) {
+  const n = steps.filter(s => isChanged(s.id)).length;
+  return n ? `<span class="cat-changed">${n === 1 ? t().changedOne : fill(t().changedMany, { n })}</span>` : '';
 }
 
 // Anillo de un nivel: porcentaje dentro, nombre y n/total al lado.
@@ -145,19 +162,25 @@ function radarSvg() {
 const iconImg = name => `<img class="step-icon" src="icons/${name}.png" alt="" width="22" height="22" onerror="this.remove()">`;
 const stepIcons = s => s.links ? `<span class="step-icons">${s.links.map(k => iconImg(k.icon)).join('')}</span>` : s.url ? iconImg(s.icon || s.id) : '';
 
+// Hecho, pero el paso ha cambiado desde entonces (menú movido, enlace nuevo…).
+const isChanged = id => state.done.has(id) && state.done.get(id) < verOf(id);
+
 function stepHtml(s) {
   const done = state.done.has(s.id);
+  const changed = isChanged(s.id);
   const skipped = state.skipped.has(s.id);
   const open = state.openTool === s.id;
-  const cls = done ? ' done' : skipped ? ' skipped' : '';
+  const cls = done ? ` done${changed ? ' changed' : ''}` : skipped ? ' skipped' : '';
   return `
   <li class="step${cls}${open ? ' tool-open' : ''}" id="step-${s.id}">
     <button class="check" data-id="${s.id}" role="checkbox" aria-checked="${done}" aria-label="${t().markDone}: ${s.title[state.lang]}">${CHECK_SVG}</button>
     <div class="step-body">
       <div class="step-title">${stepIcons(s)}${s.title[state.lang]}<span class="step-min">${s.min} min</span></div>
+      ${changed ? `<span class="changed-tag">${t().changed}</span>` : ''}
       <p class="step-how">${s.how[state.lang]}</p>
       <div class="step-actions">
         ${s.tool ? `<button class="tool-toggle" data-id="${s.id}" aria-expanded="${open}">${open ? t().toolClose : t().toolOpen}</button>` : ''}
+        ${changed ? `<button class="reviewed" data-id="${s.id}">${t().reviewed}</button>` : ''}
         ${done ? '' : `<button class="skip" data-id="${s.id}">${skipped ? t().unskip : t().skip}</button>`}
       </div>
     </div>
@@ -234,21 +257,22 @@ function render() {
 // =============================================
 // PROGRESO EN UN ENLACE
 // Va detrás del #, que el navegador nunca manda a ningún servidor (ni a GitHub).
-// Formato: #sync=hechos~no-los-uso, con los ids separados por puntos.
+// Formato: #sync=hechos~no-los-uso, con los ids separados por puntos (id:2 si se hizo en la versión 2 del paso).
 // =============================================
 const SYNC = '#sync=';
 
 function syncLink() {
-  const ids = set => [...set].join('.');
-  return `${location.origin}${location.pathname}${SYNC}${ids(state.done)}~${ids(state.skipped)}`;
+  const done = [...state.done].map(([id, v]) => (v > 1 ? `${id}:${v}` : id)).join('.');
+  return `${location.origin}${location.pathname}${SYNC}${done}~${[...state.skipped].join('.')}`;
 }
 
 function importSync() {
   const [d = '', k = ''] = decodeURIComponent(location.hash.slice(SYNC.length)).split('~');
   const ids = str => str.split('.').filter(id => STEP_IDS.has(id));
-  const done = ids(d);
+  // Cada hecho es «id» o «id:versión»
+  const done = d.split('.').map(x => x.split(':')).filter(([id]) => STEP_IDS.has(id)).map(([id, v]) => [id, Number(v) || 1]);
   if (confirm(fill(t().syncConfirm, { n: done.length }))) {
-    state.done = new Set(done);
+    state.done = new Map(done);
     state.skipped = new Set(ids(k).filter(id => !state.done.has(id)));
     save();
   }
@@ -285,10 +309,14 @@ $('#checklist').addEventListener('click', e => {
   const check = e.target.closest('.check');
   const skip = e.target.closest('.skip');
   const toggle = e.target.closest('.tool-toggle');
-  if (check) {
+  const reviewed = e.target.closest('.reviewed');
+  if (reviewed) {
+    state.done.set(reviewed.dataset.id, verOf(reviewed.dataset.id));
+    updateStep(reviewed.dataset.id, '.check');
+  } else if (check) {
     const id = check.dataset.id;
     if (state.done.has(id)) state.done.delete(id);
-    else { state.done.add(id); state.skipped.delete(id); }
+    else { state.done.set(id, verOf(id)); state.skipped.delete(id); }
     updateStep(id, '.check');
   } else if (skip) {
     const id = skip.dataset.id;

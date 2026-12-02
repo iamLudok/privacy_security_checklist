@@ -300,6 +300,15 @@ h1 {
 .step-how { margin-top: 4px; max-width: 75ch; font-size: 14.5px; color: var(--muted); }
 .step.done .step-title { color: var(--muted); text-decoration: line-through; }
 .step.done .step-how { color: var(--faint); }
+/* Hecho, pero el paso ha cambiado: vuelve a leerse normal y lleva aviso */
+.step.done.changed .step-title { color: var(--text); text-decoration: none; }
+.step.done.changed .step-how { color: var(--muted); }
+.step.done.changed .step-icon { opacity: 1; }
+.changed-tag, .cat-changed { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--text); }
+.changed-tag { margin-top: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.changed-tag::before, .cat-changed::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--l2); }
+.reviewed { font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); transition: border-color .15s; }
+.reviewed:hover { border-color: var(--text); }
 .step { flex-wrap: wrap; }
 .step-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; }
 .tool-toggle {
