@@ -32,13 +32,13 @@ lock down your accounts, give away less of yourself and use your GDPR rights. On
 
 ## What's inside
 
-38 steps in 7 categories. Each step is one thing to do, with the menu path and a direct link, and belongs to one of three levels: **Basic** (18 steps), **Cautious** (13) and **Armored** (7).
+36 steps in 7 categories. Each step is one thing to do, with the menu path and a direct link, and belongs to one of three levels: **Basic** (18 steps), **Cautious** (11) and **Armored** (7).
 
 | Category | Basic | Cautious | Armored | What it covers |
 |---|:-:|:-:|:-:|---|
 | Your accounts | 5 | 1 | 1 | Breaches, password manager, reused passwords, 2FA, VirusTotal, browser passwords, offline password manager |
 | Stop AI training on your data | 9 | - | - | ChatGPT, Claude, Gemini, X, Grok, LinkedIn, Facebook, Instagram, Copilot |
-| AI in everyday use | - | 5 | 1 | Shared chats and artifacts, temporary chats, Windows Recall |
+| AI in everyday use | - | 3 | 1 | Shared chats and artifacts, temporary chats, Windows Recall |
 | What you give away | 2 | 2 | 1 | Social profile data, throwaway email, test data for forms, email aliases, your own domain |
 | Your browser and your phone | 1 | 2 | 3 | App permissions, Brave, LibreWolf, Tor Browser, Orbot, GrapheneOS |
 | Clean-up | 1 | 3 | - | Google Takeout, auto-delete, connected apps, deleting old accounts |
