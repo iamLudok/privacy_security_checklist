@@ -57,7 +57,7 @@ It also includes a list of **48 recommended apps** by what they're for (password
 - **Recommended apps.** A separate page with the apps, each with its link and a note when it's self-hosted.
 - **Three languages and two themes.** Spanish, English and Basque; dark or light, following your system until you pick one.
 
-Progress is saved in your browser (`localStorage`), so it stays on that device.
+Progress is saved in your browser (`localStorage`). To continue on another device, use *Copy link with my progress* at the bottom and open the link there.
 
 ## CLI
 
@@ -110,7 +110,7 @@ The CLI is built so agents like Claude Code, Codex or Cursor can use it: no inte
 
 The website and the CLI have no cookies, analytics or tracking, and make no requests to third parties: the font and the icons are in this repo. The only outgoing links are the ones you click.
 
-- **Website:** your progress, language and theme are stored in your browser only. The letter generator runs in your browser; what you type is not stored or sent anywhere.
+- **Website:** your progress, language and theme are stored in your browser only. To move your progress to another device, *Copy link with my progress* puts it after the `#` of the link, a part browsers never send to any server; anyone you give the link to can see which steps you've done. The letter generator runs in your browser; what you type is not stored or sent anywhere.
 - **CLI:** it doesn't connect to the internet. Letters are printed to your terminal.
 
 ## Project structure
