@@ -57,6 +57,7 @@ It also includes a list of **48 recommended apps** by what they're for (password
 - **"Changed, check it again".** If a step you already did changes (a new menu path, a new link), it stays done but is flagged so you can review it.
 - **GDPR letters.** The *Your rights* step writes the letter to the company (access, erasure, objection, with optional AI-training clauses) and, if they don't answer within a month, the complaint to the AEPD. Copy it or open it in your email app.
 - **Recommended apps.** A separate page with the apps, each with its link and a note when it's self-hosted.
+- **Installable and offline.** Add it to your home screen from the browser and it works without a connection; changes you publish show up on the next visit with internet.
 - **Three languages and two themes.** Spanish, English and Basque; dark or light, following your system until you pick one.
 
 Progress is saved in your browser (`localStorage`). To continue on another device, use *Copy link with my progress* at the bottom and open the link there.
@@ -124,8 +125,11 @@ tools.js        GDPR letter and complaint form
 letters.js      Letter and complaint builders (shared by the web and the CLI)
 data.js         Every step, category, recommended app and UI text, in ES/EN/EU
 styles.css      Styles, dark and light theme
+sw.js           Service worker: offline cache (off on localhost)
+manifest.webmanifest  App name, colors and icons for installing it
 cli/index.js    The CLI
 icons/          Service and app icons, stored locally
+pwa/            App icons for the home screen
 fonts/          Inter (SIL Open Font License)
 ```
 

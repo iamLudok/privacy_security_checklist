@@ -22,6 +22,8 @@ python3 -m http.server 8000        # website at http://localhost:8000
 node cli/index.js list --level all # CLI from the working tree
 ```
 
+The service worker (`sw.js`, offline mode) is turned off on `localhost` and `127.0.0.1`, so you always see your latest changes while editing.
+
 ## How the project is organized
 
 | File | What lives there |
