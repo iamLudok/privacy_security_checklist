@@ -10,6 +10,9 @@
     "data.js",
     "letters.js"
   ],
+  "scripts": {
+    "test": "node test/check.js"
+  },
   "engines": {
     "node": ">=18.3"
   },
