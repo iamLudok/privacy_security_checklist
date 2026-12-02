@@ -24,6 +24,8 @@ const state = {
   // Pasos de servicios que la persona no usa: no cuentan para el progreso.
   skipped: loadSet('privacySkipped'),
   openTool: null,
+  // Dispositivos que usa la persona; vacío = mostrar todo.
+  devices: new Set(JSON.parse(localStorage.getItem('devices') || '[]')),
   // Lo que se ve (sale del #hash): 'home', 'apps' o una categoría.
   view: 'home',
   cat: null
@@ -47,9 +49,25 @@ function currentTheme() {
     || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 }
 
-// Hechos sobre los pasos que cuentan (sin los «No lo uso») y minutos que faltan.
+// =============================================
+// DISPOSITIVOS
+// Un paso o una app con `platforms` solo se ve si usas alguno de ellos.
+// =============================================
+const DEVICES = [['android', 'Android'], ['ios', 'iPhone'], ['windows', 'Windows'], ['mac', 'Mac'], ['linux', 'Linux']];
+const applies = x => !x.platforms || !state.devices.size || x.platforms.some(p => state.devices.has(p));
+
+function renderDevices() {
+  $('#devices').setAttribute('aria-label', t().devicesLabel);
+  $('#devices').innerHTML = `
+    <span class="devices-label">${t().devicesLabel}</span>
+    <span class="devices-opts">${DEVICES.map(([id, name]) =>
+      `<button class="device${state.devices.has(id) ? ' active' : ''}" data-device="${id}" aria-pressed="${state.devices.has(id)}">${name}</button>`).join('')}</span>
+    <span class="devices-hint">${t().devicesHint}</span>`;
+}
+
+// Hechos sobre los pasos que cuentan (sin los «No lo uso» ni los de otros dispositivos) y minutos que faltan.
 const counts = steps => {
-  const active = steps.filter(s => !state.skipped.has(s.id));
+  const active = steps.filter(s => applies(s) && !state.skipped.has(s.id));
   const n = active.filter(s => state.done.has(s.id)).length;
   const min = active.filter(s => !state.done.has(s.id)).reduce((a, s) => a + s.min, 0);
   return { n, total: active.length, min };
@@ -58,8 +76,8 @@ const ratio = ({ n, total }) => (total ? `${(n / total) * 100}%` : '100%');
 const countText = ({ n, total }) => (total ? `${n}/${total}` : '–');
 const statusText = c => `${fill(t().progress, c)} · ${c.n === c.total ? t().allDone : fill(t().remaining, c)}`;
 const currentGroup = () => GROUPS.find(g => g.id === state.cat);
-const levelsOf = g => LEVELS.filter(l => g.steps.some(s => s.level === l));
-const stepsAt = (g, l) => g.steps.filter(s => s.level === l);
+const stepsAt = (g, l) => g.steps.filter(s => s.level === l && applies(s));
+const levelsOf = g => LEVELS.filter(l => stepsAt(g, l).length);
 
 // =============================================
 // RENDER
@@ -84,6 +102,7 @@ function renderLabels() {
 // Portada: progreso total y una tarjeta por categoría, con una barrita por nivel.
 function renderHome() {
   const all = counts(ALL_STEPS);
+  renderDevices();
   $('#summaryTitle').textContent = t().summary;
   $('#status').textContent = statusText(all);
   $('#summaryLevels').innerHTML = radarSvg() + `<div class="rings">${LEVELS.map(ringHtml).join('')}</div>`;
@@ -155,7 +174,7 @@ function radarSvg() {
     const [x, y] = pt(i, shown(i));
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" class="radar-dot"><title>${L(g.title)}: ${countText(counts(g.steps))}</title></circle>`;
   }).join('');
-  return `<svg class="radar" viewBox="0 0 380 280" role="img" aria-label="${t().summary}">${grid}${spokes}<polygon points="${poly(shown)}" class="radar-area"/>${dots}${labels}</svg>`;
+  return `<svg class="radar" viewBox="0 0 380 280" role="img" aria-label="${t().summary}">${grid}${spokes}${vals.some(Boolean) ? `<polygon points="${poly(shown)}" class="radar-area"/>` : ''}${dots}${labels}</svg>`;
 }
 
 // Icono del paso; si tiene varios enlaces (uno por servicio), un icono por cada uno.
@@ -213,7 +232,11 @@ function renderCategory() {
 // Apps que recomiendo: un bloque por tema y, dentro, una fila por uso.
 function renderTools() {
   $('#toolsTitle').textContent = t().toolsTitle;
-  $('#toolList').innerHTML = TOOLS.map(sec => `
+  // Solo las apps de tus dispositivos; filas y bloques vacíos fuera.
+  const sections = TOOLS
+    .map(sec => ({ ...sec, rows: sec.rows.map(r => ({ ...r, items: r.items.filter(applies) })).filter(r => r.items.length) }))
+    .filter(sec => sec.rows.length);
+  $('#toolList').innerHTML = sections.map(sec => `
     <section class="tool-sec">
       <h2>${L(sec.title)}</h2>
       ${sec.desc ? `<p class="tool-sec-desc">${L(sec.desc)}</p>` : ''}
@@ -334,6 +357,17 @@ $('#checklist').addEventListener('click', e => {
 wireTools($('#checklist'));
 
 window.addEventListener('hashchange', () => route(true));
+
+$('#devices').addEventListener('click', e => {
+  const b = e.target.closest('[data-device]');
+  if (!b) return;
+  const id = b.dataset.device;
+  if (state.devices.has(id)) state.devices.delete(id);
+  else state.devices.add(id);
+  localStorage.setItem('devices', JSON.stringify([...state.devices]));
+  render();
+  $(`[data-device="${id}"]`).focus();
+});
 
 $$('.lang[data-lang]').forEach(b => b.onclick = () => {
   state.lang = b.dataset.lang;

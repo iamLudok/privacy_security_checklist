@@ -45,6 +45,8 @@ const I18N = {
     skip: "No lo uso",
     unskip: "Sí lo uso",
     resetConfirm: "¿Borrar todo tu progreso?",
+    devicesLabel: "¿Qué usas?",
+    devicesHint: "Toca los tuyos para ocultar lo que no te sirve.",
     changed: "Ha cambiado, revísalo",
     reviewed: "Ya lo he revisado",
     changedOne: "1 paso ha cambiado",
@@ -98,6 +100,8 @@ const I18N = {
     skip: "I don't use it",
     unskip: "I do use it",
     resetConfirm: "Clear all your progress?",
+    devicesLabel: "What do you use?",
+    devicesHint: "Tap yours to hide what doesn’t apply to you.",
     changed: "Changed, check it again",
     reviewed: "I’ve checked it",
     changedOne: "1 step has changed",
@@ -151,6 +155,8 @@ const I18N = {
     skip: "Ez dut erabiltzen",
     unskip: "Erabiltzen dut",
     resetConfirm: "Zure aurrerapen guztia ezabatu?",
+    devicesLabel: "Zer erabiltzen duzu?",
+    devicesHint: "Sakatu zureak, balio ez dizuna ezkutatzeko.",
     changed: "Aldatu da, berrikusi",
     reviewed: "Berrikusi dut",
     changedOne: "Urrats 1 aldatu da",
@@ -379,6 +385,7 @@ const GROUPS = [
       },
       {
         id: "recall", min: 3, level: 3, url: "https://support.microsoft.com/windows/d404f672-7647-41e5-886c-a3c59680af15",
+        platforms: ["windows"],
         title: { es: "Desactiva Recall en Windows", en: "Turn off Recall on Windows", eu: "Desaktibatu Recall Windowsen" },
         how: {
           es: "Solo en ordenadores Copilot+. Recall guarda capturas de tu pantalla cada pocos segundos. Configuración → Privacidad y seguridad → Recall: desactiva las instantáneas y borra las que ya haya, porque apagarlo no las borra.",
@@ -467,6 +474,7 @@ const GROUPS = [
       },
       {
         id: "permissions", min: 10, level: 1, icon: "android", url: "https://support.google.com/android/answer/9431959",
+        platforms: ["android", "ios"],
         title: { es: "Quita a las apps del móvil los permisos que no necesitan", en: "Take away the phone permissions your apps don’t need", eu: "Kendu mugikorreko aplikazioei behar ez dituzten baimenak" },
         how: {
           es: "En Android: Ajustes → Seguridad y privacidad → Privacidad → Gestor de permisos (el nombre cambia algo según el móvil). Repasa Ubicación, Micrófono, Cámara, Contactos y Fotos; en fotos elige «Permitir acceso limitado» para dar solo las que quieras. En iPhone: Ajustes → Privacidad y seguridad.",
@@ -485,6 +493,7 @@ const GROUPS = [
       },
       {
         id: "orbot", min: 10, level: 3, url: "https://orbot.app",
+        platforms: ["android", "ios"],
         title: { es: "Pasa por Tor las apps del móvil que elijas", en: "Route the phone apps you choose through Tor", eu: "Pasatu Tor bidez zuk aukeratutako mugikorreko aplikazioak" },
         how: {
           es: "Orbot hace con las apps del móvil lo que Tor Browser con las webs: oculta a tu operador qué apps se conectan y a dónde, y a ellas, tu IP. Está para Android e iPhone; elige solo las apps que lo necesiten, porque va más lento.",
@@ -494,6 +503,7 @@ const GROUPS = [
       },
       {
         id: "grapheneos", min: 60, level: 3, url: "https://grapheneos.org/install/web",
+        platforms: ["android"],
         title: { es: "Cambia a un Android sin Google, si tu móvil lo permite", en: "Switch to a Google-free Android, if your phone allows it", eu: "Aldatu Googlerik gabeko Android batera, mugikorrak uzten badu" },
         how: {
           es: "Si tienes un Google Pixel, GrapheneOS es un Android sin servicios de Google y con más protecciones; se instala desde el navegador y puedes añadir Google Play aislado si alguna app lo necesita. Borra el móvil: haz copia antes. Para otros móviles hay opciones como /e/OS o LineageOS, con menos protecciones.",
@@ -635,6 +645,9 @@ const TOOLS = [
             "id": "aegis",
             "name": "Aegis",
             "url": "https://getaegis.app/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Códigos 2FA en Android, con copias de seguridad cifradas.",
               "en": "2FA codes on Android, with encrypted backups.",
@@ -713,6 +726,9 @@ const TOOLS = [
             "id": "vanadium",
             "name": "Vanadium",
             "url": "https://grapheneos.org/features#vanadium",
+            "platforms": [
+              "android"
+            ],
             "icon": "grapheneos",
             "desc": {
               "es": "El navegador de GrapheneOS: Chromium reforzado.",
@@ -888,6 +904,9 @@ const TOOLS = [
             "id": "k9mail",
             "name": "K-9 Mail",
             "url": "https://k9mail.app/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Para Android; ahora es Thunderbird para Android.",
               "en": "For Android; it’s now Thunderbird for Android.",
@@ -946,6 +965,9 @@ const TOOLS = [
             "id": "grapheneos",
             "name": "GrapheneOS",
             "url": "https://grapheneos.org/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Android sin Google y más protegido, para Pixel.",
               "en": "Android without Google and better protected, for Pixel.",
@@ -965,6 +987,11 @@ const TOOLS = [
             "id": "whonix",
             "name": "Whonix",
             "url": "https://www.whonix.org/",
+            "platforms": [
+              "windows",
+              "mac",
+              "linux"
+            ],
             "desc": {
               "es": "Pasa todo por Tor, dentro de una máquina virtual.",
               "en": "Routes everything through Tor, inside a virtual machine.",
@@ -984,6 +1011,9 @@ const TOOLS = [
             "id": "aurora",
             "name": "Aurora Store",
             "url": "https://auroraoss.com/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Las apps de Google Play, sin cuenta de Google.",
               "en": "Google Play’s apps, without a Google account.",
@@ -994,6 +1024,9 @@ const TOOLS = [
             "id": "accrescent",
             "name": "Accrescent",
             "url": "https://accrescent.app/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Tienda centrada en seguridad, la que recomienda GrapheneOS.",
               "en": "A security-focused store, the one GrapheneOS recommends.",
@@ -1004,6 +1037,9 @@ const TOOLS = [
             "id": "droidify",
             "name": "Droid-ify",
             "url": "https://github.com/Droid-ify/client",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Apps libres de F-Droid, con una interfaz moderna.",
               "en": "Free apps from F-Droid, with a modern interface.",
@@ -1014,6 +1050,9 @@ const TOOLS = [
             "id": "obtainium",
             "name": "Obtainium",
             "url": "https://obtainium.imranr.dev/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Instala y actualiza apps directamente desde GitHub y otras webs.",
               "en": "Installs and updates apps straight from GitHub and other sites.",
@@ -1033,6 +1072,9 @@ const TOOLS = [
             "id": "exodus",
             "name": "Exodus Privacy",
             "url": "https://exodus-privacy.eu.org/en/page/what/#android-app",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Te dice qué rastreadores lleva cada app de Android.",
               "en": "Tells you which trackers each Android app carries.",
@@ -1043,6 +1085,10 @@ const TOOLS = [
             "id": "orbot",
             "name": "Orbot",
             "url": "https://orbot.app/en/",
+            "platforms": [
+              "android",
+              "ios"
+            ],
             "desc": {
               "es": "Pasa por Tor las apps que elijas.",
               "en": "Routes the apps you choose through Tor.",
@@ -1062,6 +1108,9 @@ const TOOLS = [
             "id": "fossify",
             "name": "Fossify",
             "url": "https://www.fossify.org/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Calendario, galería, notas… sin anuncios ni rastreadores.",
               "en": "Calendar, gallery, notes… no ads or trackers.",
@@ -1308,6 +1357,9 @@ const TOOLS = [
             "id": "ludok-home",
             "name": "Ludok Home",
             "url": "https://iamludok.github.io/ludok-apps-web/apps/home/",
+            "platforms": [
+              "android"
+            ],
             "self": true,
             "desc": {
               "es": "Tareas, medicinas, gastos del coche y listas.",
@@ -1328,6 +1380,9 @@ const TOOLS = [
             "id": "ludok-been",
             "name": "Ludok Been",
             "url": "https://iamludok.github.io/ludok-apps-web/apps/been/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Los países que has visitado, en un mapa del mundo.",
               "en": "The countries you’ve visited, on a world map.",
@@ -1347,6 +1402,9 @@ const TOOLS = [
             "id": "ludok-time",
             "name": "Ludok Time",
             "url": "https://iamludok.github.io/ludok-apps-web/apps/time/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Todo lo que ves y lees, y cuándo sale lo siguiente.",
               "en": "Everything you watch and read, and when the next one comes out.",
@@ -1366,6 +1424,9 @@ const TOOLS = [
             "id": "ludok-wallet",
             "name": "Ludok Wallet",
             "url": "https://iamludok.github.io/ludok-apps-web/apps/wallet/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Tarjetas de visita, entradas y tu colección de vinilos.",
               "en": "Business cards, tickets and your vinyl collection.",
@@ -1385,6 +1446,9 @@ const TOOLS = [
             "id": "ludok-count",
             "name": "Ludok Count",
             "url": "https://iamludok.github.io/ludok-apps-web/apps/count/",
+            "platforms": [
+              "android"
+            ],
             "desc": {
               "es": "Sushi, rondas, mus y gastos de la cuadrilla.",
               "en": "Sushi, rounds, card games and the group’s expenses.",
@@ -1404,6 +1468,9 @@ const TOOLS = [
             "id": "ludok-sound",
             "name": "Ludok Sound",
             "url": "https://iamludok.github.io/ludok-apps-web/apps/sound/",
+            "platforms": [
+              "android"
+            ],
             "self": true,
             "desc": {
               "es": "Tu música en tu propio servidor, para escuchar y pinchar.",
