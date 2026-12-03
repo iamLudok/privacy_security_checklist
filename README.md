@@ -41,7 +41,7 @@ Seven categories of concrete steps. Each step is one thing to do, with the menu 
 | Stop AI training on your data | ChatGPT, Claude, Gemini, X, Grok, LinkedIn, Facebook, Instagram, Copilot |
 | AI in everyday use | Shared chats and artifacts, temporary chats, Windows Recall |
 | What you give away | Social profile data, throwaway email, test data for forms, email aliases, your own domain |
-| Your browser and your phone | App permissions, Brave, Firefox with uBlock Origin, Tor Browser, Orbot, GrapheneOS |
+| Your devices | Updates, encrypted WhatsApp backup, app permissions, Brave, Firefox with uBlock Origin, disk encryption, backups, router passwords, Tor Browser, Orbot, GrapheneOS |
 | Clean-up | Google Takeout, auto-delete, connected apps, deleting old accounts |
 | Your rights | GDPR request letter and complaint to the Spanish DPA (AEPD) |
 
