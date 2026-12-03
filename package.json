@@ -1,6 +1,6 @@
 {
   "name": "privacy-security-checklist",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Protect your digital footprint: a privacy and security checklist with direct links (AI training opt-outs, passwords, email, phone), plus GDPR request and AEPD complaint letters. ES · EN · EU.",
   "bin": {
     "privacy-security-checklist": "cli/index.js"
