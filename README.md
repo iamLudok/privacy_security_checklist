@@ -33,19 +33,19 @@ lock down your accounts, give away less of yourself and use your GDPR rights. On
 
 ## What's inside
 
-36 steps in 7 categories. Each step is one thing to do, with the menu path and a direct link, and belongs to one of three levels: **Basic** (18 steps), **Cautious** (11) and **Armored** (7).
+Seven categories of concrete steps. Each step is one thing to do, with the menu path and a direct link, and belongs to one of three levels: **Basic**, **Cautious** and **Armored**. Run `npx privacy-security-checklist list --level all` to see them all.
 
-| Category | Basic | Cautious | Armored | What it covers |
-|---|:-:|:-:|:-:|---|
-| Your accounts | 5 | 1 | 1 | Breaches, password manager, reused passwords, 2FA, VirusTotal, browser passwords, offline password manager |
-| Stop AI training on your data | 9 | - | - | ChatGPT, Claude, Gemini, X, Grok, LinkedIn, Facebook, Instagram, Copilot |
-| AI in everyday use | - | 3 | 1 | Shared chats and artifacts, temporary chats, Windows Recall |
-| What you give away | 2 | 2 | 1 | Social profile data, throwaway email, test data for forms, email aliases, your own domain |
-| Your browser and your phone | 1 | 2 | 3 | App permissions, Brave, LibreWolf, Tor Browser, Orbot, GrapheneOS |
-| Clean-up | 1 | 3 | - | Google Takeout, auto-delete, connected apps, deleting old accounts |
-| Your rights | - | - | 1 | GDPR request letter and complaint to the Spanish DPA (AEPD) |
+| Category | What it covers |
+|---|---|
+| Your accounts | Breaches, password manager, reused passwords, 2FA, VirusTotal, browser passwords, offline password manager |
+| Stop AI training on your data | ChatGPT, Claude, Gemini, X, Grok, LinkedIn, Facebook, Instagram, Copilot |
+| AI in everyday use | Shared chats and artifacts, temporary chats, Windows Recall |
+| What you give away | Social profile data, throwaway email, test data for forms, email aliases, your own domain |
+| Your browser and your phone | App permissions, Brave, Firefox with uBlock Origin, Tor Browser, Orbot, GrapheneOS |
+| Clean-up | Google Takeout, auto-delete, connected apps, deleting old accounts |
+| Your rights | GDPR request letter and complaint to the Spanish DPA (AEPD) |
 
-It also includes a list of **48 recommended apps** by what they're for (passwords, browsing, messaging, email, phone, files and self-hosting), and a generator for GDPR letters.
+It also includes a list of **recommended apps** by what they're for (passwords, browsing, messaging, email, phone, files and self-hosting), and a generator for GDPR letters.
 
 ## Website
 
@@ -136,6 +136,7 @@ test/check.js   Data, letters and CLI checks (npm test)
 icons/          Service and app icons, stored locally
 pwa/            App icons for the home screen
 og-image.png    Preview image when the link is shared
+og/             Template for the preview images
 fonts/          Inter (SIL Open Font License)
 ```
 
