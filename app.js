@@ -179,7 +179,8 @@ function radarSvg() {
 
 // Icono del paso; si tiene varios enlaces (uno por servicio), un icono por cada uno.
 const iconImg = name => `<img class="step-icon" src="icons/${name}.png" alt="" width="22" height="22" onerror="this.remove()">`;
-const stepIcons = s => s.links ? `<span class="step-icons">${s.links.map(k => iconImg(k.icon)).join('')}</span>` : s.url ? iconImg(s.icon || s.id) : '';
+// Cada logo una vez: Mac e iPhone comparten el de Apple.
+const stepIcons = s => s.links ? `<span class="step-icons">${[...new Set(s.links.map(k => k.icon))].map(iconImg).join('')}</span>` : s.url ? iconImg(s.icon || s.id) : '';
 
 // Hecho, pero el paso ha cambiado desde entonces (menú movido, enlace nuevo…).
 const isChanged = id => state.done.has(id) && state.done.get(id) < verOf(id);
