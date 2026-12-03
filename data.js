@@ -464,12 +464,16 @@ const GROUPS = [
         }
       },
       {
-        id: "librewolf", min: 5, level: 2, url: "https://librewolf.net",
-        title: { es: "Cambia a LibreWolf", en: "Switch to LibreWolf", eu: "Aldatu LibreWolf-era" },
+        id: "firefox", min: 10, level: 2,
+        links: [
+          { name: "Firefox", icon: "firefox", url: "https://www.firefox.com/" },
+          { name: "uBlock Origin", icon: "ublock", url: "https://addons.mozilla.org/firefox/addon/ublock-origin/" }
+        ],
+        title: { es: "Cambia a Firefox con uBlock Origin", en: "Switch to Firefox with uBlock Origin", eu: "Aldatu Firefox-era uBlock Origin-ekin" },
         how: {
-          es: "Si prefieres Firefox: es Firefox sin telemetría, con uBlock Origin ya puesto y los ajustes de privacidad al máximo. Tus marcadores se importan en un minuto.",
-          en: "If you prefer Firefox: it’s Firefox without telemetry, with uBlock Origin already installed and privacy settings turned up. Your bookmarks import in a minute.",
-          eu: "Firefox nahiago baduzu: telemetriarik gabeko Firefox da, uBlock Origin instalatuta duena eta pribatutasun-ezarpenak gorenean dituena. Laster-markak minutu batean inportatzen dira."
+          es: "Si prefieres Firefox a Brave: instálalo y añade uBlock Origin, que bloquea anuncios y rastreadores. Después, en Ajustes → Privacidad y seguridad, pon la protección contra el rastreo en «Estricta», desmarca la casilla de «Preferencias de publicidad de sitios web» y desmarca todo en «Recopilación y uso de datos de Firefox».",
+          en: "If you prefer Firefox to Brave: install it and add uBlock Origin, which blocks ads and trackers. Then, in Settings → Privacy & Security, set tracking protection to «Strict», untick the box under «Website Advertising Preferences» and untick everything under «Firefox Data Collection and Use».",
+          eu: "Brave baino Firefox nahiago baduzu: instalatu eta gehitu uBlock Origin, iragarkiak eta jarraitzaileak blokeatzen dituena. Gero, Ezarpenak → Pribatutasuna eta segurtasuna atalean, jarri jarraipenaren aurkako babesa «Zorrotza» moduan, desmarkatu «Webguneen publizitate-hobespenak» ataleko laukia eta desmarkatu dena «Firefoxen datu-bilketa eta erabilera» atalean."
         }
       },
       {
@@ -703,13 +707,13 @@ const TOOLS = [
             }
           },
           {
-            "id": "librewolf",
-            "name": "LibreWolf",
-            "url": "https://librewolf.net/",
+            "id": "firefox",
+            "name": "Firefox",
+            "url": "https://www.firefox.com/",
             "desc": {
-              "es": "Firefox sin telemetría y con uBlock Origin.",
-              "en": "Firefox without telemetry, with uBlock Origin.",
-              "eu": "Telemetriarik gabeko Firefox, uBlock Origin-ekin."
+              "es": "Con uBlock Origin y la protección contra el rastreo en «Estricta».",
+              "en": "With uBlock Origin and tracking protection set to «Strict».",
+              "eu": "uBlock Origin-ekin eta jarraipenaren aurkako babesa «Zorrotza» moduan."
             }
           },
           {
@@ -734,6 +738,25 @@ const TOOLS = [
               "es": "El navegador de GrapheneOS: Chromium reforzado.",
               "en": "GrapheneOS’s browser: hardened Chromium.",
               "eu": "GrapheneOS-en nabigatzailea: Chromium indartua."
+            }
+          }
+        ]
+      },
+      {
+        "label": {
+          "es": "Bloqueador de anuncios",
+          "en": "Ad blocker",
+          "eu": "Iragarki-blokeatzailea"
+        },
+        "items": [
+          {
+            "id": "ublock",
+            "name": "uBlock Origin",
+            "url": "https://ublockorigin.com/",
+            "desc": {
+              "es": "Bloquea anuncios y rastreadores; la versión completa es para Firefox.",
+              "en": "Blocks ads and trackers; the full version is for Firefox.",
+              "eu": "Iragarkiak eta jarraitzaileak blokeatzen ditu; bertsio osoa Firefox-erako da."
             }
           }
         ]
