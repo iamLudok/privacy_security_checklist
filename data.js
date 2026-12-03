@@ -450,9 +450,9 @@ const GROUPS = [
   },
   {
     id: "devices",
-    desc: { es: "Navegador, permisos de las apps, Tor y el sistema del móvil.", en: "Browser, app permissions, Tor and your phone’s system.", eu: "Nabigatzailea, aplikazioen baimenak, Tor eta mugikorraren sistema." },
+    desc: { es: "Actualizaciones, copias, cifrado, router, navegador y el sistema del móvil.", en: "Updates, backups, encryption, router, browser and your phone’s system.", eu: "Eguneraketak, kopiak, zifratzea, routerra, nabigatzailea eta mugikorraren sistema." },
     short: { es: "Dispositivos", en: "Devices", eu: "Gailuak" },
-    title: { es: "Tu navegador y tu móvil", en: "Your browser and your phone", eu: "Zure nabigatzailea eta mugikorra" },
+    title: { es: "Tus dispositivos", en: "Your devices", eu: "Zure gailuak" },
     steps: [
       {
         id: "brave", min: 5, level: 2, url: "https://brave.com",
@@ -477,6 +477,30 @@ const GROUPS = [
         }
       },
       {
+        id: "updates", min: 10, level: 1,
+        links: [
+          { name: "Windows", icon: "windows", url: "https://support.microsoft.com/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a" },
+          { name: "Mac", icon: "apple", url: "https://support.apple.com/108382" },
+          { name: "Android", icon: "android", url: "https://support.google.com/android/answer/7680439" },
+          { name: "iPhone", icon: "apple", url: "https://support.apple.com/118575" }
+        ],
+        title: { es: "Ten todo actualizado: sistema y apps", en: "Keep everything up to date: system and apps", eu: "Izan dena eguneratuta: sistema eta aplikazioak" },
+        how: {
+          es: "Las actualizaciones tapan agujeros que ya se están aprovechando. Instala las que tengas pendientes en el ordenador y en el móvil, y actualiza las apps desde su tienda. Para no tener que acordarte, ponlas en automático: cada botón te lleva a cómo hacerlo en ese sistema.",
+          en: "Updates close holes that are already being exploited. Install any pending ones on your computer and phone, and update your apps from their store. So you don’t have to remember, turn on automatic updates: each button shows you how on that system.",
+          eu: "Eguneraketek dagoeneko aprobetxatzen ari diren zuloak ixten dituzte. Instalatu ordenagailuan eta mugikorrean dituzun eguneraketa guztiak, eta eguneratu aplikazioak beren dendatik. Gogoratu beharrik ez izateko, jarri automatikoan: botoi bakoitzak sistema horretan nola egin erakusten dizu."
+        }
+      },
+      {
+        id: "whatsapp-backup", min: 3, level: 1, icon: "whatsapp", url: "https://faq.whatsapp.com/490592613091019",
+        title: { es: "Cifra la copia de seguridad de WhatsApp", en: "Encrypt your WhatsApp backup", eu: "Zifratu WhatsAppeko babeskopia" },
+        how: {
+          es: "Los chats van cifrados, pero la copia en Google Drive o iCloud no, salvo que lo actives: Ajustes → Chats → Copia de seguridad → Copia de seguridad cifrada de extremo a extremo. Guarda bien la contraseña o la clave: sin ella no podrás recuperar la copia.",
+          en: "Your chats are encrypted, but the backup on Google Drive or iCloud isn’t unless you turn it on: Settings → Chats → Chat backup → End-to-end encrypted backup. Keep the password or key safe: without it you can’t restore the backup.",
+          eu: "Txatak zifratuta doaz, baina Google Driveko edo iCloudeko kopia ez, zuk aktibatzen ez baduzu: Ezarpenak → Txatak → Babeskopia → Muturretik muturrera zifratutako babeskopia. Gorde ondo pasahitza edo gakoa: hori gabe ezin izango duzu kopia berreskuratu."
+        }
+      },
+      {
         id: "permissions", min: 10, level: 1, icon: "android", url: "https://support.google.com/android/answer/9431959",
         platforms: ["android", "ios"],
         title: { es: "Quita a las apps del móvil los permisos que no necesitan", en: "Take away the phone permissions your apps don’t need", eu: "Kendu mugikorreko aplikazioei behar ez dituzten baimenak" },
@@ -484,6 +508,44 @@ const GROUPS = [
           es: "En Android: Ajustes → Seguridad y privacidad → Privacidad → Gestor de permisos (el nombre cambia algo según el móvil). Repasa Ubicación, Micrófono, Cámara, Contactos y Fotos; en fotos elige «Permitir acceso limitado» para dar solo las que quieras. En iPhone: Ajustes → Privacidad y seguridad.",
           en: "On Android: Settings → Security & privacy → Privacy → Permission manager (the name varies a bit by phone). Go through Location, Microphone, Camera, Contacts and Photos; for photos choose «Allow limited access» to share only the ones you pick. On iPhone: Settings → Privacy & Security.",
           eu: "Android-en: Ezarpenak → Segurtasuna eta pribatutasuna → Pribatutasuna → Baimen-kudeatzailea (izena apur bat aldatzen da mugikorraren arabera). Errepasatu Kokapena, Mikrofonoa, Kamera, Kontaktuak eta Argazkiak; argazkietan aukeratu «Baimendu sarbide mugatua» nahi dituzunak bakarrik emateko. iPhone-n: Ezarpenak → Pribatutasuna eta segurtasuna."
+        }
+      },
+      {
+        id: "disk-encryption", min: 15, level: 2,
+        platforms: ["windows", "mac", "linux"],
+        links: [
+          { name: "Windows", icon: "windows", url: "https://support.microsoft.com/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df" },
+          { name: "Mac", icon: "apple", url: "https://support.apple.com/guide/mac-help/mh11785/mac" }
+        ],
+        title: { es: "Cifra el disco del ordenador", en: "Encrypt your computer’s disk", eu: "Zifratu ordenagailuaren diskoa" },
+        how: {
+          es: "Si te roban el portátil sin cifrar, pueden leerlo todo sacando el disco. En Windows es «Cifrado de dispositivo» o BitLocker; en Mac, FileVault; en Linux se activa al instalar el sistema (LUKS). Guarda la clave de recuperación fuera del ordenador, por ejemplo en tu gestor de contraseñas.",
+          en: "If an unencrypted laptop is stolen, everything on it can be read by taking the disk out. On Windows it’s «Device encryption» or BitLocker; on Mac, FileVault; on Linux you turn it on when installing the system (LUKS). Keep the recovery key off the computer, for example in your password manager.",
+          eu: "Zifratu gabeko ordenagailu eramangarria lapurtzen badizute, dena irakur dezakete diskoa aterata. Windowsen «Gailuaren zifratzea» edo BitLocker da; Macen, FileVault; Linuxen sistema instalatzean aktibatzen da (LUKS). Gorde berreskuratze-gakoa ordenagailutik kanpo, adibidez zure pasahitz-kudeatzailean."
+        }
+      },
+      {
+        id: "backups", min: 20, level: 2,
+        links: [
+          { name: "Windows", icon: "windows", url: "https://support.microsoft.com/windows/back-up-your-windows-pc-87a81f8a-78fa-456e-b521-ac0560e32338" },
+          { name: "Mac", icon: "apple", url: "https://support.apple.com/104984" },
+          { name: "Android", icon: "android", url: "https://support.google.com/android/answer/2819582" },
+          { name: "iPhone", icon: "apple", url: "https://support.apple.com/118426" }
+        ],
+        title: { es: "Haz copias de seguridad de lo importante", en: "Back up what matters", eu: "Egin garrantzitsua denaren babeskopiak" },
+        how: {
+          es: "Fotos, documentos y todo lo que no quieras perder, en al menos dos sitios: por ejemplo, la copia del móvil o del ordenador y un disco externo o tu propio Nextcloud. Comprueba de vez en cuando que se puede recuperar.",
+          en: "Photos, documents and anything you don’t want to lose, in at least two places: for example, your phone or computer backup plus an external drive or your own Nextcloud. Check now and then that you can actually restore it.",
+          eu: "Argazkiak, dokumentuak eta galdu nahi ez duzun guztia, gutxienez bi tokitan: adibidez, mugikorraren edo ordenagailuaren kopia eta kanpoko disko bat edo zure Nextcloud propioa. Egiaztatu noizean behin berreskura daitekeela."
+        }
+      },
+      {
+        id: "router", min: 15, level: 2, icon: "incibe", url: "https://www.incibe.es/ciudadania/blog/nueva-guia-como-configurar-el-router-wifi",
+        title: { es: "Cambia las contraseñas del router", en: "Change your router’s passwords", eu: "Aldatu routerraren pasahitzak" },
+        how: {
+          es: "Entra en la configuración del router (suele ser 192.168.1.1, con los datos de la pegatina) y cambia la contraseña de administración y la de la wifi, que vienen de fábrica. Elige WPA3, o WPA2 si no lo tiene, y desactiva el WPS. La guía de INCIBE lo explica paso a paso.",
+          en: "Open your router’s settings (usually 192.168.1.1, with the details on the sticker) and change the admin password and the wifi password, which come from the factory. Choose WPA3, or WPA2 if it doesn’t have it, and turn off WPS. INCIBE’s guide (in Spanish) walks you through it.",
+          eu: "Sartu routerraren konfigurazioan (normalean 192.168.1.1, pegatinako datuekin) eta aldatu administrazio-pasahitza eta wifiarena, fabrikatik datozenak. Aukeratu WPA3, edo WPA2 ez badu, eta desaktibatu WPSa. INCIBEren gidak urratsez urrats azaltzen du (gaztelaniaz)."
         }
       },
       {
