@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Plantilla de la imagen al compartir el enlace (1280×640).
+  Sin cifras de pasos: así no hay que regenerarla cada vez que cambian.
+  Generarla (desde la raíz del repo):
+    chromium --headless=new --allow-file-access-from-files --window-size=1280,640 --hide-scrollbars \
+      --screenshot=og-image.png "file://$PWD/og/og-image.html"
+  En inglés (para la vista previa de GitHub), añade ?lang=en a la URL.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Inter; src: url('../fonts/inter-latin.woff2') format('woff2'); font-weight: 400 600; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1280px; height: 640px; background: #000; color: #fafafa; font-family: Inter, sans-serif; position: relative; overflow: hidden; }
+  .wrap { position: absolute; left: 96px; top: 96px; right: 440px; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 26px; color: #9a9a9a; font-weight: 500; }
+  .eyebrow i { width: 12px; height: 12px; border-radius: 50%; background: #fafafa; }
+  h1 { max-width: 670px; margin-top: 44px; font-size: 92px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+  p { margin-top: 32px; font-size: 28px; color: #9a9a9a; line-height: 1.4; }
+  .url { position: absolute; left: 96px; bottom: 72px; font-size: 22px; color: #6b6b6b; }
+  svg { position: absolute; right: 40px; top: 110px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow"><i></i>Privacy &amp; Security Checklist</div>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+  </div>
+  <div class="url">iamludok.github.io/privacy_security_checklist</div>
+  <svg width="460" height="440" viewBox="0 0 380 300" id="radar"></svg>
+
+  <script src="../data.js"></script>
+  <script>
+    const en = new URLSearchParams(location.search).get('lang') === 'en';
+    document.getElementById('title').textContent = en ? 'Protect your digital footprint.' : 'Protege tu huella digital.';
+    document.getElementById('sub').textContent = en
+      ? 'Concrete steps, with a direct link to every setting.'
+      : 'Pasos concretos, con el enlace directo a cada ajuste.';
+
+    // Araña decorativa, como la de la web
+    const N = GROUPS.length, R = 125, cx = 190, cy = 150;
+    const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; };
+    const poly = f => [...Array(N)].map((_, i) => pt(i, f(i)).map(x => x.toFixed(1)).join(',')).join(' ');
+    const v = [.85, 1, .6, .7, .5, .75, .4];
+    let s = '';
+    for (const k of [.25, .5, .75, 1]) s += `<polygon points="${poly(() => k)}" fill="none" stroke="#222" stroke-width="1.2"/>`;
+    for (let i = 0; i < N; i++) { const [x, y] = pt(i, 1); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#222" stroke-width="1.2"/>`; }
+    s += `<polygon points="${poly(i => v[i % v.length])}" fill="#fafafa" fill-opacity=".12" stroke="#fafafa" stroke-width="2.5" stroke-linejoin="round"/>`;
+    for (let i = 0; i < N; i++) { const [x, y] = pt(i, v[i % v.length]); s += `<circle cx="${x}" cy="${y}" r="5" fill="#fafafa" stroke="#000" stroke-width="2.5"/>`; }
+    document.getElementById('radar').innerHTML = s;
+  </script>
+</body>
+</html>
