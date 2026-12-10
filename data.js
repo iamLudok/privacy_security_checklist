@@ -530,13 +530,24 @@ const GROUPS = [
           { name: "Windows", icon: "windows", url: "https://support.microsoft.com/windows/back-up-your-windows-pc-87a81f8a-78fa-456e-b521-ac0560e32338" },
           { name: "Mac", icon: "apple", url: "https://support.apple.com/104984" },
           { name: "Android", icon: "android", url: "https://support.google.com/android/answer/2819582" },
-          { name: "iPhone", icon: "apple", url: "https://support.apple.com/118426" }
+          { name: "iPhone", icon: "apple", url: "https://support.apple.com/118426" },
+          { name: "restic", icon: "restic", url: "https://github.com/restic/restic" }
         ],
         title: { es: "Haz copias de seguridad de lo importante", en: "Back up what matters", eu: "Egin garrantzitsua denaren babeskopiak" },
         how: {
-          es: "Fotos, documentos y todo lo que no quieras perder, en al menos dos sitios: por ejemplo, la copia del móvil o del ordenador y un disco externo o tu propio Nextcloud. Comprueba de vez en cuando que se puede recuperar.",
-          en: "Photos, documents and anything you don’t want to lose, in at least two places: for example, your phone or computer backup plus an external drive or your own Nextcloud. Check now and then that you can actually restore it.",
-          eu: "Argazkiak, dokumentuak eta galdu nahi ez duzun guztia, gutxienez bi tokitan: adibidez, mugikorraren edo ordenagailuaren kopia eta kanpoko disko bat edo zure Nextcloud propioa. Egiaztatu noizean behin berreskura daitekeela."
+          es: "Fotos, documentos y todo lo que no quieras perder, en al menos dos sitios: por ejemplo, la copia del móvil o del ordenador y un disco externo o tu propio Nextcloud. En el ordenador, restic hace la copia al disco externo cifrada y con versiones anteriores: si pierdes el disco, nadie puede leerlo. Comprueba de vez en cuando que se puede recuperar.",
+          en: "Photos, documents and anything you don’t want to lose, in at least two places: for example, your phone or computer backup plus an external drive or your own Nextcloud. On a computer, restic backs up to the external drive encrypted and with older versions: if you lose the drive, nobody can read it. Check now and then that you can actually restore it.",
+          eu: "Argazkiak, dokumentuak eta galdu nahi ez duzun guztia, gutxienez bi tokitan: adibidez, mugikorraren edo ordenagailuaren kopia eta kanpoko disko bat edo zure Nextcloud propioa. Ordenagailuan, restic-ek kanpoko diskoan egiten du kopia, zifratuta eta aurreko bertsioekin: diskoa galtzen baduzu, inork ezin du irakurri. Egiaztatu noizean behin berreskura daitekeela."
+        }
+      },
+      {
+        id: "restic", min: 45, level: 3, url: "https://github.com/restic/restic",
+        platforms: ["windows", "mac", "linux"],
+        title: { es: "Ten una copia cifrada fuera de casa", en: "Keep an encrypted backup away from home", eu: "Izan kopia zifratu bat etxetik kanpo" },
+        how: {
+          es: "Si se te quema la casa o te roban, el disco externo se va con el ordenador. Lo más barato es un segundo disco que dejas en casa de un familiar o en el trabajo y cambias de vez en cuando. Si prefieres que se haga solo, restic puede guardar la copia en un servidor tuyo o en una nube ajena, pagando el espacio (para la mayoría, unos pocos euros al mes); como va cifrada, nadie más puede leerla. Solo sube lo que ha cambiado. Funciona por línea de comandos; si prefieres botones, Backrest le pone una interfaz web. Guarda la contraseña del repositorio en tu gestor de contraseñas: sin ella, la copia no sirve de nada.",
+          en: "If your home burns down or gets burgled, the external drive goes with the computer. The cheapest option is a second drive you leave at a relative’s place or at work and swap now and then. If you’d rather have it happen on its own, restic can store the backup on your own server or someone else’s cloud, paying for the space (for most people, a few euros a month); since it’s encrypted, nobody else can read it. It only uploads what changed. It runs from the command line; if you’d rather click buttons, Backrest gives it a web interface. Keep the repository password in your password manager: without it, the backup is useless.",
+          eu: "Etxea erretzen bazaizu edo lapurtzen badizute, kanpoko diskoa ordenagailuarekin batera joaten da. Merkeena bigarren disko bat da, senide baten etxean edo lanean uzten duzuna eta noizean behin aldatzen duzuna. Bere kabuz egitea nahiago baduzu, restic-ek zure zerbitzari batean edo besteren hodei batean gorde dezake kopia, lekua ordainduta (gehienentzat, hilean euro gutxi batzuk); zifratuta doanez, beste inork ezin du irakurri. Aldatu dena bakarrik igotzen du. Komando-lerrotik funtzionatzen du; botoiak nahiago badituzu, Backrest-ek web-interfaze bat ematen dio. Gorde biltegiaren pasahitza zure pasahitz-kudeatzailean: hori gabe, kopiak ez du ezertarako balio."
         }
       },
       {
@@ -1230,6 +1241,17 @@ const TOOLS = [
               "es": "Tu propia nube: archivos, fotos, contactos y copias.",
               "en": "Your own cloud: files, photos, contacts and backups.",
               "eu": "Zure hodei propioa: fitxategiak, argazkiak, kontaktuak eta kopiak."
+            }
+          },
+          {
+            "id": "restic",
+            "name": "restic",
+            "url": "https://github.com/restic/restic",
+            "platforms": ["windows", "mac", "linux"],
+            "desc": {
+              "es": "Copias del ordenador cifradas y con versiones, en un disco, tu servidor o cualquier nube.",
+              "en": "Encrypted, versioned computer backups, to a drive, your server or any cloud.",
+              "eu": "Ordenagailuaren kopia zifratuak eta bertsiodunak, disko batean, zure zerbitzarian edo edozein hodeitan."
             }
           }
         ]
