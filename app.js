@@ -65,16 +65,15 @@ function renderDevices() {
     <span class="devices-hint">${t().devicesHint}</span>`;
 }
 
-// Hechos sobre los pasos que cuentan (sin los «No lo uso» ni los de otros dispositivos) y minutos que faltan.
+// Hechos sobre los pasos que cuentan (sin los «No lo uso» ni los de otros dispositivos).
 const counts = steps => {
   const active = steps.filter(s => applies(s) && !state.skipped.has(s.id));
   const n = active.filter(s => state.done.has(s.id)).length;
-  const min = active.filter(s => !state.done.has(s.id)).reduce((a, s) => a + s.min, 0);
-  return { n, total: active.length, min };
+  return { n, total: active.length };
 };
 const ratio = ({ n, total }) => (total ? `${(n / total) * 100}%` : '100%');
 const countText = ({ n, total }) => (total ? `${n}/${total}` : '–');
-const statusText = c => `${fill(t().progress, c)} · ${c.n === c.total ? t().allDone : fill(t().remaining, c)}`;
+const statusText = c => `${fill(t().progress, c)}${c.total && c.n === c.total ? ` · ${t().allDone}` : ''}`;
 const currentGroup = () => GROUPS.find(g => g.id === state.cat);
 const stepsAt = (g, l) => g.steps.filter(s => s.level === l && applies(s));
 const levelsOf = g => LEVELS.filter(l => stepsAt(g, l).length);
@@ -195,7 +194,7 @@ function stepHtml(s) {
   <li class="step${cls}${open ? ' tool-open' : ''}" id="step-${s.id}">
     <button class="check" data-id="${s.id}" role="checkbox" aria-checked="${done}" aria-label="${t().markDone}: ${s.title[state.lang]}">${CHECK_SVG}</button>
     <div class="step-body">
-      <div class="step-title">${stepIcons(s)}${s.title[state.lang]}<span class="step-min">${s.min} min</span></div>
+      <div class="step-title">${stepIcons(s)}${s.title[state.lang]}</div>
       ${changed ? `<span class="changed-tag">${t().changed}</span>` : ''}
       <p class="step-how">${s.how[state.lang]}</p>
       <div class="step-actions">
