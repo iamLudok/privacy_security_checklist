@@ -1541,28 +1541,6 @@ const TOOLS = [
       },
       {
         "label": {
-          "es": "Cuadrilla",
-          "en": "Friends",
-          "eu": "Koadrila"
-        },
-        "items": [
-          {
-            "id": "ludok-count",
-            "name": "Ludok Count",
-            "url": "https://iamludok.github.io/ludok-apps-web/apps/count/",
-            "platforms": [
-              "android"
-            ],
-            "desc": {
-              "es": "Sushi, rondas, mus y gastos de la cuadrilla.",
-              "en": "Sushi, rounds, card games and the group’s expenses.",
-              "eu": "Sushia, txandak, musa eta koadrilaren gastuak."
-            }
-          }
-        ]
-      },
-      {
-        "label": {
           "es": "Música",
           "en": "Music",
           "eu": "Musika"
