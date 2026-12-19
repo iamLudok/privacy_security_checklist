@@ -232,6 +232,29 @@ const GROUPS = [
         }
       },
       {
+        id: "passkeys", min: 10, level: 2, url: "https://passkeys.directory",
+        title: { es: "Entra con passkeys donde puedas", en: "Sign in with passkeys where you can", eu: "Sartu passkey-ekin ahal duzun tokietan" },
+        how: {
+          es: "Una passkey cambia la contraseña por el desbloqueo del móvil o del ordenador (huella, cara o PIN). A diferencia de los códigos de una app de autenticación, no funciona en una web falsa, así que el phishing deja de servir. Empieza por tu correo y tu gestor de contraseñas: en los ajustes de seguridad de cada cuenta aparece como «Passkeys» o «Llaves de acceso». Bitwarden puede guardarlas para tenerlas en todos tus dispositivos. Guarda los códigos de recuperación por si pierdes el móvil. En passkeys.directory ves qué servicios lo permiten.",
+          en: "A passkey replaces your password with the unlock on your phone or computer (fingerprint, face or PIN). Unlike codes from an authenticator app, it doesn’t work on a fake site, so phishing stops working. Start with your email and your password manager: in each account’s security settings it shows up as «Passkeys». Bitwarden can store them so you have them on all your devices. Keep the recovery codes in case you lose your phone. passkeys.directory shows which services support them.",
+          eu: "Passkey batek pasahitza mugikorraren edo ordenagailuaren desblokeoarekin ordezkatzen du (hatz-marka, aurpegia edo PINa). Autentifikazio-aplikazio baten kodeek ez bezala, ez du webgune faltsu batean funtzionatzen, eta beraz phishing-ak ez du balio. Hasi zure postarekin eta pasahitz-kudeatzailearekin: kontu bakoitzaren segurtasun-ezarpenetan «Passkeys» edo «Sarbide-gakoak» gisa agertzen da. Bitwardenek gorde ditzake zure gailu guztietan izateko. Gorde berreskuratze-kodeak mugikorra galtzen baduzu ere. passkeys.directory-n ikus dezakezu zein zerbitzuk onartzen dituzten."
+        }
+      },
+      {
+        id: "security-key", min: 20, level: 3,
+        links: [
+          { name: "YubiKey", icon: "yubico", url: "https://www.yubico.com/products/" },
+          { name: "Nitrokey", icon: "nitrokey", url: "https://www.nitrokey.com/products/nitrokeys" },
+          { name: "Token2", icon: "token2", url: "https://www.token2.com/shop/category/fido2-keys" }
+        ],
+        title: { es: "Usa una llave de seguridad física en tus cuentas principales", en: "Use a hardware security key on your main accounts", eu: "Erabili segurtasun-giltza fisiko bat zure kontu nagusietan" },
+        how: {
+          es: "Es un pequeño USB, muchas también con NFC para el móvil, que tocas para entrar: sin ella en la mano nadie entra aunque tenga tu contraseña, y tampoco funciona en una web falsa. Compra dos y registra las dos en cada cuenta: una la llevas encima y la otra la guardas en casa; con una sola, si la pierdes te quedas fuera. Empieza por el correo y el gestor de contraseñas, y guarda los códigos de recuperación de cada cuenta. YubiKey es la más conocida; Nitrokey es de código abierto y Token2, más barata. En 2fa.directory ves qué servicios las admiten.",
+          en: "It’s a small USB device, many with NFC for your phone too, that you tap to sign in: without it in hand nobody gets in even with your password, and it doesn’t work on a fake site either. Buy two and register both on every account: carry one and keep the other at home; with just one, losing it locks you out. Start with your email and password manager, and keep each account’s recovery codes. YubiKey is the best known; Nitrokey is open source and Token2 is cheaper. 2fa.directory shows which services support them.",
+          eu: "USB txiki bat da, asko mugikorrerako NFCarekin ere, sartzeko ukitzen duzuna: eskuan ez badago inor ez da sartzen zure pasahitza izan arren, eta ez du webgune faltsu batean funtzionatzen. Erosi bi eta erregistratu biak kontu bakoitzean: bat zurekin eraman eta bestea etxean gorde; bakarrarekin, galtzen baduzu kanpoan geratzen zara. Hasi postarekin eta pasahitz-kudeatzailearekin, eta gorde kontu bakoitzaren berreskuratze-kodeak. YubiKey da ezagunena; Nitrokey kode irekikoa da eta Token2 merkeagoa. 2fa.directory-n ikus dezakezu zein zerbitzuk onartzen dituzten."
+        }
+      },
+      {
         id: "offline-pm", min: 30, level: 3, url: "https://keepassxc.org/",
         title: { es: "Usa un gestor de contraseñas sin nube", en: "Use a password manager without the cloud", eu: "Erabili hodeirik gabeko pasahitz-kudeatzaile bat" },
         how: {
