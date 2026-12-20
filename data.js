@@ -223,6 +223,20 @@ const GROUPS = [
         }
       },
       {
+        id: "checksum", min: 3, level: 3,
+        platforms: ["windows", "mac", "linux"],
+        links: [
+          { name: "OpenHashTab", icon: "openhashtab", url: "https://github.com/namazso/OpenHashTab" },
+          { name: "Collision", icon: "collision", url: "https://flathub.org/en/apps/dev.geopjr.Collision" }
+        ],
+        title: { es: "Comprueba que lo que descargas es lo que publicaron", en: "Check that what you download is what they published", eu: "Egiaztatu deskargatzen duzuna argitaratu zutena dela" },
+        how: {
+          es: "Cuando la web de un programa pone el SHA-256 junto a la descarga, calcula el del archivo que has bajado y compáralos: si no son idénticos, bórralo. Así sabes que llegó entero y que nadie lo cambió por el camino. En Windows, OpenHashTab añade una pestaña «Hashes» en las Propiedades del archivo (clic derecho), donde pegas el de la web; en Mac, escribe shasum -a 256 en Terminal y arrastra el archivo; en Linux, Collision. Si hackean la web, pueden cambiar el archivo y el hash a la vez: por eso las más serias, como Tor o KeePassXC, publican además una firma. Si pegas el hash en el buscador de VirusTotal, ves si ya lo analizaron sin subir el archivo.",
+          en: "When a program’s site lists the SHA-256 next to the download, work out the one for the file you got and compare them: if they’re not identical, delete it. That way you know it arrived intact and nobody swapped it on the way. On Windows, OpenHashTab adds a «Hashes» tab to the file’s Properties (right-click), where you paste the one from the site; on Mac, type shasum -a 256 in Terminal and drag the file in; on Linux, Collision. If the site gets hacked, they can change the file and the hash together: that’s why the most careful ones, like Tor and KeePassXC, also publish a signature. If you paste the hash into VirusTotal’s search, you see whether it’s already been scanned without uploading the file.",
+          eu: "Programa baten webguneak deskargaren ondoan SHA-256a jartzen duenean, kalkulatu jaitsi duzun fitxategiarena eta alderatu: berdin-berdinak ez badira, ezabatu. Horrela badakizu osorik iritsi dela eta bidean inork ez duela aldatu. Windowsen, OpenHashTab-ek «Hashes» fitxa bat gehitzen du fitxategiaren Propietateetan (eskuineko klika), eta han itsasten duzu webgunekoa; Macen, idatzi shasum -a 256 Terminalean eta arrastatu fitxategia; Linuxen, Collision. Webgunea hackeatzen badute, fitxategia eta hasha batera alda ditzakete: horregatik serioenek, Tor edo KeePassXC-k adibidez, sinadura bat ere argitaratzen dute. Hasha VirusTotal-en bilatzailean itsasten baduzu, dagoeneko aztertu duten ikusiko duzu fitxategia igo gabe."
+        }
+      },
+      {
         id: "browser-passwords", min: 10, level: 2, url: "https://bitwarden.com/help/import-data/",
         title: { es: "Saca las contraseñas del navegador", en: "Get your passwords out of the browser", eu: "Atera pasahitzak nabigatzailetik" },
         how: {
