@@ -37,7 +37,7 @@ Seven categories of concrete steps. Each step is one thing to do, with the menu 
 
 | Category | What it covers |
 |---|---|
-| Your accounts | Breaches, password manager, reused passwords, 2FA, VirusTotal, browser passwords, passkeys, security keys, offline password manager |
+| Your accounts | Breaches, password manager, reused passwords, 2FA, VirusTotal, download checksums, browser passwords, passkeys, security keys, offline password manager |
 | Stop AI training on your data | ChatGPT, Claude, Gemini, X, Grok, LinkedIn, Facebook, Instagram, Copilot |
 | AI in everyday use | Shared chats and artifacts, temporary chats, Windows Recall |
 | What you give away | Social profile data, throwaway email, test data for forms, email aliases, your own domain |
