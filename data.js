@@ -466,9 +466,9 @@ const GROUPS = [
         id: "simplelogin", min: 15, level: 2, url: "https://simplelogin.io",
         title: { es: "Usa un alias de correo distinto para cada web", en: "Use a different email alias for each site", eu: "Erabili posta-alias desberdin bat webgune bakoitzeko" },
         how: {
-          es: "SimpleLogin crea direcciones que reenvían a tu correo real, así no lo das nunca. Si un alias empieza a recibir spam, lo apagas y sabes quién ha vendido tu dirección. El plan gratis da 10 alias; Proton Mail también los ofrece, pero su plan gratis se queda corto.",
-          en: "SimpleLogin creates addresses that forward to your real inbox, so you never give it out. If an alias starts getting spam, you turn it off and you know who sold your address. The free plan gives you 10 aliases; Proton Mail offers them too, but its free plan falls short.",
-          eu: "SimpleLogin-ek zure benetako postara birbidaltzen duten helbideak sortzen ditu, eta horrela ez duzu inoiz ematen. Alias batek spama jasotzen hasten bada, itzali egiten duzu eta badakizu nork saldu duen zure helbidea. Doako planak 10 alias ematen ditu; Proton Mail-ek ere eskaintzen ditu, baina bere doako plana motz geratzen da."
+          es: "SimpleLogin crea direcciones que reenvían a tu correo real, así no lo das nunca. Si un alias empieza a recibir spam, lo apagas y sabes quién ha vendido tu dirección. El plan gratis da 10 alias; si te quedas corto, addy.io los da ilimitados gratis, aunque llevan tu nombre de usuario. Proton Mail también los ofrece, pero su plan gratis se queda corto.",
+          en: "SimpleLogin creates addresses that forward to your real inbox, so you never give it out. If an alias starts getting spam, you turn it off and you know who sold your address. The free plan gives you 10 aliases; if that’s not enough, addy.io gives you unlimited ones for free, though they include your username. Proton Mail offers them too, but its free plan falls short.",
+          eu: "SimpleLogin-ek zure benetako postara birbidaltzen duten helbideak sortzen ditu, eta horrela ez duzu inoiz ematen. Alias batek spama jasotzen hasten bada, itzali egiten duzu eta badakizu nork saldu duen zure helbidea. Doako planak 10 alias ematen ditu; gutxi badira, addy.io-k mugagabeak ematen ditu doan, baina zure erabiltzaile-izena daramate. Proton Mail-ek ere eskaintzen ditu, baina bere doako plana motz geratzen da."
         }
       },
       {
@@ -1085,6 +1085,16 @@ const TOOLS = [
               "es": "Una dirección para cada web, reenviada a tu correo.",
               "en": "One address per site, forwarded to your inbox.",
               "eu": "Helbide bat webgune bakoitzeko, zure postara birbidalia."
+            }
+          },
+          {
+            "id": "addy",
+            "name": "addy.io",
+            "url": "https://addy.io/",
+            "desc": {
+              "es": "Alias ilimitados gratis, aunque llevan tu nombre de usuario. Puedes alojarlo tú.",
+              "en": "Unlimited free aliases, though they include your username. You can self-host it.",
+              "eu": "Alias mugagabeak doan, baina zure erabiltzaile-izena daramate. Zuk zeuk ostata dezakezu."
             }
           }
         ]
