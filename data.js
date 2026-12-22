@@ -764,6 +764,19 @@ const TOOLS = [
               "en": "2FA codes on Android, with encrypted backups.",
               "eu": "2FA kodeak Android-en, babeskopia zifratuekin."
             }
+          },
+          {
+            "id": "2fas",
+            "name": "2FAS Auth",
+            "url": "https://2fas.com/auth/",
+            "platforms": [
+              "ios"
+            ],
+            "desc": {
+              "es": "Códigos 2FA en iPhone, sin cuenta y con copia cifrada en iCloud.",
+              "en": "2FA codes on iPhone, with no account and an encrypted iCloud backup.",
+              "eu": "2FA kodeak iPhone-n, konturik gabe eta iCloud-en kopia zifratuarekin."
+            }
           }
         ]
       },
