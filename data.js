@@ -834,6 +834,21 @@ const TOOLS = [
             }
           },
           {
+            "id": "mullvad-browser",
+            "name": "Mullvad Browser",
+            "url": "https://mullvad.net/en/browser",
+            "platforms": [
+              "windows",
+              "mac",
+              "linux"
+            ],
+            "desc": {
+              "es": "Tor Browser sin la red Tor: todos sus usuarios parecen el mismo. Pensado para usarlo con una VPN.",
+              "en": "Tor Browser without the Tor network: all its users look the same. Meant to be used with a VPN.",
+              "eu": "Tor Browser Tor sarerik gabe: erabiltzaile guztiak berdinak dirudite. VPN batekin erabiltzeko pentsatua."
+            }
+          },
+          {
             "id": "vanadium",
             "name": "Vanadium",
             "url": "https://grapheneos.org/features#vanadium",
